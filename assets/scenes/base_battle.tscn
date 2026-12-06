@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://b3cxsn725i04f" path="res://assets/sprites/ui/button_overlay1.png" id="10_kcv5c"]
 [ext_resource type="Texture2D" uid="uid://b05jvw38yxpim" path="res://assets/sprites/ui/button_overlay3.png" id="11_a0man"]
 [ext_resource type="Texture2D" uid="uid://dbqyl7isvgbnk" path="res://assets/sprites/ui/button_overlay2.png" id="12_3wiir"]
+[ext_resource type="Script" uid="uid://ujnhymgt3p6k" path="res://assets/scripts/battle_enemy.gd" id="18_hijbn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_md8ho"]
 shader = ExtResource("2_7us2a")
@@ -517,12 +518,13 @@ _data = {
 &"RESET": SubResource("Animation_od2an")
 }
 
-[node name="BattleSystem" type="Node2D" unique_id=924898087 node_paths=PackedStringArray("BattleAnim", "Player", "BulletPattern")]
+[node name="BattleSystem" type="Node2D" unique_id=924898087 node_paths=PackedStringArray("BattleAnim", "Player", "BulletPattern", "EnemiesNode", "EnemiesTextUi")]
 script = ExtResource("1_od2an")
 BattleAnim = NodePath("BattleAnim")
 Player = NodePath("RpgCharacter")
 BulletPattern = NodePath("Enemies/Enemy/BulletPattern")
-Enemies = Array[Array]([["BADenemy", 142]])
+EnemiesNode = NodePath("Enemies")
+EnemiesTextUi = NodePath("BattleUi/Control/UiEnemies")
 
 [node name="Mockup" type="Sprite2D" parent="." unique_id=1702549753]
 visible = false
@@ -559,11 +561,12 @@ position = Vector2(578.23346, 489.99997)
 scale = Vector2(0.577193, 0.6280702)
 texture = ExtResource("3_sqgdc")
 
-[node name="UiEnemies" type="Control" parent="BattleUi/Control" unique_id=852157733]
+[node name="UiEnemies" type="Control" parent="BattleUi/Control" unique_id=852157733 node_paths=PackedStringArray("EnemiesNode")]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("7_mea5p")
+EnemiesNode = NodePath("../../../Enemies")
 
 [node name="UiEnemyText" parent="BattleUi/Control/UiEnemies" unique_id=1383898398 instance=ExtResource("8_hijbn")]
 layout_mode = 0
@@ -781,6 +784,7 @@ scroll_active = false
 
 [node name="Enemy" type="Area2D" parent="Enemies" unique_id=1151030540]
 position = Vector2(505, -21)
+script = ExtResource("18_hijbn")
 
 [node name="PlayerSprite" type="Sprite2D" parent="Enemies/Enemy" unique_id=1978196021]
 texture = SubResource("PlaceholderTexture2D_cfmgm")

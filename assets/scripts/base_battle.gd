@@ -8,7 +8,9 @@ var CurrentBattleStatus : BattleStatus = BattleStatus.SELECTING
 @export var Player : CharacterBody2D
 @export var BulletPattern : Node2D
 
-@export var Enemies : Array[Array]
+@export var EnemiesNode : Node2D
+@onready var Enemies : Array[Node] = EnemiesNode.get_children()
+@export var EnemiesTextUi : Control
 
 func change_fight() -> void:
 	CurrentBattleStatus = BattleStatus.FIGHT

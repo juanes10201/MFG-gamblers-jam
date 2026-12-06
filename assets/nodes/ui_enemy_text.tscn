@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ca14ljm4v6c8c"]
 
+[ext_resource type="Script" uid="uid://l54mwhpffug8" path="res://assets/scripts/ui_enemy_text.gd" id="1_aqwtn"]
 [ext_resource type="Theme" uid="uid://ble4nwah1byui" path="res://assets/themes/pixelart_button.tres" id="1_mq7f8"]
 
 [node name="UiEnemyText" type="Control" unique_id=1383898398]
@@ -7,6 +8,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_aqwtn")
 
 [node name="EnemyNameText" type="RichTextLabel" parent="." unique_id=2139726099]
 layout_mode = 0
