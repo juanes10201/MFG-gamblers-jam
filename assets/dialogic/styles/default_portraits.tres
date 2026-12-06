@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="DialogicStyle" format=3 uid="uid://bc4rl1t4uui1b"]
+
+[ext_resource type="PackedScene" uid="uid://cqpb3ie51rwl5" path="res://addons/dialogic/Modules/DefaultLayoutParts/Base_Default/default_layout_base.tscn" id="1_er8p1"]
+[ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="2_khbt0"]
+[ext_resource type="PackedScene" uid="uid://c1k5m0w3r40xf" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_FullBackground/full_background_layer.tscn" id="3_mlg1m"]
+[ext_resource type="PackedScene" uid="uid://cn674foxwedqu" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="4_d4mhy"]
+[ext_resource type="PackedScene" uid="uid://by6waso0mjpjp" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_SpeakerPortraitTextbox/textbox_with_speaker_portrait.tscn" id="5_2chir"]
+[ext_resource type="PackedScene" uid="uid://dsbwnp5hegnu3" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Glossary/glossary_popup_layer.tscn" id="6_b06x3"]
+[ext_resource type="PackedScene" uid="uid://dhk6j6eb6e3q" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Choices/vn_choice_layer.tscn" id="7_6x88w"]
+[ext_resource type="PackedScene" uid="uid://cvgf4c6gg0tsy" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_TextInput/text_input_layer.tscn" id="8_7vqqq"]
+[ext_resource type="PackedScene" uid="uid://lx24i8fl6uo" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/history_layer.tscn" id="9_3fl64"]
+[ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="10_18i4h"]
+
+[sub_resource type="Resource" id="Resource_6swxw"]
+script = ExtResource("2_khbt0")
+scene = ExtResource("1_er8p1")
+overrides = {
+"global_font": "\"res://assets/fonts/mplus-1m-medium.ttf\""
+}
+
+[sub_resource type="Resource" id="Resource_oitc5"]
+script = ExtResource("2_khbt0")
+scene = ExtResource("3_mlg1m")
+
+[sub_resource type="Resource" id="Resource_nt4im"]
+script = ExtResource("2_khbt0")
+scene = ExtResource("4_d4mhy")
+
+[sub_resource type="Resource" id="Resource_ktitl"]
+script = ExtResource("2_khbt0")
+scene = ExtResource("5_2chir")
+overrides = {
+"custom_bold_font": "\"res://assets/fonts/mplus-1m-bold.ttf\"",
+"custom_bold_italic_font": "\"res://assets/fonts/mplus-1m-medium.ttf\"",
+"custom_italic_font": "\"res://assets/fonts/mplus-1m-thin.ttf\"",
+"custom_normal_font": "\"res://assets/fonts/mplus-1m-medium.ttf\"",
+"use_global_fonts": "false"
+}
+
+[sub_resource type="Resource" id="Resource_imujq"]
+script = ExtResource("2_khbt0")
+scene = ExtResource("6_b06x3")
+
+[sub_resource type="Resource" id="Resource_g25wp"]
+script = ExtResource("2_khbt0")
+scene = ExtResource("7_6x88w")
+
+[sub_resource type="Resource" id="Resource_60tx6"]
+script = ExtResource("2_khbt0")
+scene = ExtResource("8_7vqqq")
+
+[sub_resource type="Resource" id="Resource_1jqud"]
+script = ExtResource("2_khbt0")
+scene = ExtResource("9_3fl64")
+
+[resource]
+script = ExtResource("10_18i4h")
+name = "default_portraits"
+layer_list = Array[String](["11", "10", "12", "13", "14", "15", "16"])
+layer_info = {
+"": SubResource("Resource_6swxw"),
+"10": SubResource("Resource_oitc5"),
+"11": SubResource("Resource_nt4im"),
+"12": SubResource("Resource_ktitl"),
+"13": SubResource("Resource_imujq"),
+"14": SubResource("Resource_g25wp"),
+"15": SubResource("Resource_60tx6"),
+"16": SubResource("Resource_1jqud")
+}
+metadata/_latest_layer = "12"
