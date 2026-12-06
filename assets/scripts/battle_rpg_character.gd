@@ -1,25 +1,79 @@
 extends CharacterBody2D
 
+@export var BattleSystemNode : Node2D
 @export var MaxSpeed : float = 350.0
 @export var InitialSpeed : float = 150.0
 @export var MoveAcc : float = 200.0
 var VelocityMod : float = 0.0
 @export var PhysicsEnabled : bool = false
 
+@onready var SwordUseTimer : Timer = $SwordUseTimer
+@onready var SwordCooldownTimer : Timer = $SwordCooldownTimer
+@onready var SwordArea : Area2D = $SwordArea
+
+@export var BattleSystem : Node2D
+@export var AmountDealDamage : int = 20.0
+
+@export var KickedPlayerTime : float = .5
+var IsKickedPlayerTime : float = 0.0
+@export var KickedPlayerSpeed : float = -800.0
+
+@export var Life : int = 100
+@onready var InitialLife : int = Life
+
+func _move_physics(delta : float) -> void:
+	var h_direction := Input.get_axis("ui_left", "ui_right")
+	var v_direction := Input.get_axis("ui_up", "ui_down")
+	if(h_direction || v_direction):
+		VelocityMod = clamp(VelocityMod, InitialSpeed, MaxSpeed)
+		VelocityMod += delta*MoveAcc
+	else:
+		VelocityMod = lerpf(VelocityMod, 0.0, 5*delta)
+	
+	var _dir = Vector2(h_direction, v_direction).normalized()
+	velocity = VelocityMod*_dir
+
+var SwordAttacking : bool = false
+func _sword_physics(delta : float) -> void:
+	if(SwordAttacking && SwordUseTimer.is_stopped()):
+		SwordCooldownTimer.start()
+	SwordAttacking = !SwordUseTimer.is_stopped()
+	SwordArea.monitoring = SwordAttacking
+	SwordArea.visible = SwordAttacking
+	if(SwordCooldownTimer.is_stopped() && Input.is_action_pressed("player_attack")):
+		SwordUseTimer.start()
+
+@onready var SelectPosition : Vector2 = global_position
+@export var DefaultAmountHitPlayer : int = 20.0
+@onready var HitPlayerCooldown : Timer = $HitPlayerCooldown
+
+func hitted_player(amount : int = DefaultAmountHitPlayer) -> void:
+	if(IsKickedPlayerTime > 0.0 || !HitPlayerCooldown.is_stopped() || BattleSystemNode.CurrentBattleStatus != BattleSystemNode.BattleStatus.FIGHT): return
+	
+	HitPlayerCooldown.start()
+	IsKickedPlayerTime = KickedPlayerTime
+	Life -= amount
+
 func _physics_process(delta: float) -> void:
+	$LifePlayerText.text = str(Life)+"/"+str(InitialLife)
 	if(PhysicsEnabled):
-		var h_direction := Input.get_axis("ui_left", "ui_right")
-		var v_direction := Input.get_axis("ui_up", "ui_down")
-		if(h_direction || v_direction):
-			VelocityMod = clamp(VelocityMod, InitialSpeed, MaxSpeed)
-			VelocityMod += delta*MoveAcc
+		if(IsKickedPlayerTime >= 0.0):
+			velocity.x = KickedPlayerSpeed*(IsKickedPlayerTime/KickedPlayerTime)
+			IsKickedPlayerTime -= delta
+			velocity.y = 0.0
 		else:
-			VelocityMod = lerpf(VelocityMod, 0.0, 5*delta)
-	
-		var _dir = Vector2(h_direction, v_direction).normalized()
-		velocity = VelocityMod*_dir
-	
+			_move_physics(delta)
+			_sword_physics(delta)
+		
 		move_and_slide()
+	else:
+		global_position.x = lerpf(global_position.x, SelectPosition.x, 10*delta)
+		global_position.y = lerpf(global_position.y, SelectPosition.x, 10*delta)
+		SwordArea.hide()
 
 func set_enabled(status : bool = true) -> void:
 	PhysicsEnabled = status
+
+
+func _on_sword_area_area_entered(area: Area2D) -> void:
+	BattleSystem.hit_enemy(area, AmountDealDamage)

@@ -12,11 +12,19 @@ var CurrentBattleStatus : BattleStatus = BattleStatus.SELECTING
 @onready var Enemies : Array[Node] = EnemiesNode.get_children()
 @export var EnemiesTextUi : Control
 
+
 func change_fight() -> void:
 	CurrentBattleStatus = BattleStatus.FIGHT
 	BattleAnim.play("ChangeAttack")
 	Player.set_enabled(true)
 	BulletPattern.play_random_bullet_pattern()
+	Player.HitPlayerCooldown.start()
+
+func change_select() -> void:
+	CurrentBattleStatus = BattleStatus.SELECTING
+	BattleAnim.play("ChangeSelect")
+	Player.set_enabled(false)
+	BulletPattern.stop_bullet_pattern()
 
 func _ready() -> void:
 	pass
@@ -26,3 +34,7 @@ func _process(delta: float) -> void:
 
 func _button_attack_pressed_up() -> void:
 	change_fight()
+
+func hit_enemy(enemy : Area2D, amount_damage : int) -> void:
+	enemy.hit(amount_damage)
+	change_select()

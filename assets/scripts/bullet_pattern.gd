@@ -15,6 +15,7 @@ var setup_bullets_action: Callable:
 
 func stop_bullet_pattern() -> void:
 	Enabled = false
+	PatternAnims.stop()
 
 func play_random_bullet_pattern() -> void:
 	var _pattern_id : int = ceil(randf_range(0, BulletPatterns.size()-1))
@@ -55,6 +56,8 @@ func _set_owner_recursive(node: Node, new_owner: Node) -> void:
 		_set_owner_recursive(child, new_owner)
 
 func _ready() -> void:
+	if(!Engine.is_editor_hint()):
+		TemplateBullet.queue_free()
 	stop_bullet_pattern()
 
 func _process(delta: float) -> void:

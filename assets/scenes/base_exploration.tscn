@@ -112,6 +112,13 @@ size = Vector2(32, 32)
 
 [node name="BaseExploration" type="Node2D" unique_id=1339665971]
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=65450901]
+offset_left = -51.0
+offset_top = -302.0
+offset_right = 1299.0
+offset_bottom = 993.0
+color = Color(0.24571776, 0.17197892, 0.3915035, 1)
+
 [node name="InGameUi" parent="." unique_id=389918137 instance=ExtResource("1_1vs6w")]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1839883761]
