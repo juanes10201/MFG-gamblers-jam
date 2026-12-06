@@ -6,11 +6,15 @@ enum BattleStatus{
 var CurrentBattleStatus : BattleStatus = BattleStatus.SELECTING
 @export var BattleAnim : AnimationPlayer
 @export var Player : CharacterBody2D
+@export var BulletPattern : Node2D
+
+@export var Enemies : Array[Array]
 
 func change_fight() -> void:
 	CurrentBattleStatus = BattleStatus.FIGHT
 	BattleAnim.play("ChangeAttack")
 	Player.set_enabled(true)
+	BulletPattern.play_random_bullet_pattern()
 
 func _ready() -> void:
 	pass

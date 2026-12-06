@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ca14ljm4v6c8c"]
+
+[ext_resource type="Theme" uid="uid://ble4nwah1byui" path="res://assets/themes/pixelart_button.tres" id="1_mq7f8"]
+
+[node name="UiEnemyText" type="Control" unique_id=1383898398]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="EnemyNameText" type="RichTextLabel" parent="." unique_id=2139726099]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 470.0
+offset_right = 233.0
+offset_bottom = 514.0
+theme = ExtResource("1_mq7f8")
+text = "NAME1!"
+scroll_active = false
+
+[node name="HPText" type="RichTextLabel" parent="." unique_id=408663705]
+layout_mode = 0
+offset_left = 233.0
+offset_top = 470.0
+offset_right = 272.0
+offset_bottom = 514.0
+theme = ExtResource("1_mq7f8")
+theme_override_colors/default_color = Color(0.8352941, 0.14117648, 0.5647059, 1)
+text = "HP"
+scroll_active = false
+
+[node name="EnemyLifeText" type="RichTextLabel" parent="." unique_id=417844405]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 470.0
+offset_right = 455.0
+offset_bottom = 514.0
+theme = ExtResource("1_mq7f8")
+text = "142/ 171"
+scroll_active = false
