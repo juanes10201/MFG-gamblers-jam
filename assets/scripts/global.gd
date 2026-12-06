@@ -86,3 +86,14 @@ func loadgamedata() -> void:
 func SaveJsonFile(Location : String, Data) -> void:
 	var file := FileAccess.open(Location, FileAccess.WRITE)
 	file.store_string(JSON.stringify(Data, "\t"))
+
+#region FrameFreeze
+var FrameFreezeEnabled : bool = false
+func FrameFreeze(TimeScale, duration):
+	if(!FrameFreezeEnabled):
+		FrameFreezeEnabled = true
+		Engine.time_scale = TimeScale
+		await(get_tree().create_timer(duration * TimeScale).timeout)
+		Engine.time_scale = 1
+		FrameFreezeEnabled = false
+#endregion

@@ -11,7 +11,7 @@ var CurrentBattleStatus : BattleStatus = BattleStatus.SELECTING
 @export var EnemiesNode : Node2D
 @onready var Enemies : Array[Node] = EnemiesNode.get_children()
 @export var EnemiesTextUi : Control
-
+@export var PlayerCamera : Camera2D
 
 func change_fight() -> void:
 	CurrentBattleStatus = BattleStatus.FIGHT

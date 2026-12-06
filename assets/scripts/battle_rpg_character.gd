@@ -21,6 +21,9 @@ var IsKickedPlayerTime : float = 0.0
 @export var Life : int = 100
 @onready var InitialLife : int = Life
 
+@export var Camera : Camera2D
+@export var BulletPattern : Node2D
+
 func _move_physics(delta : float) -> void:
 	var h_direction := Input.get_axis("ui_left", "ui_right")
 	var v_direction := Input.get_axis("ui_up", "ui_down")
@@ -53,6 +56,7 @@ func hitted_player(amount : int = DefaultAmountHitPlayer) -> void:
 	HitPlayerCooldown.start()
 	IsKickedPlayerTime = KickedPlayerTime
 	Life -= amount
+	Camera.Shake(10.0, 10.0)
 
 func _physics_process(delta: float) -> void:
 	$LifePlayerText.text = str(Life)+"/"+str(InitialLife)
@@ -66,7 +70,7 @@ func _physics_process(delta: float) -> void:
 			_sword_physics(delta)
 		
 		move_and_slide()
-	else:
+	if(BattleSystem.CurrentBattleStatus == BattleSystem.BattleStatus.SELECTING):
 		global_position.x = lerpf(global_position.x, SelectPosition.x, 10*delta)
 		global_position.y = lerpf(global_position.y, SelectPosition.x, 10*delta)
 		SwordArea.hide()
@@ -76,4 +80,8 @@ func set_enabled(status : bool = true) -> void:
 
 
 func _on_sword_area_area_entered(area: Area2D) -> void:
+	Camera.Shake(20.0, 10.0)
+	BulletPattern.destroy_bullets_visual()
+	set_enabled(false)
+	await Global.FrameFreeze(.4, .5)
 	BattleSystem.hit_enemy(area, AmountDealDamage)

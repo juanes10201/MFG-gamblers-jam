@@ -17,6 +17,10 @@ func stop_bullet_pattern() -> void:
 	Enabled = false
 	PatternAnims.stop()
 
+func destroy_bullets_visual() -> void:
+	for Bullet in Bullets.get_children():
+		Bullet.destroy_bullet()
+
 func play_random_bullet_pattern() -> void:
 	var _pattern_id : int = ceil(randf_range(0, BulletPatterns.size()-1))
 	play_bullet_pattern(_pattern_id)
@@ -24,6 +28,8 @@ func play_random_bullet_pattern() -> void:
 func play_bullet_pattern(pattern_id : int) -> void:
 	Enabled = true
 	show()
+	for Bullet in Bullets.get_children():
+		Bullet.show_visual()
 	print("Playing anim: " + str(BulletPatterns[pattern_id]))
 	var anim := PatternAnims.get_animation(str(BulletPatterns[pattern_id]))
 	print("largo: ", anim.length, " | speed: ", PatternAnims.speed_scale, " | activo: ", PatternAnims.active)
@@ -56,6 +62,7 @@ func _set_owner_recursive(node: Node, new_owner: Node) -> void:
 		_set_owner_recursive(child, new_owner)
 
 func _ready() -> void:
+	setup_bullets()
 	if(!Engine.is_editor_hint()):
 		TemplateBullet.queue_free()
 	stop_bullet_pattern()
