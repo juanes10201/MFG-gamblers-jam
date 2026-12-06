@@ -123,9 +123,9 @@ script = ExtResource("2_y0h34")
 
 [node name="DialogicNode_DialogText" type="RichTextLabel" parent="Anchor/Panel/HBox/VBoxContainer" unique_id=998175447 node_paths=PackedStringArray("textbox_root")]
 unique_name_in_owner = true
-offset_top = 16.0
+offset_top = 31.0
 offset_right = 374.0
-offset_bottom = 150.0
+offset_bottom = 165.0
 size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 6
 bbcode_enabled = true
@@ -139,6 +139,7 @@ textbox_root = NodePath("../../..")
 script = ExtResource("5_sr2qw")
 
 [node name="Border43Ratio" type="Sprite2D" parent="." unique_id=127180483]
+visible = false
 position = Vector2(575, 324.99994)
 scale = Vector2(0.61, 0.61)
 texture = ExtResource("7_e50y2")

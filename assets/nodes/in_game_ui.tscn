@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://mxbjxsfr7b7u"]
+
+[ext_resource type="Script" uid="uid://b7nkwkl875djm" path="res://assets/scripts/in_game_ui.gd" id="1_6lhb1"]
+[ext_resource type="Texture2D" uid="uid://cpueigftsk0oq" path="res://assets/sprites/border-4-3-ratio.png" id="2_d7s3q"]
+
+[sub_resource type="Animation" id="Animation_0tls4"]
+resource_name = "HideBorder"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Border43Ratio:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4, 2.0333333, 2.9333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.61, 0.61), Vector2(0.6639075, 0.61), Vector2(0.68807656, 0.61), Vector2(0.845, 0.61)]
+}
+
+[sub_resource type="Animation" id="Animation_62u72"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Border43Ratio:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.61, 0.61)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1cevf"]
+_data = {
+&"HideBorder": SubResource("Animation_0tls4"),
+&"RESET": SubResource("Animation_62u72")
+}
+
+[node name="InGameUi" type="CanvasLayer" unique_id=389918137 groups=["Ui"]]
+script = ExtResource("1_6lhb1")
+
+[node name="Border43Ratio" type="Sprite2D" parent="." unique_id=844201086]
+position = Vector2(575, 324.99994)
+scale = Vector2(0.61, 0.61)
+texture = ExtResource("2_d7s3q")
+
+[node name="UiAnimPlayer" type="AnimationPlayer" parent="." unique_id=5426230]
+libraries/ = SubResource("AnimationLibrary_1cevf")

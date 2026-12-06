@@ -1,0 +1,88 @@
+extends Node
+
+var config = ConfigFile.new()
+const SAVE_GAME_PATH = "user://savegame.save"
+
+var DialoguesIdEnabled : Array[bool] = []
+var DialogueLevelId : int = 0
+
+func _ready() -> void:
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+func IfPlayedFirstTime() -> bool:
+	loadgamedata()
+	var playedbefore = get_value("Game", "PlayedBefore")
+	if(playedbefore == "true"):
+		return true
+	else:
+		config.set_value("Game", "PlayedBefore", "true")
+	return false
+
+func set_save_value(Category : String, id : String, Val):
+	print("Set " + str(Category) + " id: " + id + " to val: " + str(Val))
+	config.set_value(Category, id, Val)
+	writegamedata()
+
+func set_config_value(id : String, Val) -> void:
+	set_save_value("Config", id, Val)
+
+func get_value(sc: String, id : String):
+	if(config.has_section_key(sc, id) && config.get_value(sc, id) != null):
+		return config.get_value(sc, id)
+	else: return null
+
+func get_config_value(id : String):
+	return get_value("Config", id)
+
+func writegamedata() -> void:
+	config.save(SAVE_GAME_PATH)
+	print("Saved game data!")
+
+func _setup_default_value(sc : String, id : String, val) -> void:
+	if(get_value(sc, id) == null):
+		print("Setup var " + id + " to " + str(val))
+		config.set_value(sc, id, val)
+
+func setup_default_values() -> void:
+	#_setup_default_value("Config", "Example1", 0)
+	writegamedata()
+
+func play_function_node_group(group : String, function : String, additional_argument) -> void:
+	if(additional_argument):
+		get_group_node(group).call(function, additional_argument)
+	else:
+		get_group_node(group).call(function)
+
+var _cache_player : CharacterBody2D
+func get_player():
+	#if(_cache_player): return _cache_player
+	if(get_tree()):
+		var Players = get_tree().get_nodes_in_group("Player") if get_tree().get_nodes_in_group("Player").size() else null
+		if(Players):
+			if(Players.size() == 1): return Players[0]
+			else:
+				for Player in Players:
+					if("IsMainPlayer" in Player && Player.IsMainPlayer):
+						_cache_player = Player
+						return Player
+	else:
+		print("WARNING: Tried loading Player before the scene is loaded.")
+
+func get_group_node(Group : String):
+	if(get_tree()):
+		var GroupTile = get_tree().get_nodes_in_group(Group)[0] if get_tree().get_nodes_in_group(Group).size() else null
+		return GroupTile
+	else:
+		print("WARNING: Tried loading Group Node '" + Group + "' before the scene is loaded.")
+
+func loadgamedata() -> void:
+	var err = config.load(SAVE_GAME_PATH)
+	if(err == OK):
+		#Here put values given savefile
+		pass
+	setup_default_values()
+	print("loaded game saved data!")
+
+func SaveJsonFile(Location : String, Data) -> void:
+	var file := FileAccess.open(Location, FileAccess.WRITE)
+	file.store_string(JSON.stringify(Data, "\t"))

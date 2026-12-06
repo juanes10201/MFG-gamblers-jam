@@ -1,0 +1,148 @@
+[gd_scene format=4 uid="uid://cvmwru6s8bq3v"]
+
+[ext_resource type="PackedScene" uid="uid://mxbjxsfr7b7u" path="res://assets/nodes/in_game_ui.tscn" id="1_1vs6w"]
+[ext_resource type="PackedScene" uid="uid://dg2xdjrbv5iha" path="res://assets/nodes/rpg_move.tscn" id="1_ut45x"]
+[ext_resource type="Texture2D" uid="uid://duqvlvg8pmlpg" path="res://assets/sprites/tilesets/premade/Outside_A4Test.png" id="3_rbapv"]
+[ext_resource type="PackedScene" uid="uid://cmdtthufrqcvv" path="res://assets/nodes/dialog_area.tscn" id="4_6auh1"]
+[ext_resource type="Script" uid="uid://djw3re1y6kk7e" path="res://assets/scripts/player_ordering.gd" id="5_62u72"]
+[ext_resource type="Resource" uid="uid://b2g7cu2ep5o74" path="res://assets/dialogic/timeline/test_timeline.dtl" id="5_g6h3v"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6auh1"]
+texture = ExtResource("3_rbapv")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:7/0 = 0
+0:8/0 = 0
+0:9/0 = 0
+0:10/0 = 0
+0:11/0 = 0
+0:12/0 = 0
+0:13/0 = 0
+0:14/0 = 0
+0:15/0 = 0
+0:16/0 = 0
+0:17/0 = 0
+0:18/0 = 0
+0:19/0 = 0
+0:20/0 = 0
+0:21/0 = 0
+1:21/0 = 0
+1:20/0 = 0
+1:19/0 = 0
+2:18/0 = 0
+2:17/0 = 0
+2:16/0 = 0
+2:15/0 = 0
+2:14/0 = 0
+2:13/0 = 0
+2:12/0 = 0
+1:11/0 = 0
+1:10/0 = 0
+1:9/0 = 0
+1:8/0 = 0
+1:7/0 = 0
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:7/0 = 0
+2:8/0 = 0
+2:9/0 = 0
+2:10/0 = 0
+1:12/0 = 0
+1:13/0 = 0
+1:14/0 = 0
+1:15/0 = 0
+1:16/0 = 0
+1:17/0 = 0
+1:18/0 = 0
+2:20/0 = 0
+2:21/0 = 0
+2:19/0 = 0
+2:11/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_md8ho"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+terrain_set_0/mode = 0
+navigation_layer_0/layers = 1
+custom_data_layer_0/name = ""
+custom_data_layer_0/type = 0
+sources/1 = SubResource("TileSetAtlasSource_6auh1")
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_md8ho"]
+size = Vector2(32, 32)
+
+[node name="BaseExploration" type="Node2D" unique_id=1339665971]
+
+[node name="InGameUi" parent="." unique_id=389918137 instance=ExtResource("1_1vs6w")]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1839883761]
+tile_map_data = PackedByteArray("AAAMAAUAAQAAAAAAAAAMAAYAAQAAAAEAAAAMAAcAAQAAAAIAAAAMAAgAAQAAAAMAAAAMAAkAAQAAAAQAAAAMAAoAAQAAAAUAAAAMAAsAAQAAAAYAAAAMAAwAAQAAAAcAAAANAAUAAQABAAAAAAANAAYAAQABAAEAAAANAAcAAQABAAIAAAANAAgAAQABAAMAAAANAAkAAQABAAQAAAANAAoAAQABAAUAAAANAAsAAQABAAYAAAANAAwAAQABAAcAAAAOAAUAAQACAAAAAAAOAAYAAQACAAEAAAAOAAcAAQACAAIAAAAOAAgAAQACAAMAAAAOAAkAAQACAAQAAAAOAAoAAQACAAUAAAAOAAsAAQACAAYAAAAOAAwAAQACAAcAAAA=")
+tile_set = SubResource("TileSet_md8ho")
+
+[node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("1_ut45x")]
+y_sort_enabled = true
+position = Vector2(430, 442)
+
+[node name="Camera2D" type="Camera2D" parent="RpgMove" unique_id=2107735432]
+zoom = Vector2(1.47, 1.47)
+limit_left = -630
+limit_top = -281
+limit_right = 1213
+limit_bottom = 694
+
+[node name="DialogArea" parent="." unique_id=1589335171 instance=ExtResource("4_6auh1")]
+y_sort_enabled = true
+position = Vector2(626, 448)
+collision_layer = 2
+collision_mask = 2
+DialogicAction = ExtResource("5_g6h3v")
+
+[node name="Sprite2D" type="Sprite2D" parent="DialogArea" unique_id=1434846321]
+texture = SubResource("PlaceholderTexture2D_md8ho")
+
+[node name="PlayerOrdering" type="Node2D" parent="DialogArea" unique_id=128871605]
+y_sort_enabled = true
+position = Vector2(0, -2)
+script = ExtResource("5_62u72")
+
+[connection signal="body_entered" from="DialogArea" to="DialogArea" method="_on_body_entered"]
+[connection signal="body_exited" from="DialogArea" to="DialogArea" method="_on_body_exited"]

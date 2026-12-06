@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cmdtthufrqcvv"]
+
+[ext_resource type="Script" uid="uid://chii111o25s3r" path="res://assets/scripts/dialog_area.gd" id="1_pvulo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
+size = Vector2(106, 110)
+
+[node name="DialogArea" type="Area2D" unique_id=1589335171 groups=["DialogArea"]]
+script = ExtResource("1_pvulo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=346796039]
+shape = SubResource("RectangleShape2D_md8ho")
+
+[node name="CooldownDialog" type="Timer" parent="." unique_id=1072858217]
+wait_time = 0.2
+one_shot = true

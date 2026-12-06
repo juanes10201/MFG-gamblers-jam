@@ -8,12 +8,13 @@ size = Vector2(32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
 size = Vector2(32, 32)
 
-[node name="RpgMove" type="CharacterBody2D" unique_id=1851684641]
+[node name="RpgMove" type="CharacterBody2D" unique_id=1851684641 groups=["Player"]]
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("1_6etbo")
 WalkSpeed = 150.0
-RunSpeed = 250.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1197435429]
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=1197435429]
 texture = SubResource("PlaceholderTexture2D_md8ho")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1359485799]

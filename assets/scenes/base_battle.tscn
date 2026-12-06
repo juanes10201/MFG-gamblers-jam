@@ -1,0 +1,462 @@
+[gd_scene format=3 uid="uid://dssr2umsgqokn"]
+
+[ext_resource type="Script" uid="uid://c30cnucv2u8qp" path="res://assets/scripts/base_battle.gd" id="1_od2an"]
+[ext_resource type="Shader" uid="uid://bwicrj6dfsdtt" path="res://assets/shaders/earthbound_shader.gdshader" id="2_7us2a"]
+[ext_resource type="Script" uid="uid://cwu3japg3ej51" path="res://assets/scripts/battle_ui.gd" id="2_cfmgm"]
+[ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/fonts/speedtickers-fonts/pixelart/Coder's Crux.otf" id="2_unrj8"]
+[ext_resource type="Texture2D" uid="uid://butaou4psk6a0" path="res://assets/sprites/bg/premade/Screenshot_30.png" id="3_n4jxq"]
+[ext_resource type="Script" uid="uid://d3jvqbcheavpj" path="res://assets/scripts/battle_rpg_character.gd" id="4_od2an"]
+[ext_resource type="Script" uid="uid://bxytucrwtvghl" path="res://assets/scripts/bullet_pattern.gd" id="7_n4jxq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_md8ho"]
+shader = ExtResource("2_7us2a")
+shader_parameter/horizontal_oscillation = 0.0050000002375
+shader_parameter/vertical_oscillation = 0.0
+shader_parameter/scanline_wave_frequency = 40.0
+shader_parameter/scanline_wave_speed = 2.0
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1920, 1080)
+shader_parameter/hue_shift_speed = 0.00999999977648
+shader_parameter/hue_strength = 0.0999999977648
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_md8ho"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
+size = Vector2(32, 32)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cfmgm"]
+size = Vector2(67, 93)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
+size = Vector2(173, 173)
+
+[sub_resource type="Animation" id="Animation_n4jxq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Enemy/BulletPattern/Bullets/Bullet_0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Enemy/BulletPattern/Bullets/Bullet_1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3x8am"]
+resource_name = "attack_0"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Enemy/BulletPattern/Bullets/Bullet_0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-633.245, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Enemy/BulletPattern/Bullets/Bullet_1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-633.245, -119.59)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Enemy/BulletPattern/Bullets/Bullet_2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Enemy/BulletPattern/Bullets/Bullet_3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Enemy/BulletPattern/Bullets/Bullet_4:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Enemy/BulletPattern/Bullets/Bullet_5:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Enemy/BulletPattern/Bullets/Bullet_6:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_80l8b"]
+_data = {
+&"RESET": SubResource("Animation_n4jxq"),
+&"attack_0": SubResource("Animation_3x8am")
+}
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_sw3el"]
+size = Vector2(22, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p2xam"]
+
+[sub_resource type="Animation" id="Animation_cfmgm"]
+resource_name = "ChangeAttack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RpgCharacter/BattleCamera:offset")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.56666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(69.445, 0), Vector2(-60.925, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Enemies:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.56666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(84.175, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BattleUi/Buttons:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.96666664),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-43.93503, 196.51865), Vector2(-60.97, 272.715)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BattleUi/Buttons/Row1:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.96666664),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-53.08689, 48.44607), Vector2(-95.345, 87.01)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RpgCharacter/BattleCamera:zoom")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.033333335, 0.33333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.47, 1.47), Vector2(1.105, 1.105)]
+}
+
+[sub_resource type="Animation" id="Animation_od2an"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RpgCharacter/BattleCamera:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(69.445, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Enemies:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BattleUi/Buttons:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BattleUi/Buttons/Row1:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RpgCharacter/BattleCamera:zoom")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.47, 1.47)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jjawt"]
+_data = {
+&"ChangeAttack": SubResource("Animation_cfmgm"),
+&"RESET": SubResource("Animation_od2an")
+}
+
+[node name="BattleSystem" type="Node2D" unique_id=924898087 node_paths=PackedStringArray("BattleAnim", "Player")]
+script = ExtResource("1_od2an")
+BattleAnim = NodePath("BattleAnim")
+Player = NodePath("RpgCharacter")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=892115091]
+visible = false
+scroll_scale = Vector2(0.2, 0.2)
+
+[node name="Bg" type="TextureRect" parent="Parallax2D" unique_id=2143244719]
+material = SubResource("ShaderMaterial_md8ho")
+offset_left = -2171.0002
+offset_top = -1664.0
+offset_right = 2843.9822
+offset_bottom = 2151.9736
+scale = Vector2(1.0550387, 1.0550388)
+texture = ExtResource("3_n4jxq")
+stretch_mode = 1
+
+[node name="BattleUi" type="CanvasLayer" parent="." unique_id=1067002154]
+script = ExtResource("2_cfmgm")
+
+[node name="Buttons" type="Control" parent="BattleUi" unique_id=2052403906]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Row1" type="Control" parent="BattleUi/Buttons" unique_id=1057803604]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 39.999947
+
+[node name="Button" type="Button" parent="BattleUi/Buttons/Row1" unique_id=1395299175]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 396.0
+offset_right = 257.0
+offset_bottom = 483.0
+theme_override_fonts/font = ExtResource("2_unrj8")
+theme_override_font_sizes/font_size = 47
+text = "Attack"
+
+[node name="Button2" type="Button" parent="BattleUi/Buttons/Row1" unique_id=1188177284]
+layout_mode = 0
+offset_left = 297.0
+offset_top = 436.0
+offset_right = 538.0
+offset_bottom = 521.0
+theme_override_fonts/font = ExtResource("2_unrj8")
+theme_override_font_sizes/font_size = 47
+text = "Item"
+
+[node name="Row2" type="Control" parent="BattleUi/Buttons" unique_id=1042516118]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button3" type="Button" parent="BattleUi/Buttons/Row2" unique_id=452726974]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 492.0
+offset_right = 256.0
+offset_bottom = 579.0
+theme_override_fonts/font = ExtResource("2_unrj8")
+theme_override_font_sizes/font_size = 47
+text = "Escape"
+
+[node name="Button4" type="Button" parent="BattleUi/Buttons/Row2" unique_id=1890857146]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 532.0
+offset_right = 537.0
+offset_bottom = 617.0
+theme_override_fonts/font = ExtResource("2_unrj8")
+theme_override_font_sizes/font_size = 47
+text = "Defend"
+
+[node name="RpgCharacter" type="CharacterBody2D" parent="." unique_id=1467541196]
+script = ExtResource("4_od2an")
+
+[node name="BattleCamera" type="Camera2D" parent="RpgCharacter" unique_id=1382503009]
+position = Vector2(160, 0)
+offset = Vector2(69.445, 0)
+zoom = Vector2(1.47, 1.47)
+limit_left = -441
+limit_top = -320
+limit_right = 1018
+limit_bottom = 351
+
+[node name="PlayerSprite" type="Sprite2D" parent="RpgCharacter" unique_id=91330622]
+texture = SubResource("PlaceholderTexture2D_md8ho")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RpgCharacter" unique_id=2138341769]
+shape = SubResource("RectangleShape2D_md8ho")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=121186768]
+
+[node name="Enemy" type="Area2D" parent="Enemies" unique_id=1151030540]
+position = Vector2(505, -21)
+
+[node name="PlayerSprite" type="Sprite2D" parent="Enemies/Enemy" unique_id=1978196021]
+texture = SubResource("PlaceholderTexture2D_cfmgm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Enemy" unique_id=1147377019]
+shape = SubResource("RectangleShape2D_sw3el")
+
+[node name="BulletPattern" type="Node2D" parent="Enemies/Enemy" unique_id=1876809585 node_paths=PackedStringArray("Bullets", "TemplateBullet")]
+script = ExtResource("7_n4jxq")
+Bullets = NodePath("Bullets")
+TemplateBullet = NodePath("TemplateBullet")
+BulletPatterns = Array[String](["attack_0"])
+
+[node name="AnimBulletPatterns" type="AnimationPlayer" parent="Enemies/Enemy/BulletPattern" unique_id=1063805303]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_80l8b")
+
+[node name="Bullets" type="Node2D" parent="Enemies/Enemy/BulletPattern" unique_id=1029054588]
+
+[node name="Bullet_0" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=1640791372]
+
+[node name="Bullet_1" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=822506009]
+
+[node name="Bullet_2" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=999912064]
+
+[node name="Bullet_3" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=1895070544]
+
+[node name="Bullet_4" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=2058465449]
+
+[node name="Bullet_5" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=503290013]
+
+[node name="Bullet_6" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=638562141]
+
+[node name="Bullet_7" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=765126446]
+
+[node name="Bullet_8" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=1978281900]
+
+[node name="Bullet_9" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=1712880238]
+
+[node name="Bullet_10" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=325597713]
+
+[node name="Bullet_11" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=1681038777]
+
+[node name="Bullet_12" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=578492889]
+
+[node name="Bullet_13" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=829491923]
+
+[node name="Bullet_14" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=7451219]
+
+[node name="Bullet_15" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=1463304291]
+
+[node name="Bullet_16" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=1078496616]
+
+[node name="Bullet_17" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=73296882]
+
+[node name="Bullet_18" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=1505844486]
+
+[node name="Bullet_19" type="Area2D" parent="Enemies/Enemy/BulletPattern/Bullets" unique_id=677829963]
+
+[node name="TemplateBullet" type="Area2D" parent="Enemies/Enemy/BulletPattern" unique_id=1107853911]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Enemy/BulletPattern/TemplateBullet" unique_id=242706427]
+texture = SubResource("PlaceholderTexture2D_sw3el")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Enemy/BulletPattern/TemplateBullet" unique_id=2002132665]
+shape = SubResource("RectangleShape2D_p2xam")
+
+[node name="BattleAnim" type="AnimationPlayer" parent="." unique_id=1107771851]
+libraries/ = SubResource("AnimationLibrary_jjawt")
+
+[connection signal="button_up" from="BattleUi/Buttons/Row1/Button" to="." method="_button_attack_pressed_up"]

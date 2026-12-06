@@ -1,18 +1,28 @@
 extends CharacterBody2D
 
-
+@export var PhysicsEnabled : bool = true
 @export var WalkSpeed = 300.0
-@export var RunSpeed = 450.0
+@export var MaxRunSpeed = 370.0
+@export var AccRunSpeed = 10.0
+
 var Running : bool = false
+var VelocityMod : float = 0.0
+
+var LastDirection : Vector2 
 
 func _physics_process(delta: float) -> void:
-	var h_direction := Input.get_axis("ui_left", "ui_right")
-	var v_direction := Input.get_axis("ui_up", "ui_down")
-	
-	var _vel = Vector2(h_direction, v_direction).normalized()
-	Running = Input.is_action_pressed("player_run")
-	_vel *= WalkSpeed if !Running else RunSpeed
-	
-	velocity = _vel
-	
-	move_and_slide()
+	if(PhysicsEnabled):
+		var h_direction := Input.get_axis("ui_left", "ui_right")
+		var v_direction := Input.get_axis("ui_up", "ui_down")
+		
+		var _dir = Vector2(h_direction, v_direction).normalized()
+		Running = Input.is_action_pressed("player_run")
+		if(!Running):
+			VelocityMod = WalkSpeed
+		else:
+			VelocityMod += AccRunSpeed
+			VelocityMod = clamp(VelocityMod, 0.0, MaxRunSpeed)
+		
+		velocity = _dir*VelocityMod
+		
+		move_and_slide()
