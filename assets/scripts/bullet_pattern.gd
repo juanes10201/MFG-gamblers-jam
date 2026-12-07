@@ -13,6 +13,9 @@ var Enabled : bool = false
 var setup_bullets_action: Callable:
 	get: return setup_bullets
 
+func pause_bullet_pattern() -> void:
+	PatternAnims.pause()
+
 func stop_bullet_pattern() -> void:
 	Enabled = false
 	PatternAnims.stop()

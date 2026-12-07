@@ -81,7 +81,9 @@ func set_enabled(status : bool = true) -> void:
 
 func _on_sword_area_area_entered(area: Area2D) -> void:
 	Camera.Shake(20.0, 10.0)
+	Camera.do_close_up()
 	BulletPattern.destroy_bullets_visual()
 	set_enabled(false)
 	await Global.FrameFreeze(.4, .5)
+	Camera.stop_close_up()
 	BattleSystem.hit_enemy(area, AmountDealDamage)

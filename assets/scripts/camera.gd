@@ -8,6 +8,20 @@ var ShakeEnabled : bool = true
 
 func _process(delta: float) -> void:
 	TickShake(delta)
+	if(CloseUp):
+		zoom.x = lerpf(zoom.x, InitialZoom.x+.5, 5*delta)
+		zoom.y = lerpf(zoom.y, InitialZoom.y+.5, 5*delta)
+
+@onready var InitialZoom : Vector2 = zoom
+var CloseUp : bool = false
+
+func stop_close_up() -> void:
+	CloseUp = false
+	zoom = InitialZoom
+
+func do_close_up() -> void:
+	InitialZoom = zoom
+	CloseUp = true
 
 func Shake(_shakerangestrenght: float, _shakefade: float, _override: bool = false) -> void:
 	if(!ShakeEnabled): return
