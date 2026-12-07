@@ -17,14 +17,46 @@ var CurrentBattleStatus : BattleStatus = BattleStatus.SELECTING
 @export_multiline var PossibleTooltipTexts : Array[String] = []
 @onready var AllTooltipTexts : Array[String] = PossibleTooltipTexts.duplicate()
 
+@export var TransitionAnimPlayer : AnimationPlayer
+
+@export var BattleTimeProgressBar : ProgressBar
+@export var BattleTimer : Timer
+
+@export var death_dialog : DialogicTimeline
+
+var EnabledUi : bool = true
+
+func _physics_process(delta: float) -> void:
+	if(Input.is_action_just_pressed("ui_reset")):
+		Global.restart_battle()
+
+func trigger_death_screen() -> void:
+	play_transition("instant_fade")
+	Dialogic.start(death_dialog)
+	Dialogic.timeline_ended.connect(death_screen_end)
+	EnabledUi = false
+
+func death_screen_end() -> void:
+	play_transition("fade_white")
+	await get_tree().create_timer(1.5).timeout
+	Global.restart_battle()
+
+func play_transition(transition : String):
+	TransitionAnimPlayer.play(transition)
+
 func change_fight() -> void:
+	KilledEnemyInTurn = false
+	BattleTimer.start()
 	CurrentBattleStatus = BattleStatus.FIGHT
 	BattleAnim.play("ChangeAttack")
 	Player.set_enabled(true)
+	await get_tree().create_timer(.2).timeout
 	BulletPattern.play_random_bullet_pattern()
 	Player.HitPlayerCooldown.start()
+	BattleTimer.start()
 	
 func reload_tooltip_text() -> void:
+	BattleTimer.stop()
 	TooltipText.show()
 	var _tooltip_text : String
 	if(PossibleTooltipTexts.size() > 0):
@@ -50,14 +82,32 @@ func change_select() -> void:
 	reload_tooltip_text()
 
 func _ready() -> void:
+	HitFrameShader.hide()
 	change_select()
 
 func _process(delta: float) -> void:
-	pass
+	BattleTimeProgressBar.value = BattleTimer.time_left/BattleTimer.wait_time*100
 
 func _button_attack_pressed_up() -> void:
 	change_fight()
 
 func hit_enemy(enemy : Area2D, amount_damage : int) -> void:
 	enemy.hit(amount_damage)
-	change_select()
+
+var KilledEnemyInTurn : bool = false
+
+@export var TinyHitFrameShader : ColorRect
+@export var HitFrameShader : ColorRect
+func show_tiny_hitframe() -> void:
+	TinyHitFrameShader.show()
+func hide_tiny_hitframe() -> void:
+	TinyHitFrameShader.hide()
+func show_hitframe() -> void:
+	HitFrameShader.show()
+func hide_hitframe() -> void:
+	HitFrameShader.hide()
+
+func _on_battle_timer_timeout() -> void:
+	if(CurrentBattleStatus == BattleStatus.FIGHT):
+		Player.hitted_player()
+		change_select()

@@ -6,6 +6,16 @@ const SAVE_GAME_PATH = "user://savegame.save"
 var DialoguesIdEnabled : Array[bool] = []
 var DialogueLevelId : int = 0
 
+enum ALL_DIRECTIONS{
+	up,
+	down,
+	right,
+	left,
+	center,
+	determine,
+	none
+}
+
 func _ready() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
@@ -97,3 +107,9 @@ func FrameFreeze(TimeScale, duration):
 		Engine.time_scale = 1
 		FrameFreezeEnabled = false
 #endregion
+
+func restart_scene() -> void:
+	get_tree().reload_current_scene()
+
+func restart_battle() -> void:
+	restart_scene()

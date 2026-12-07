@@ -13,6 +13,10 @@ var Enabled : bool = false
 var setup_bullets_action: Callable:
 	get: return setup_bullets
 
+func death_screen_bullets() -> void:
+	for Bullet in Bullets.get_children():
+		Bullet.move_towards_player()
+
 func pause_bullet_pattern() -> void:
 	PatternAnims.pause()
 
@@ -24,26 +28,28 @@ func destroy_bullets_visual() -> void:
 	for Bullet in Bullets.get_children():
 		Bullet.destroy_bullet()
 
-func play_random_bullet_pattern() -> void:
-	var _pattern_id : int = ceil(randf_range(0, BulletPatterns.size()-1))
-	play_bullet_pattern(_pattern_id)
+@onready var UnplayedBulletPatterns = BulletPatterns.duplicate() 
 
-func play_bullet_pattern(pattern_id : int) -> void:
+func play_random_bullet_pattern() -> void:
+	var _pattern_id : int
+	var _pattern : String
+	if(UnplayedBulletPatterns.size() > 0):
+		_pattern_id = randi_range(0, UnplayedBulletPatterns.size()-1)
+		_pattern = UnplayedBulletPatterns[_pattern_id]
+		UnplayedBulletPatterns.remove_at(_pattern_id)
+	else:
+		_pattern_id = randi_range(0, BulletPatterns.size()-1)
+		_pattern = BulletPatterns[_pattern_id]
+	print("Playing bullet pattern: " + str(_pattern))
+	play_bullet_pattern(_pattern)
+
+func play_bullet_pattern(pattern : String) -> void:
 	Enabled = true
 	show()
 	for Bullet in Bullets.get_children():
 		Bullet.show_visual()
-	print("Playing anim: " + str(BulletPatterns[pattern_id]))
-	var anim := PatternAnims.get_animation(str(BulletPatterns[pattern_id]))
-	print("largo: ", anim.length, " | speed: ", PatternAnims.speed_scale, " | activo: ", PatternAnims.active)
-	for t in anim.get_track_count():
-		print(anim.track_get_path(t), " enabled=", anim.track_is_enabled(t), " keys=", anim.track_get_key_count(t))
-		for k in anim.track_get_key_count(t):
-			print("   t=", anim.track_get_key_time(t, k), " v=", anim.track_get_key_value(t, k))
-
 	await get_tree().create_timer(0.3).timeout
-	print("Bullet_0 pos tras 0.3s: ", Bullets.get_node("Bullet_0").position)
-	PatternAnims.play(str(BulletPatterns[pattern_id]))
+	PatternAnims.play(pattern)
 
 func setup_bullets() -> void:
 	print("Setting up bullets...")
@@ -71,9 +77,11 @@ func _ready() -> void:
 	stop_bullet_pattern()
 
 func _process(delta: float) -> void:
-	if(Enabled):
-		Bullets.modulate.a = clamp(modulate.a, .5, 1.0)
-		Bullets.modulate.a = 1.0#lerpf(modulate.a, 1.0, delta*20)
-	else:
-		Bullets.modulate.a = clamp(modulate.a, .0, 0.5)
-		Bullets.modulate.a = lerpf(modulate.a, 0.0, delta*2)
+	if(!Engine.is_editor_hint()):
+		if(Enabled):
+			Bullets.modulate.a = clamp(modulate.a, .5, 1.0)
+			Bullets.modulate.a = 1.0#lerpf(modulate.a, 1.0, delta*20)
+		else:
+			Bullets.modulate.a = clamp(modulate.a, .0, 0.5)
+			Bullets.modulate.a = lerpf(modulate.a, 0.0, delta*2)
+	Bullets.modulate.a = 1.0

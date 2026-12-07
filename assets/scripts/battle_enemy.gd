@@ -13,8 +13,21 @@ func _process(delta: float) -> void:
 	elif(BattleSystemNode.CurrentBattleStatus == BattleSystemNode.BattleStatus.FIGHT):
 		global_position.x = lerpf(global_position.x, MoveAttackReference.global_position.x,7*delta)
 		global_position.y = lerpf(global_position.y, MoveAttackReference.global_position.y, 7*delta)
+@onready var SpriteShard : Node2D = $EnemySprite/ShardEmitter
+
+func on_death() -> void:
+	BattleSystemNode.show_hitframe()
+	BattleSystemNode.KilledEnemyInTurn = true
+	await get_tree().create_timer(.6).timeout
+	SpriteShard.shatter()
+	#omg he's death. like actually death
+	
 
 func hit(amount : int) -> void:
 	Life -= amount
 	if($LifeText):
 		$LifeText.text = str(Life) + " /" + str(Initiallife)
+	if(Life <= 0):
+		on_death()
+	else:
+		BattleSystemNode.show_tiny_hitframe()

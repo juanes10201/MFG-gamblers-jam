@@ -47,7 +47,7 @@ func _sword_physics(delta : float) -> void:
 		SwordUseTimer.start()
 
 @onready var SelectPosition : Vector2 = global_position
-@export var DefaultAmountHitPlayer : int = 20.0
+@export var DefaultAmountHitPlayer : int = 200.0
 @onready var HitPlayerCooldown : Timer = $HitPlayerCooldown
 
 func hitted_player(amount : int = DefaultAmountHitPlayer) -> void:
@@ -56,6 +56,9 @@ func hitted_player(amount : int = DefaultAmountHitPlayer) -> void:
 	HitPlayerCooldown.start()
 	IsKickedPlayerTime = KickedPlayerTime
 	Life -= amount
+	if(Life <= 0):
+		Life = 0
+		on_death()
 	Camera.Shake(10.0, 10.0)
 
 func _physics_process(delta: float) -> void:
@@ -78,12 +81,29 @@ func _physics_process(delta: float) -> void:
 func set_enabled(status : bool = true) -> void:
 	PhysicsEnabled = status
 
+@export var ScoreTextNode : Node2D
 
 func _on_sword_area_area_entered(area: Area2D) -> void:
 	Camera.Shake(20.0, 10.0)
 	Camera.do_close_up()
 	BulletPattern.destroy_bullets_visual()
 	set_enabled(false)
-	await Global.FrameFreeze(.4, .5)
-	Camera.stop_close_up()
+	ScoreTextNode.draw_score(AmountDealDamage, global_position+Vector2(100, -20))
 	BattleSystem.hit_enemy(area, AmountDealDamage)
+	if(!BattleSystem.KilledEnemyInTurn):
+		await Global.FrameFreeze(.4, .5)
+	else:
+		await Global.FrameFreeze(.2, .9)
+	BattleSystem.hide_hitframe()
+	BattleSystem.hide_tiny_hitframe()
+	Camera.stop_close_up()
+	BattleSystem.change_select()
+	
+
+func on_death() -> void:
+	PhysicsEnabled = false
+	BulletPattern.pause_bullet_pattern()
+	await get_tree().create_timer(.6).timeout
+	BulletPattern.death_screen_bullets()
+	await get_tree().create_timer(.3).timeout
+	BattleSystem.trigger_death_screen()

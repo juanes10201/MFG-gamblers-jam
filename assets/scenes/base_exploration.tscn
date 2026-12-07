@@ -151,5 +151,7 @@ y_sort_enabled = true
 position = Vector2(0, -2)
 script = ExtResource("5_62u72")
 
+[node name="MovingBodyGodot" type="CharacterBody2D" parent="." unique_id=201000878]
+
 [connection signal="body_entered" from="DialogArea" to="DialogArea" method="_on_body_entered"]
 [connection signal="body_exited" from="DialogArea" to="DialogArea" method="_on_body_exited"]
