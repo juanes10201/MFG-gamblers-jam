@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bcab100mc5x1t"]
+
+[ext_resource type="Script" uid="uid://ujnhymgt3p6k" path="res://assets/scripts/battle_enemy.gd" id="1_c4grc"]
+[ext_resource type="Script" uid="uid://bp4hpdsvhihif" path="res://assets/scripts/breakablesprite.gd" id="2_yaft0"]
+[ext_resource type="Theme" uid="uid://ble4nwah1byui" path="res://assets/themes/pixelart_button.tres" id="3_onbrm"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cfmgm"]
+size = Vector2(67, 93)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
+size = Vector2(173, 173)
+
+[node name="Enemy" type="Area2D" unique_id=1512092004 node_paths=PackedStringArray("BattleSystemNode", "MoveAttackReference")]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_c4grc")
+BattleSystemNode = NodePath("")
+Name = "BROKEN"
+MoveAttackReference = NodePath("MoveAttackReference")
+
+[node name="EnemySprite" type="Sprite2D" parent="." unique_id=1914747924]
+position = Vector2(-34, -45)
+texture = SubResource("PlaceholderTexture2D_cfmgm")
+centered = false
+
+[node name="ShardEmitter" type="Node2D" parent="EnemySprite" unique_id=362834807]
+script = ExtResource("2_yaft0")
+
+[node name="DeleteTimer" type="Timer" parent="EnemySprite/ShardEmitter" unique_id=1467261267]
+wait_time = 0.5
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=566276907]
+shape = SubResource("RectangleShape2D_sw3el")
+
+[node name="LifeText" type="RichTextLabel" parent="." unique_id=656732687]
+offset_left = -37.0
+offset_top = -66.0
+offset_right = 43.825012
+offset_bottom = -22.0
+theme = ExtResource("3_onbrm")
+theme_override_font_sizes/normal_font_size = 28
+text = "100/100"
+scroll_active = false
+
+[node name="MoveAttackReference" type="Marker2D" parent="." unique_id=1693934285]
+top_level = true
+position = Vector2(654, -16)

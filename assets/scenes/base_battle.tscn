@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://cwcro10fg6cfw" path="res://assets/dialogic/timeline/InBattle/in_battle_death.dtl" id="2_seukn"]
 [ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/fonts/speedtickers-fonts/pixelart/Coder's Crux.otf" id="2_unrj8"]
 [ext_resource type="Script" uid="uid://b8681fgjbtiig" path="res://assets/scripts/ui/battle_bg.gd" id="3_amp7q"]
+[ext_resource type="Resource" uid="uid://6gpqeq083qou" path="res://assets/dialogic/timeline/InBattle/in_battle_win_text.dtl" id="3_mqdwj"]
 [ext_resource type="Texture2D" uid="uid://er5yu431g1cv" path="res://assets/sprites/ui/fight-box.png" id="3_sqgdc"]
 [ext_resource type="Script" uid="uid://d3jvqbcheavpj" path="res://assets/scripts/battle_rpg_character.gd" id="4_od2an"]
 [ext_resource type="Texture2D" uid="uid://dc82epeeg3gd4" path="res://assets/sprites/bg/premade/Screenshot_31.png" id="4_sqgdc"]
@@ -1607,6 +1608,7 @@ TransitionAnimPlayer = NodePath("BattleUi/Transition/TransitionAnimPlayer")
 BattleTimeProgressBar = NodePath("BattleUi/ProgressBar")
 BattleTimer = NodePath("BattleTimer")
 death_dialog = ExtResource("2_seukn")
+won_dialog = ExtResource("3_mqdwj")
 TinyHitFrameShader = NodePath("CanvasLayer/BgShaderTinyHitFrame")
 HitFrameShader = NodePath("CanvasLayer/BgShaderHitFrame")
 
@@ -1984,7 +1986,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_sw3el")
 value = 0.78
 show_percentage = false
 
-[node name="RpgCharacter" type="CharacterBody2D" parent="." unique_id=1467541196 node_paths=PackedStringArray("BattleSystemNode", "BattleSystem", "Camera", "BulletPattern", "ScoreTextNode") groups=["Player"]]
+[node name="RpgCharacter" type="CharacterBody2D" parent="." unique_id=1467541196 node_paths=PackedStringArray("BattleSystemNode", "BattleSystem", "Camera", "BulletPattern", "ScoreTextNode", "EnemiesNode") groups=["Player"]]
 collision_layer = 3
 script = ExtResource("4_od2an")
 BattleSystemNode = NodePath("..")
@@ -1994,6 +1996,7 @@ Camera = NodePath("BattleCamera")
 BulletPattern = NodePath("../BulletPattern")
 DefaultAmountHitPlayer = 20
 ScoreTextNode = NodePath("ScoreTextNode")
+EnemiesNode = NodePath("../Enemies")
 
 [node name="SwordArea" type="Area2D" parent="RpgCharacter" unique_id=18871461]
 visible = false
@@ -2050,6 +2053,7 @@ wait_time = 0.5
 one_shot = true
 
 [node name="HitPlayerCooldown" type="Timer" parent="RpgCharacter" unique_id=2118374471]
+wait_time = 0.6
 one_shot = true
 
 [node name="Trail2D" type="Node2D" parent="RpgCharacter" unique_id=1036882959 node_paths=PackedStringArray("InitialTrail", "MainSprite")]
@@ -2078,7 +2082,6 @@ collision_mask = 0
 script = ExtResource("18_hijbn")
 BattleSystemNode = NodePath("../..")
 Name = "BROKEN"
-Life = 2
 MoveAttackReference = NodePath("MoveAttackReference")
 
 [node name="EnemySprite" type="Sprite2D" parent="Enemies/Enemy" unique_id=1978196021]

@@ -5,6 +5,7 @@ extends Area2D
 @onready var Initiallife : int = Life
 @export var MoveAttackReference : Marker2D
 @onready var SelectPosition : Vector2 = global_position
+var Dead : bool = false
 
 func _process(delta: float) -> void:
 	if(BattleSystemNode.CurrentBattleStatus == BattleSystemNode.BattleStatus.SELECTING):
@@ -18,8 +19,13 @@ func _process(delta: float) -> void:
 func on_death() -> void:
 	BattleSystemNode.show_hitframe()
 	BattleSystemNode.KilledEnemyInTurn = true
-	await get_tree().create_timer(.6).timeout
+	if($LifeText):
+		$LifeText.hide()
+	Dead = true
+	await get_tree().create_timer(.2).timeout
 	SpriteShard.shatter()
+	monitorable = false
+	monitoring = false
 	#omg he's death. like actually death
 	
 

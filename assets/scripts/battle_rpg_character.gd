@@ -82,6 +82,7 @@ func set_enabled(status : bool = true) -> void:
 	PhysicsEnabled = status
 
 @export var ScoreTextNode : Node2D
+@export var EnemiesNode : Node2D
 
 func _on_sword_area_area_entered(area: Area2D) -> void:
 	Camera.Shake(20.0, 10.0)
@@ -92,12 +93,20 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 	BattleSystem.hit_enemy(area, AmountDealDamage)
 	if(!BattleSystem.KilledEnemyInTurn):
 		await Global.FrameFreeze(.4, .5)
+		BattleSystem.change_select()
 	else:
 		await Global.FrameFreeze(.2, .9)
+		var amountdead : int = 0
+		for Enemy in EnemiesNode.get_children():
+			if(Enemy.Dead): amountdead += 1
+		print(amountdead)
+		if(amountdead >= EnemiesNode.get_child_count() ):
+			BattleSystem.won_batle()
+			SwordUseTimer.stop()
+			SwordArea.visible = false
 	BattleSystem.hide_hitframe()
 	BattleSystem.hide_tiny_hitframe()
 	Camera.stop_close_up()
-	BattleSystem.change_select()
 	
 
 func on_death() -> void:

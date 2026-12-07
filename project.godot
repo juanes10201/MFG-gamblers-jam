@@ -30,6 +30,7 @@ directories/dtl_directory={
 "in_battle_death": "res://assets/dialogic/timeline/InBattle/in_battle_death.dtl",
 "in_battle_item_select": "res://assets/dialogic/timeline/InBattle/in_battle_item_select.dtl",
 "in_battle_pray": "res://assets/dialogic/timeline/InBattle/in_battle_pray.dtl",
+"in_battle_win_text": "res://assets/dialogic/timeline/InBattle/in_battle_win_text.dtl",
 "test_timeline": "res://assets/dialogic/timeline/test_timeline.dtl"
 }
 layout/style_directory={

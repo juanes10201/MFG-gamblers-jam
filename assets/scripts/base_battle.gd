@@ -23,8 +23,13 @@ var CurrentBattleStatus : BattleStatus = BattleStatus.SELECTING
 @export var BattleTimer : Timer
 
 @export var death_dialog : DialogicTimeline
+@export var won_dialog : DialogicTimeline
 
 var EnabledUi : bool = true
+
+func won_batle() -> void:
+	EnabledUi = false
+	Dialogic.start(won_dialog)
 
 func _physics_process(delta: float) -> void:
 	if(Input.is_action_just_pressed("ui_reset")):

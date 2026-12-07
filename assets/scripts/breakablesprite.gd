@@ -68,6 +68,9 @@ func _ready() -> void:
 			shard.get_node("Polygon2D").texture = texture
 			shard.get_node("Polygon2D").polygon = t
 			shard.get_node("Polygon2D").position = -center
+			
+			shard.freeze_mode = RigidBody2D.FREEZE_MODE_KINEMATIC
+			shard.freeze = true
 
 		queue_redraw()
 		call_deferred("add_shards")
@@ -82,9 +85,11 @@ func shatter() -> void:
 	randomize()
 	get_parent().self_modulate.a = 0
 	for s in shards:
+		s.freeze = false
 		var direction = Vector2.UP.rotated(randf_range(0, 2*PI))
 		var impulse = randf_range(min_impulse, max_impulse)
 		s.apply_central_impulse(direction * impulse)
+		s.apply_torque_impulse(randf_range(-300.0, 300.0))
 		s.show()
 	$DeleteTimer.start(lifetime)
 
