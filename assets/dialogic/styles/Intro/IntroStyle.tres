@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogicStyle" format=3 uid="uid://ddsapw58cqj50"]
+
+[ext_resource type="PackedScene" uid="uid://dhsicialqpuou" path="res://assets/dialogic/styles/InBattle/CustomMiddleText/custom_middle_text.tscn" id="1_guk2w"]
+[ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="2_cu0b5"]
+[ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="3_vxnqm"]
+
+[sub_resource type="Resource" id="Resource_5yfjo"]
+script = ExtResource("2_cu0b5")
+scene = ExtResource("1_guk2w")
+overrides = {
+"global_font": "\"res://assets/fonts/mplus-1m-medium.ttf\"",
+"global_font_size": "30.0"
+}
+
+[resource]
+script = ExtResource("3_vxnqm")
+name = "IntroStyle"
+layer_info = {
+"": SubResource("Resource_5yfjo")
+}
+metadata/_latest_layer = ""

@@ -24,6 +24,8 @@ var IsKickedPlayerTime : float = 0.0
 @export var Camera : Camera2D
 @export var BulletPattern : Node2D
 
+var EndedBattle : bool = false
+
 func _move_physics(delta : float) -> void:
 	var h_direction := Input.get_axis("ui_left", "ui_right")
 	var v_direction := Input.get_axis("ui_up", "ui_down")
@@ -51,6 +53,7 @@ func _sword_physics(delta : float) -> void:
 @onready var HitPlayerCooldown : Timer = $HitPlayerCooldown
 
 func hitted_player(amount : int = DefaultAmountHitPlayer) -> void:
+	if(EndedBattle): return
 	if(IsKickedPlayerTime > 0.0 || !HitPlayerCooldown.is_stopped() || BattleSystemNode.CurrentBattleStatus != BattleSystemNode.BattleStatus.FIGHT): return
 	
 	HitPlayerCooldown.start()
@@ -104,12 +107,14 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 			BattleSystem.won_batle()
 			SwordUseTimer.stop()
 			SwordArea.visible = false
+			EndedBattle = true
 	BattleSystem.hide_hitframe()
 	BattleSystem.hide_tiny_hitframe()
 	Camera.stop_close_up()
 	
 
 func on_death() -> void:
+	if(EndedBattle): return
 	PhysicsEnabled = false
 	BulletPattern.pause_bullet_pattern()
 	await get_tree().create_timer(.6).timeout

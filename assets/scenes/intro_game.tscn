@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://cn5e3rukf87rx"]
+
+[ext_resource type="Script" uid="uid://8khlowpbtrgp" path="res://assets/scenes/intro_game.gd" id="1_ftl5e"]
+[ext_resource type="Resource" uid="uid://6mn7a5x4k6by" path="res://assets/dialogic/timeline/Intro/IntroDialogue.dtl" id="2_e2doc"]
+[ext_resource type="FontFile" uid="uid://b6jcngdqyhx5c" path="res://assets/fonts/free-comercial/chrysanthemum/Chrysanthemum-Bold.ttf" id="3_g0ua5"]
+
+[sub_resource type="Animation" id="Animation_g0ua5"]
+resource_name = "IntroDialog"
+length = 7.995
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("textPrev:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("textNext:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.36666667, 7.1666665, 7.6666665),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.6291073), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("textPrev:theme_override_font_sizes/normal_font_size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="Animation" id="Animation_7joql"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("textPrev:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("textPrev:theme_override_font_sizes/normal_font_size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [54]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("textNext:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ybmpj"]
+_data = {
+&"IntroDialog": SubResource("Animation_g0ua5"),
+&"RESET": SubResource("Animation_7joql")
+}
+
+[node name="IntroGame" type="Node2D" unique_id=57869928]
+script = ExtResource("1_ftl5e")
+DialogueTexts = Array[String](["La muerte", "Que pasa despues?", "Es imposible saber", "Pero a lo que SI nos podemos acercar....", "... es que pasa minutos antes", "......compuestos naturales como Dimethyltryptamine", "suben mas de 200 veces a donde deberia de estar normalmente", "....ondas gama del hipocampus....", ".....", "", "Un esquema similar a cuando uno intenta alcanzar un recuerdo profundo", "O peor aun.... el de un sueño, no, 1000 sueños"])
+Dialogue = ExtResource("2_e2doc")
+
+[node name="textPrev" type="RichTextLabel" parent="." unique_id=387065044]
+modulate = Color(1, 1, 1, 0)
+offset_right = 1152.0
+offset_bottom = 652.0
+theme_override_fonts/normal_font = ExtResource("3_g0ua5")
+theme_override_font_sizes/normal_font_size = 54
+text = "Prev"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="textNext" type="RichTextLabel" parent="." unique_id=132446875]
+modulate = Color(1, 1, 1, 0)
+offset_right = 1152.0
+offset_bottom = 652.0
+theme_override_fonts/normal_font = ExtResource("3_g0ua5")
+theme_override_font_sizes/normal_font_size = 54
+text = "Next"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1370992066]
+libraries/ = SubResource("AnimationLibrary_ybmpj")
+
+[node name="CooldownNextText" type="Timer" parent="." unique_id=1943529562]
+wait_time = 3.0
+one_shot = true

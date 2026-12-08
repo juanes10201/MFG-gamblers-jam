@@ -24,7 +24,6 @@
 [ext_resource type="Texture2D" uid="uid://b3cxsn725i04f" path="res://assets/sprites/ui/button_overlay1.png" id="10_kcv5c"]
 [ext_resource type="Texture2D" uid="uid://b05jvw38yxpim" path="res://assets/sprites/ui/button_overlay3.png" id="11_a0man"]
 [ext_resource type="Texture2D" uid="uid://dbqyl7isvgbnk" path="res://assets/sprites/ui/button_overlay2.png" id="12_3wiir"]
-[ext_resource type="Script" uid="uid://ujnhymgt3p6k" path="res://assets/scripts/battle_enemy.gd" id="18_hijbn"]
 [ext_resource type="Script" uid="uid://byydjff0uanvs" path="res://assets/scripts/camera.gd" id="20_rp12l"]
 [ext_resource type="Script" uid="uid://bl6h4xb451e5f" path="res://assets/scripts/template_bullet.gd" id="21_1moir"]
 [ext_resource type="Script" uid="uid://c0sqc74k461y4" path="res://assets/scripts/trail_2d.gd" id="21_5xgox"]
@@ -32,8 +31,8 @@
 [ext_resource type="Shader" uid="uid://bnjelkjn0e8xc" path="res://assets/shaders/colorize.gdshader" id="22_gxjct"]
 [ext_resource type="PackedScene" uid="uid://bbgxbc6s1uu3k" path="res://assets/nodes/score_text_node.tscn" id="25_qqyvi"]
 [ext_resource type="Script" uid="uid://bacxgqwotyofu" path="res://assets/scripts/pray_logic.gd" id="30_e4aj4"]
+[ext_resource type="PackedScene" uid="uid://bcab100mc5x1t" path="res://assets/nodes/Enemy/default_enemy.tscn" id="30_seukn"]
 [ext_resource type="Resource" uid="uid://iix12b7m8dbq" path="res://assets/dialogic/timeline/InBattle/in_battle_pray.dtl" id="31_51yi8"]
-[ext_resource type="Script" uid="uid://bp4hpdsvhihif" path="res://assets/scripts/breakablesprite.gd" id="31_mqdwj"]
 [ext_resource type="Shader" uid="uid://d1y83jtqo6uwd" path="res://assets/shaders/hit_frame.gdshader" id="32_05lx2"]
 
 [sub_resource type="Gradient" id="Gradient_05lx2"]
@@ -233,9 +232,101 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector2(1412.915, 457)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Transition:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_05lx2"]
 resource_name = "fade"
+
+[sub_resource type="Animation" id="Animation_erxk3"]
+resource_name = "fade_in_win"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1332.41, 457)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Transition:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Transition:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.03333333, 1.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xs32o"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.56666666, 1.4666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1168, 457.00006), Vector2(1168, 457.00006), Vector2(143.83691, 457), Vector2(-182.54, 457)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Transition:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 1.3666667, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Transition:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 1.3, 1.5333333, 1.5666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_seukn"]
 resource_name = "fade_white"
@@ -332,6 +423,8 @@ tracks/1/keys = {
 _data = {
 &"RESET": SubResource("Animation_51yi8"),
 &"fade": SubResource("Animation_05lx2"),
+&"fade_in_win": SubResource("Animation_erxk3"),
+&"fade_out": SubResource("Animation_xs32o"),
 &"fade_white": SubResource("Animation_seukn"),
 &"instant_fade": SubResource("Animation_amp7q")
 }
@@ -372,12 +465,6 @@ colors = PackedColorArray(0.6117647, 0.2627451, 1, 0, 0.62352943, 0.50980395, 0.
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sw3el"]
 shader = ExtResource("22_gxjct")
 shader_parameter/color = Color(0, 0, 0, 0.8)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cfmgm"]
-size = Vector2(67, 93)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
-size = Vector2(173, 173)
 
 [sub_resource type="Animation" id="Animation_n4jxq"]
 length = 0.001
@@ -428,6 +515,1127 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(505, -21)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../BulletPattern/Bullets/Bullet_1:position.x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../BulletPattern/Bullets/Bullet_0:position:x")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../BulletPattern/Bullets/Bullet_0:position:y")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../BulletPattern/Bullets/Bullet_2:position:x")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [505.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../BulletPattern/Bullets/Bullet_2:position:y")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-21.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../BulletPattern/Bullets/Bullet_3:position:x")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [505.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../BulletPattern/Bullets/Bullet_3:position:y")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-21.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../BulletPattern/Bullets/Bullet_4:position:x")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../BulletPattern/Bullets/Bullet_4:position:y")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../BulletPattern/Bullets/Bullet_5:position:x")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../BulletPattern/Bullets/Bullet_5:position:y")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../BulletPattern/Bullets/Bullet_1:position:x")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [267.60757]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../BulletPattern/Bullets/Bullet_1:position:y")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [32.84291]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../BulletPattern/Bullets/Bullet_14:position:x")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [592.365]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../BulletPattern/Bullets/Bullet_14:position:y")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("../BulletPattern/Bullets/Bullet_16:position:x")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [592.365]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("../BulletPattern/Bullets/Bullet_16:position:y")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("../BulletPattern/Bullets/Bullet_18:position:x")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [592.365]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("../BulletPattern/Bullets/Bullet_18:position:y")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("../BulletPattern/Bullets/Bullet_21:position:x")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [592.365]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("../BulletPattern/Bullets/Bullet_21:position:y")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("../BulletPattern/Bullets/Bullet_22:position:x")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [592.365]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("../BulletPattern/Bullets/Bullet_22:position:y")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("../BulletPattern/Bullets/Bullet_23:position:x")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [505.0]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("../BulletPattern/Bullets/Bullet_23:position:y")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-21.0]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("../BulletPattern/Bullets/Bullet_24:position:x")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [505.0]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("../BulletPattern/Bullets/Bullet_24:position:y")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-21.0]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("../BulletPattern/Bullets/Bullet_19:position:x")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [286.46265]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("../BulletPattern/Bullets/Bullet_19:position:y")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-266.38864]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("../BulletPattern/Bullets/Bullet_7:position:x")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [336.0]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("../BulletPattern/Bullets/Bullet_7:position:y")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [256.0]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("../BulletPattern/Bullets/Bullet_6:position:x")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [192.0]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("../BulletPattern/Bullets/Bullet_6:position:y")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [288.0]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("../BulletPattern/Bullets/Bullet_8:position:x")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [512.0]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("../BulletPattern/Bullets/Bullet_8:position:y")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [152.0]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("../BulletPattern/Bullets/Bullet_15:position:x")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [784.0]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("../BulletPattern/Bullets/Bullet_15:position:y")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-128.0]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("../BulletPattern/Bullets/Bullet_11:position:x")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [264.0]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("../BulletPattern/Bullets/Bullet_11:position:y")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-40.0]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("../BulletPattern/Bullets/Bullet_20:position:x")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [416.0]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("../BulletPattern/Bullets/Bullet_20:position:y")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-264.0]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("../BulletPattern/Bullets/Bullet_17:position:x")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [480.0]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("../BulletPattern/Bullets/Bullet_17:position:y")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [176.0]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("../BulletPattern/Bullets/Bullet_20:position")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(156.16336, 12.152267)]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("../BulletPattern/Bullets/Bullet_21:position")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(212.1347, 120.39236)]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("../BulletPattern/Bullets/Bullet_22:position")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(238.11435, -140.65855)]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("../BulletPattern/Bullets/Bullet_23:position")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(172.4544, 279.91162)]
+}
+
+[sub_resource type="Animation" id="Animation_jx8jv"]
+resource_name = "attack_circle0"
+length = 6.0249999999999995
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../BulletPattern/Bullets/Bullet_0:position:x")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.6998623, 1.3233824, 2.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, -36.805, -36.805, 56.86]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../BulletPattern/Bullets/Bullet_1:position:x")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3.7252903e-09, 0.716932, 1.348987, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 120.522804, 114.973, 216.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../BulletPattern/Bullets/Bullet_2:position:x")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3.7252903e-09, 0.6666667, 1.348987, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 267.60757, 267.60757, 368.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../BulletPattern/Bullets/Bullet_3:position:x")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.033333335, 0.6998623, 1.3233824, 2.3170698),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, -36.805, -36.805, -36.805]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../BulletPattern/Bullets/Bullet_4:position:x")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(3.7252903e-09, 0.716932, 1.3409891, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 120.522804, 120.522804, 112.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../BulletPattern/Bullets/Bullet_5:position:x")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(3.7252903e-09, 0.7, 1.348987, 2.3504028),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 267.60757, 267.60757, 264.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../BulletPattern/Bullets/Bullet_6:position:x")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.033333335, 0.6998623, 1.3695196, 2.3504028),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 56.86, 56.86, 192.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../BulletPattern/Bullets/Bullet_7:position:x")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(3.7252903e-09, 0.716932, 1.3865893, 2.3504028),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 214.328, 214.328, 336.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../BulletPattern/Bullets/Bullet_8:position:x")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(3.7252903e-09, 0.6666667, 1.336324, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 371.078, 371.078, 512.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../BulletPattern/Bullets/Bullet_9:position:x")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.033333335, 0.6998623, 1.3741847, 2.3277478),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 56.86, 56.86, -36.805]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../BulletPattern/Bullets/Bullet_10:position:x")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(3.7252903e-09, 0.716932, 1.3666667, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 214.328, 214.328, 124.243]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../BulletPattern/Bullets/Bullet_11:position:x")
+tracks/11/interp = 2
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(3.7252903e-09, 0.6666667, 1.3409891, 2.2837362, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 371.078, 371.078, 264.0, 304.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../BulletPattern/Bullets/Bullet_14:position:x")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(3.7252903e-09, 0.6333333, 1.3908552, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 784.42, 784.42, 728.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../BulletPattern/Bullets/Bullet_15:position:x")
+tracks/13/interp = 2
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.65718764, 1.4147094, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 791.885, 791.885, 784.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../BulletPattern/Bullets/Bullet_16:position:x")
+tracks/14/interp = 2
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.3908552, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 706.29, 706.29, 656.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../BulletPattern/Bullets/Bullet_17:position:x")
+tracks/15/interp = 2
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.4172662, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 480.0, 480.0, 592.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../BulletPattern/Bullets/Bullet_18:position:x")
+tracks/16/interp = 2
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.3575219, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 424.175, 424.175, 368.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../BulletPattern/Bullets/Bullet_19:position:x")
+tracks/17/interp = 2
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.61451316, 1.372035, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 286.53, 286.53, 215.708]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../BulletPattern/Bullets/Bullet_0:position:y")
+tracks/18/interp = 2
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0.03333333, 0.6998622, 1.3233824, 2.2999997),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 85.505, 85.505, 188.39]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("../BulletPattern/Bullets/Bullet_1:position:y")
+tracks/19/interp = 2
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 0.716932, 1.348987, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 53.7744, 53.7744, 160.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("../BulletPattern/Bullets/Bullet_2:position:y")
+tracks/20/interp = 2
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 0.6666667, 1.348987, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 32.84291, 32.84291, 120.0]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("../BulletPattern/Bullets/Bullet_3:position:y")
+tracks/21/interp = 2
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0.03333333, 0.6998622, 1.3316588, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -69.1, -69.1, 85.505]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("../BulletPattern/Bullets/Bullet_4:position:y")
+tracks/22/interp = 2
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.716932, 1.3487288, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -55.811, -55.811, 48.0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("../BulletPattern/Bullets/Bullet_5:position:y")
+tracks/23/interp = 2
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.3317966, 2.3504028),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -38.527, -38.527, 31.999996]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("../BulletPattern/Bullets/Bullet_6:position:y")
+tracks/24/interp = 2
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0.03333333, 0.6998622, 1.3695195, 2.3504028),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 188.39, 188.39, 288.0]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("../BulletPattern/Bullets/Bullet_7:position:y")
+tracks/25/interp = 2
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.716932, 1.3865893, 2.3504028),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 158.239, 158.239, 256.0]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("../BulletPattern/Bullets/Bullet_8:position:y")
+tracks/26/interp = 2
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.6666667, 1.336324, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 120.288, 120.288, 152.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("../BulletPattern/Bullets/Bullet_9:position:y")
+tracks/27/interp = 2
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0.03333333, 0.6998622, 1.3741846, 2.3360243),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -220.44, -220.44, -69.1]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("../BulletPattern/Bullets/Bullet_10:position:y")
+tracks/28/interp = 2
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0, 0.716932, 1.3666667, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -178.096, -178.096, -59.636]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("../BulletPattern/Bullets/Bullet_11:position:y")
+tracks/29/interp = 2
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.6666667, 1.3409891, 2.2837362, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -175.377, -175.377, -40.0, -32.0]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("../BulletPattern/Bullets/Bullet_14:position:y")
+tracks/30/interp = 2
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.3908552, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -129.27, -129.27, -248.0]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("../BulletPattern/Bullets/Bullet_15:position:y")
+tracks/31/interp = 2
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.65718764, 1.4147094, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 77.505, 77.505, -128.0]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("../BulletPattern/Bullets/Bullet_16:position:y")
+tracks/32/interp = 2
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.3908552, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -36.995, -36.995, -168.0]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("../BulletPattern/Bullets/Bullet_17:position:y")
+tracks/33/interp = 2
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.4172662, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 176.0, 176.0, 144.0]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("../BulletPattern/Bullets/Bullet_18:position:y")
+tracks/34/interp = 2
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.3575219, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -264.97, -264.97, -176.0]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("../BulletPattern/Bullets/Bullet_19:position:y")
+tracks/35/interp = 2
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0, 0.61451316, 1.372035, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -266.33, -266.33, -182.099]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("../BulletPattern/Bullets/Bullet_20:position:x")
+tracks/36/interp = 2
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 0.6401179, 1.3976398, 2.3170695),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 592.365, 592.365, 416.0]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("../BulletPattern/Bullets/Bullet_20:position:y")
+tracks/37/interp = 2
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0, 0.6401179, 1.3976398, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -278.525, -278.525, -264.0]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("../BulletPattern/Bullets/Bullet_21:position:x")
+tracks/38/interp = 2
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.3908552, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 661.145, 661.145, 504.0]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("../BulletPattern/Bullets/Bullet_22:position:x")
+tracks/39/interp = 2
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.3908552, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [592.365, 645.345, 645.345, 704.0]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("../BulletPattern/Bullets/Bullet_21:position:y")
+tracks/40/interp = 2
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.3908552, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -164.88, -164.88, -216.0]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("../BulletPattern/Bullets/Bullet_22:position:y")
+tracks/41/interp = 2
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.3908552, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 117.97, 117.97, -32.0]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("../BulletPattern/Bullets/Bullet_23:position:x")
+tracks/42/interp = 2
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0.033333335, 0.6333333, 1.3908552, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [505.0, 727.2, 727.2, 592.0]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("../BulletPattern/Bullets/Bullet_23:position:y")
+tracks/43/interp = 2
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0.033333335, 0.6333333, 1.3908552, 2.2837362),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-21.0, -249.245, -249.245, -280.0]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("../BulletPattern/Bullets/Bullet_24:position:x")
+tracks/44/interp = 2
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0, 0.6666667, 1.3916615, 2.250403),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [505.0, 164.445, 164.445, 56.0]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("../BulletPattern/Bullets/Bullet_24:position:y")
+tracks/45/interp = 2
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0, 0.6666667, 1.3916615, 2.250403),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-21.0, -278.875, -278.875, -224.0]
 }
 
 [sub_resource type="Animation" id="Animation_3x8am"]
@@ -1165,12 +2373,307 @@ tracks/19/keys = {
 "values": [Vector2(505, 215.085), Vector2(505, 215.085), Vector2(420.646, 192.162), Vector2(128.94, 365.085), Vector2(-225.35, 215.085)]
 }
 
+[sub_resource type="Animation" id="Animation_ja1y6"]
+resource_name = "attack_vertical2"
+length = 4.335
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../BulletPattern/Bullets/Bullet_0:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 1.9333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(505, -65.125), Vector2(-152, 71.78)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../BulletPattern/Bullets/Bullet_1:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.03333334, 1.8333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(505, 80.005), Vector2(-152, 216.91)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../BulletPattern/Bullets/Bullet_2:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335, 1.8333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(505, -200.905), Vector2(-152, -64)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../BulletPattern/Bullets/Bullet_3:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.8333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(505, 215.085), Vector2(-152, 351.99)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../BulletPattern/Bullets/Bullet_4:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.033333335, 0.43814504, 2.338145),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, -65.125), Vector2(505, -65.125), Vector2(-152, 71.78)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../BulletPattern/Bullets/Bullet_5:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.03333334, 0.43814504, 2.238145),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, 80.005), Vector2(505, 80.005), Vector2(-152, 216.91)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../BulletPattern/Bullets/Bullet_6:position")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.033333335, 0.43814504, 2.238145),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, -200.905), Vector2(505, -200.905), Vector2(-152, -64)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../BulletPattern/Bullets/Bullet_7:position")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.4048117, 2.238145),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, 215.085), Vector2(505, 215.085), Vector2(-152, 351.99)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../BulletPattern/Bullets/Bullet_8:position")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.033333335, 0.8237601, 2.7237601),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, -65.125), Vector2(505, -65.125), Vector2(-152, 71.78)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../BulletPattern/Bullets/Bullet_9:position")
+tracks/9/interp = 2
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.03333334, 0.8237601, 2.6237602),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, 80.005), Vector2(505, 80.005), Vector2(-152, 216.91)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../BulletPattern/Bullets/Bullet_10:position")
+tracks/10/interp = 2
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.033333335, 0.8237601, 2.6237602),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, -200.905), Vector2(505, -200.905), Vector2(-152, -64)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../BulletPattern/Bullets/Bullet_11:position")
+tracks/11/interp = 2
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.79042673, 2.6237602),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, 215.085), Vector2(505, 215.085), Vector2(-152, 351.99)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../BulletPattern/Bullets/Bullet_12:position")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.033333335, 1.2339141, 3.1339142),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, -65.125), Vector2(505, -65.125), Vector2(-152, 71.78)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../BulletPattern/Bullets/Bullet_13:position")
+tracks/13/interp = 2
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0.03333334, 1.2339141, 3.0339143),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, 80.005), Vector2(505, 80.005), Vector2(-152, 216.91)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../BulletPattern/Bullets/Bullet_14:position")
+tracks/14/interp = 2
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.033333335, 1.2339141, 3.0339143),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, -200.905), Vector2(505, -200.905), Vector2(-152, -64)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../BulletPattern/Bullets/Bullet_15:position")
+tracks/15/interp = 2
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 1.2005808, 3.0339143),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, 215.085), Vector2(505, 215.085), Vector2(-152, 351.99)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../BulletPattern/Bullets/Bullet_16:position")
+tracks/16/interp = 2
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0.033333335, 1.6405627, 3.5405626),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, -65.125), Vector2(505, -65.125), Vector2(-152, 71.78)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../BulletPattern/Bullets/Bullet_17:position")
+tracks/17/interp = 2
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0.03333334, 1.6405627, 3.4405627),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, 80.005), Vector2(505, 80.005), Vector2(-152, 216.91)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../BulletPattern/Bullets/Bullet_18:position")
+tracks/18/interp = 2
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0.033333335, 1.6405627, 3.4405627),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, -200.905), Vector2(505, -200.905), Vector2(-152, -64)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("../BulletPattern/Bullets/Bullet_19:position")
+tracks/19/interp = 2
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 1.6072294, 3.4405627),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(505, 215.085), Vector2(505, 215.085), Vector2(-152, 351.99)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("../BulletPattern/Bullets/Bullet_20:position")
+tracks/20/interp = 2
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0.033333335, 0.8666666, 2.1666667, 3.7000005),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(505, -65.125), Vector2(424.666, -110.94), Vector2(156.163, -32.063), Vector2(-225.35, -65.125)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("../BulletPattern/Bullets/Bullet_21:position")
+tracks/21/interp = 2
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0.03333334, 0.8666666, 2.1666667, 3.7000005),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(505, 80.005), Vector2(407.945, 39.316), Vector2(159.61, 113.077), Vector2(-225.35, 57.24)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("../BulletPattern/Bullets/Bullet_22:position")
+tracks/22/interp = 2
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0.033333335, 0.8666666, 2.1000001, 3.7000005),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(505, -200.905), Vector2(432.727, -228.333), Vector2(238.114, -141.589), Vector2(-225.35, -200.905)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("../BulletPattern/Bullets/Bullet_23:position")
+tracks/23/interp = 2
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.8333333, 2.1000001, 3.7666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(505, 215.085), Vector2(420.646, 192.162), Vector2(172.454, 244.302), Vector2(-225.35, 215.085)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_80l8b"]
 _data = {
 &"RESET": SubResource("Animation_n4jxq"),
+&"attack_circle0": SubResource("Animation_jx8jv"),
 &"attack_tutorial": SubResource("Animation_3x8am"),
 &"attack_vertical0": SubResource("Animation_mqdwj"),
-&"attack_vertical1": SubResource("Animation_8tjg1")
+&"attack_vertical1": SubResource("Animation_8tjg1"),
+&"attack_vertical2": SubResource("Animation_ja1y6")
 }
 
 [sub_resource type="Gradient" id="Gradient_qqyvi"]
@@ -1562,7 +3065,7 @@ shader_parameter/radial_max = 1.0
 
 [sub_resource type="Gradient" id="Gradient_erxk3"]
 offsets = PackedFloat32Array(0, 0.5551948, 1)
-colors = PackedColorArray(0.23753911, 0.23753914, 0.23753911, 1, 0, 0, 0, 1, 0.98629874, 0.44721597, 0.8136229, 1)
+colors = PackedColorArray(0.23753911, 0.23753914, 0.23753911, 1, 0, 0, 0, 1, 0.99607843, 0.84705883, 0.93333334, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_jx8jv"]
 gradient = SubResource("Gradient_erxk3")
@@ -1572,7 +3075,7 @@ fill_to = Vector2(0, 0)
 [sub_resource type="Gradient" id="Gradient_ja1y6"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ie7fx"]
-frequency = 1.0
+frequency = 0.4203
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_i8o1f"]
 noise = SubResource("FastNoiseLite_ie7fx")
@@ -1646,10 +3149,10 @@ offset_bottom = 1447.8817
 [node name="BgShaderPunch" type="ColorRect" parent="BattleBg/PossibleBgs" unique_id=354895720]
 z_index = -5
 material = SubResource("ShaderMaterial_jx8jv")
-offset_left = -246.9419
-offset_top = -104.118256
-offset_right = 2406.058
-offset_bottom = 1447.8817
+offset_left = -1296.0
+offset_top = -236.0
+offset_right = 1357.0
+offset_bottom = 1316.0
 
 [node name="Bg" type="TextureRect" parent="BattleBg" unique_id=2143244719]
 visible = false
@@ -1991,7 +3494,6 @@ collision_layer = 3
 script = ExtResource("4_od2an")
 BattleSystemNode = NodePath("..")
 BattleSystem = NodePath("..")
-Life = 999
 Camera = NodePath("BattleCamera")
 BulletPattern = NodePath("../BulletPattern")
 DefaultAmountHitPlayer = 20
@@ -2075,51 +3577,18 @@ position = Vector2(28, 0)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=121186768]
 
-[node name="Enemy" type="Area2D" parent="Enemies" unique_id=1151030540 node_paths=PackedStringArray("BattleSystemNode", "MoveAttackReference")]
+[node name="Enemy" parent="Enemies" unique_id=1512092004 node_paths=PackedStringArray("BattleSystemNode") instance=ExtResource("30_seukn")]
 position = Vector2(505, -21)
-collision_layer = 8
-collision_mask = 0
-script = ExtResource("18_hijbn")
 BattleSystemNode = NodePath("../..")
-Name = "BROKEN"
-MoveAttackReference = NodePath("MoveAttackReference")
-
-[node name="EnemySprite" type="Sprite2D" parent="Enemies/Enemy" unique_id=1978196021]
-position = Vector2(-34, -45)
-texture = SubResource("PlaceholderTexture2D_cfmgm")
-centered = false
-
-[node name="ShardEmitter" type="Node2D" parent="Enemies/Enemy/EnemySprite" unique_id=959374867]
-script = ExtResource("31_mqdwj")
-
-[node name="DeleteTimer" type="Timer" parent="Enemies/Enemy/EnemySprite/ShardEmitter" unique_id=1582432621]
-wait_time = 0.5
-one_shot = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Enemy" unique_id=1147377019]
-shape = SubResource("RectangleShape2D_sw3el")
-
-[node name="LifeText" type="RichTextLabel" parent="Enemies/Enemy" unique_id=1465614771]
-offset_left = -37.0
-offset_top = -66.0
-offset_right = 43.825012
-offset_bottom = -22.0
-theme = ExtResource("10_a0man")
-theme_override_font_sizes/normal_font_size = 28
-text = "100/100"
-scroll_active = false
-
-[node name="MoveAttackReference" type="Marker2D" parent="Enemies/Enemy" unique_id=252349534]
-top_level = true
-position = Vector2(654, -16)
 
 [node name="BulletPattern" type="Node2D" parent="." unique_id=1876809585 node_paths=PackedStringArray("Bullets", "TemplateBullet", "PatternAnims")]
 modulate = Color(1, 1, 1, 3e-45)
 position = Vector2(589.175, -21)
 script = ExtResource("7_n4jxq")
 Bullets = NodePath("Bullets")
+AmountBullets = 25
 TemplateBullet = NodePath("TemplateBullet")
-BulletPatterns = Array[String](["attack_tutorial", "attack_vertical0", "attack_vertical1"])
+BulletPatterns = Array[String](["attack_tutorial", "attack_vertical0", "attack_vertical1", "attack_circle0", "attack_vertical2"])
 PatternAnims = NodePath("AnimBulletPatterns")
 
 [node name="AnimBulletPatterns" type="AnimationPlayer" parent="BulletPattern" unique_id=1063805303]
@@ -2129,12 +3598,12 @@ libraries/ = SubResource("AnimationLibrary_80l8b")
 [node name="Bullets" type="Node2D" parent="BulletPattern" unique_id=1029054588]
 top_level = true
 
-[node name="Bullet_0" type="Area2D" parent="BulletPattern/Bullets" unique_id=343010338]
+[node name="Bullet_0" type="Area2D" parent="BulletPattern/Bullets" unique_id=1420575031]
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=939946351]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=1848145548]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2145,13 +3614,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=269818148]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=347814520]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=1171066332]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=813717257]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=202339043]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=830577142]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2159,12 +3628,12 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_1" type="Area2D" parent="BulletPattern/Bullets" unique_id=137325406]
+[node name="Bullet_1" type="Area2D" parent="BulletPattern/Bullets" unique_id=1419727211]
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=2055075494]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=726013066]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2175,13 +3644,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=1282733837]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=1230390995]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=1122664766]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=1117885544]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=1014773476]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=1990312774]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2189,13 +3658,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_2" type="Area2D" parent="BulletPattern/Bullets" unique_id=88910766]
+[node name="Bullet_2" type="Area2D" parent="BulletPattern/Bullets" unique_id=1919311990]
 position = Vector2(505, -21)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=1163421535]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=182923206]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2206,13 +3675,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=637525440]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=1795275500]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=1512771217]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=466110866]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=1555802436]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=2022424736]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2220,13 +3689,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_3" type="Area2D" parent="BulletPattern/Bullets" unique_id=901234141]
+[node name="Bullet_3" type="Area2D" parent="BulletPattern/Bullets" unique_id=721206973]
 position = Vector2(505, -21)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=1987852935]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=2094975921]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2237,13 +3706,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=81652857]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=976300526]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=781526283]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=845766515]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=1517581813]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=1586343754]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2251,13 +3720,12 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_4" type="Area2D" parent="BulletPattern/Bullets" unique_id=1769453686]
-position = Vector2(501.36243, -65.14346)
+[node name="Bullet_4" type="Area2D" parent="BulletPattern/Bullets" unique_id=224261974]
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=77339835]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=1868252276]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2268,13 +3736,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=1340273904]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=991286266]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=739945781]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=1167974026]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=74531564]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=1775701782]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2282,13 +3750,12 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_5" type="Area2D" parent="BulletPattern/Bullets" unique_id=1434810476]
-position = Vector2(501.36804, 79.8725)
+[node name="Bullet_5" type="Area2D" parent="BulletPattern/Bullets" unique_id=2142301845]
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=1848964858]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=2030963820]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2299,13 +3766,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=2120233433]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=1987496109]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=1196456296]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=947264587]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=1560006389]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=855593902]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2313,13 +3780,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_6" type="Area2D" parent="BulletPattern/Bullets" unique_id=810107920]
-position = Vector2(501.35947, -200.92395)
+[node name="Bullet_6" type="Area2D" parent="BulletPattern/Bullets" unique_id=256919154]
+position = Vector2(192, 288)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=1373066118]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=767397259]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2330,13 +3797,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=1102189790]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=228211606]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=1319296404]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=1827704725]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=1006830840]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=171778127]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2344,13 +3811,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_7" type="Area2D" parent="BulletPattern/Bullets" unique_id=879539110]
-position = Vector2(505, 215.085)
+[node name="Bullet_7" type="Area2D" parent="BulletPattern/Bullets" unique_id=1885320454]
+position = Vector2(336, 256)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=454233098]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=109644562]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2361,13 +3828,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=834241078]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=1274843524]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=228639890]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=1513386985]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=2142171735]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=602634248]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2375,13 +3842,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_8" type="Area2D" parent="BulletPattern/Bullets" unique_id=122049221]
-position = Vector2(494.24863, -65.14664)
+[node name="Bullet_8" type="Area2D" parent="BulletPattern/Bullets" unique_id=1002131739]
+position = Vector2(512, 152)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=1375726602]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=949845662]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2392,13 +3859,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=1508965774]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=154311087]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=1303963401]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=2065786415]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=1708300995]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=1749992536]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2406,13 +3873,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_9" type="Area2D" parent="BulletPattern/Bullets" unique_id=2141524568]
-position = Vector2(494.25757, 79.64762)
+[node name="Bullet_9" type="Area2D" parent="BulletPattern/Bullets" unique_id=779746649]
+position = Vector2(500.53085, 80.93628)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=2132346717]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=1563150744]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2423,13 +3890,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=281742186]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=532902835]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=2145738349]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=1029929819]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=1491040336]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=1488555273]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2437,13 +3904,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_10" type="Area2D" parent="BulletPattern/Bullets" unique_id=730072359]
-position = Vector2(494.24393, -200.92725)
+[node name="Bullet_10" type="Area2D" parent="BulletPattern/Bullets" unique_id=362521768]
+position = Vector2(500.53085, -199.97372)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=533063229]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=1278296516]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2454,13 +3921,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=1307097422]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=784759192]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=1212354347]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=1184403114]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=77722763]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=1347397514]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2468,13 +3935,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_11" type="Area2D" parent="BulletPattern/Bullets" unique_id=54340591]
-position = Vector2(505, 215.085)
+[node name="Bullet_11" type="Area2D" parent="BulletPattern/Bullets" unique_id=50930867]
+position = Vector2(264, -40)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=541638139]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=2094409679]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2485,13 +3952,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=491590981]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=548671810]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=1286220846]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=581762453]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=1398032898]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=1467135813]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2499,13 +3966,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_12" type="Area2D" parent="BulletPattern/Bullets" unique_id=1037204752]
-position = Vector2(479.2949, -65.150116)
+[node name="Bullet_12" type="Area2D" parent="BulletPattern/Bullets" unique_id=511688824]
+position = Vector2(495.47067, -63.13929)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=1560701717]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=867714419]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2516,13 +3983,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=1866873089]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=1217440295]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=557649432]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=592082712]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=1725049584]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=86733193]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2530,13 +3997,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_13" type="Area2D" parent="BulletPattern/Bullets" unique_id=871324363]
-position = Vector2(479.31128, 79.17822)
+[node name="Bullet_13" type="Area2D" parent="BulletPattern/Bullets" unique_id=619193120]
+position = Vector2(496.50488, 81.77521)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=814007716]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=29243527]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2547,13 +4014,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=87979862]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=836360607]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=2080335631]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=1098215984]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=777249206]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=1255831649]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2561,13 +4028,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_14" type="Area2D" parent="BulletPattern/Bullets" unique_id=1142957509]
-position = Vector2(479.28632, -200.93088)
+[node name="Bullet_14" type="Area2D" parent="BulletPattern/Bullets" unique_id=610286893]
+position = Vector2(592.365, 0)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=1895792707]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=1133867103]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2578,13 +4045,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=748525488]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=1885969137]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=2047690384]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=1264548768]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=1195751702]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=1574755621]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2592,13 +4059,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_15" type="Area2D" parent="BulletPattern/Bullets" unique_id=813565948]
-position = Vector2(504.99997, 215.085)
+[node name="Bullet_15" type="Area2D" parent="BulletPattern/Bullets" unique_id=624512673]
+position = Vector2(784, -128)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=2071384985]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=25072309]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2609,13 +4076,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=965191781]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=1086284630]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=2128034134]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=1961026980]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=40274883]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=1157988230]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2623,13 +4090,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_16" type="Area2D" parent="BulletPattern/Bullets" unique_id=1626415752]
-position = Vector2(487.26755, -65.18544)
+[node name="Bullet_16" type="Area2D" parent="BulletPattern/Bullets" unique_id=52101825]
+position = Vector2(592.365, 0)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=137463397]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=1305956509]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2640,13 +4107,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=25855940]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=1048010498]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=1172059861]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=1248317241]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=976370331]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=306446319]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2654,13 +4121,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_17" type="Area2D" parent="BulletPattern/Bullets" unique_id=1356022377]
-position = Vector2(487.29916, 79.39282)
+[node name="Bullet_17" type="Area2D" parent="BulletPattern/Bullets" unique_id=1911761675]
+position = Vector2(480, 176)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=951290954]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=1419876465]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2671,13 +4138,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=298504735]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=1100140717]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=1490003391]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=1439126696]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=539059803]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=793558288]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2685,13 +4152,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_18" type="Area2D" parent="BulletPattern/Bullets" unique_id=284095264]
-position = Vector2(487.25027, -200.9685)
+[node name="Bullet_18" type="Area2D" parent="BulletPattern/Bullets" unique_id=1899637937]
+position = Vector2(592.365, 0)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=2129304539]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=592763067]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2702,13 +4169,13 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=585923128]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=613920739]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=2003382818]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=510269221]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=1700106053]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=938231208]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2716,13 +4183,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_19" type="Area2D" parent="BulletPattern/Bullets" unique_id=1345145746]
-position = Vector2(504.99997, 215.085)
+[node name="Bullet_19" type="Area2D" parent="BulletPattern/Bullets" unique_id=1809959307]
+position = Vector2(286.46265, -266.38864)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=834487724]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=868508905]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -2733,13 +4200,168 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=418982578]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=2067446009]
 texture = SubResource("PlaceholderTexture2D_sw3el")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=2061995900]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=79202715]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=361226436]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=714933477]
+emitting = false
+amount = 16
+texture = SubResource("GradientTexture2D_p2xam")
+lifetime = 0.5
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_2lwlh")
+
+[node name="Bullet_20" type="Area2D" parent="BulletPattern/Bullets" unique_id=1917863793]
+position = Vector2(156.16336, 12.152267)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("21_1moir")
+
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=317417888]
+top_level = true
+z_index = 1
+position = Vector2(-1094.175, 42)
+emitting = false
+amount = 22
+texture = SubResource("GradientTexture2D_sw3el")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_p2xam")
+
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=1917020991]
+texture = SubResource("PlaceholderTexture2D_sw3el")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=703745931]
+shape = SubResource("RectangleShape2D_p2xam")
+
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=1228739692]
+emitting = false
+amount = 16
+texture = SubResource("GradientTexture2D_p2xam")
+lifetime = 0.5
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_2lwlh")
+
+[node name="Bullet_21" type="Area2D" parent="BulletPattern/Bullets" unique_id=974967151]
+position = Vector2(212.1347, 120.39236)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("21_1moir")
+
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=770752389]
+top_level = true
+z_index = 1
+position = Vector2(-1094.175, 42)
+emitting = false
+amount = 22
+texture = SubResource("GradientTexture2D_sw3el")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_p2xam")
+
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=219110586]
+texture = SubResource("PlaceholderTexture2D_sw3el")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=2037147786]
+shape = SubResource("RectangleShape2D_p2xam")
+
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=1329688295]
+emitting = false
+amount = 16
+texture = SubResource("GradientTexture2D_p2xam")
+lifetime = 0.5
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_2lwlh")
+
+[node name="Bullet_22" type="Area2D" parent="BulletPattern/Bullets" unique_id=394991556]
+position = Vector2(238.11435, -140.65855)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("21_1moir")
+
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=913439439]
+top_level = true
+z_index = 1
+position = Vector2(-1094.175, 42)
+emitting = false
+amount = 22
+texture = SubResource("GradientTexture2D_sw3el")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_p2xam")
+
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=309165408]
+texture = SubResource("PlaceholderTexture2D_sw3el")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=250348331]
+shape = SubResource("RectangleShape2D_p2xam")
+
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=949527818]
+emitting = false
+amount = 16
+texture = SubResource("GradientTexture2D_p2xam")
+lifetime = 0.5
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_2lwlh")
+
+[node name="Bullet_23" type="Area2D" parent="BulletPattern/Bullets" unique_id=1646476860]
+position = Vector2(172.4544, 279.91162)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("21_1moir")
+
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=1029947249]
+top_level = true
+z_index = 1
+position = Vector2(-1094.175, 42)
+emitting = false
+amount = 22
+texture = SubResource("GradientTexture2D_sw3el")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_p2xam")
+
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=577808894]
+texture = SubResource("PlaceholderTexture2D_sw3el")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=1761821846]
+shape = SubResource("RectangleShape2D_p2xam")
+
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=106805390]
+emitting = false
+amount = 16
+texture = SubResource("GradientTexture2D_p2xam")
+lifetime = 0.5
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_2lwlh")
+
+[node name="Bullet_24" type="Area2D" parent="BulletPattern/Bullets" unique_id=1730223516]
+position = Vector2(505, -21)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("21_1moir")
+
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=934056107]
+top_level = true
+z_index = 1
+position = Vector2(-1094.175, 42)
+emitting = false
+amount = 22
+texture = SubResource("GradientTexture2D_sw3el")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_p2xam")
+
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=373856906]
+texture = SubResource("PlaceholderTexture2D_sw3el")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=756903187]
+shape = SubResource("RectangleShape2D_p2xam")
+
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=1073031551]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -2845,5 +4467,10 @@ mouse_filter = 2
 [connection signal="body_entered" from="BulletPattern/Bullets/Bullet_17" to="BulletPattern/Bullets/Bullet_17" method="_on_body_entered"]
 [connection signal="body_entered" from="BulletPattern/Bullets/Bullet_18" to="BulletPattern/Bullets/Bullet_18" method="_on_body_entered"]
 [connection signal="body_entered" from="BulletPattern/Bullets/Bullet_19" to="BulletPattern/Bullets/Bullet_19" method="_on_body_entered"]
+[connection signal="body_entered" from="BulletPattern/Bullets/Bullet_20" to="BulletPattern/Bullets/Bullet_20" method="_on_body_entered"]
+[connection signal="body_entered" from="BulletPattern/Bullets/Bullet_21" to="BulletPattern/Bullets/Bullet_21" method="_on_body_entered"]
+[connection signal="body_entered" from="BulletPattern/Bullets/Bullet_22" to="BulletPattern/Bullets/Bullet_22" method="_on_body_entered"]
+[connection signal="body_entered" from="BulletPattern/Bullets/Bullet_23" to="BulletPattern/Bullets/Bullet_23" method="_on_body_entered"]
+[connection signal="body_entered" from="BulletPattern/Bullets/Bullet_24" to="BulletPattern/Bullets/Bullet_24" method="_on_body_entered"]
 [connection signal="body_entered" from="BulletPattern/TemplateBullet" to="BulletPattern/TemplateBullet" method="_on_body_entered"]
 [connection signal="timeout" from="BattleTimer" to="." method="_on_battle_timer_timeout"]

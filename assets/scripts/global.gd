@@ -1,10 +1,18 @@
 extends Node
 
+var return_overworld_scene: String = ""
+var was_player_cached : bool = false
+var player_position : Vector2 = Vector2()
+
 var config = ConfigFile.new()
 const SAVE_GAME_PATH = "user://savegame.save"
 
 var DialoguesIdEnabled : Array[bool] = []
 var DialogueLevelId : int = 0
+
+const BattleScene : String = "res://assets/scenes/base_battle.tscn"
+
+var LastKilledEnemiesNames : Array[String] = [] 
 
 enum ALL_DIRECTIONS{
 	up,
@@ -15,6 +23,23 @@ enum ALL_DIRECTIONS{
 	determine,
 	none
 }
+
+func start_fight(enemy_names : Array[String]) -> void:
+	LastKilledEnemiesNames = enemy_names
+	cache_overworld_scene_path()
+	get_tree().change_scene_to_file(BattleScene)
+
+func cache_overworld_scene_path() -> void:
+	return_overworld_scene = get_tree().current_scene.scene_file_path
+	var _player : CharacterBody2D = get_player()
+	was_player_cached = _player != null
+	player_position = _player.global_position if _player else Vector2(0.0,0.0)
+
+func return_to_cache_overworld() -> void:
+	print("Returning to overworld: ")
+	print("Killed enemies: " + str(LastKilledEnemiesNames))
+	get_tree().change_scene_to_file(return_overworld_scene)
+
 func _ready() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 

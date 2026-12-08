@@ -6,6 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://cmdtthufrqcvv" path="res://assets/nodes/dialog_area.tscn" id="4_6auh1"]
 [ext_resource type="Script" uid="uid://djw3re1y6kk7e" path="res://assets/scripts/player_ordering.gd" id="5_62u72"]
 [ext_resource type="Resource" uid="uid://b2g7cu2ep5o74" path="res://assets/dialogic/timeline/test_timeline.dtl" id="5_g6h3v"]
+[ext_resource type="Script" uid="uid://b2y4vbkbyakfo" path="res://assets/scripts/EnemyBattle.gd" id="7_gcgfu"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_md8ho"]
+vertices = PackedVector2Array(490, 394, 490, 150, 2063.8516, -462.95313, 2229.039, 1396.6406, -469.9375, -451.03906, 374, 150, -461.03906, 1309.3203, 374, 394)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 2, 1, 5), PackedInt32Array(6, 4, 5, 7), PackedInt32Array(3, 6, 7, 0)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-480, -461, -471, 1319, 2240, 1407, 2073, -473)])
+parsed_collision_mask = 4294967025
+source_geometry_mode = 1
+source_geometry_group_name = &"navigation"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6auh1"]
 texture = ExtResource("3_rbapv")
@@ -110,24 +119,39 @@ sources/1 = SubResource("TileSetAtlasSource_6auh1")
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_md8ho"]
 size = Vector2(32, 32)
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_sw3el"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
+size = Vector2(241.75, 233.75)
+
 [node name="BaseExploration" type="Node2D" unique_id=1339665971]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=65450901]
+z_index = -10
 offset_left = -51.0
 offset_top = -302.0
 offset_right = 1299.0
 offset_bottom = 993.0
 color = Color(0.24571776, 0.17197892, 0.3915035, 1)
 
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1711575113]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_md8ho")
+
 [node name="InGameUi" parent="." unique_id=389918137 instance=ExtResource("1_1vs6w")]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1839883761]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1839883761 groups=["navigation"]]
 tile_map_data = PackedByteArray("AAAMAAUAAQAAAAAAAAAMAAYAAQAAAAEAAAAMAAcAAQAAAAIAAAAMAAgAAQAAAAMAAAAMAAkAAQAAAAQAAAAMAAoAAQAAAAUAAAAMAAsAAQAAAAYAAAAMAAwAAQAAAAcAAAANAAUAAQABAAAAAAANAAYAAQABAAEAAAANAAcAAQABAAIAAAANAAgAAQABAAMAAAANAAkAAQABAAQAAAANAAoAAQABAAUAAAANAAsAAQABAAYAAAANAAwAAQABAAcAAAAOAAUAAQACAAAAAAAOAAYAAQACAAEAAAAOAAcAAQACAAIAAAAOAAgAAQACAAMAAAAOAAkAAQACAAQAAAAOAAoAAQACAAUAAAAOAAsAAQACAAYAAAAOAAwAAQACAAcAAAA=")
 tile_set = SubResource("TileSet_md8ho")
 
 [node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("1_ut45x")]
 y_sort_enabled = true
 position = Vector2(430, 442)
+collision_layer = 2
 
 [node name="Camera2D" type="Camera2D" parent="RpgMove" unique_id=2107735432]
 zoom = Vector2(1.47, 1.47)
@@ -151,7 +175,45 @@ y_sort_enabled = true
 position = Vector2(0, -2)
 script = ExtResource("5_62u72")
 
-[node name="MovingBodyGodot" type="CharacterBody2D" parent="." unique_id=201000878]
+[node name="EnemyBattle" type="CharacterBody2D" parent="." unique_id=201000878 node_paths=PackedStringArray("NavigationAgent")]
+position = Vector2(192, 603)
+collision_layer = 0
+script = ExtResource("7_gcgfu")
+NavigationAgent = NodePath("NavigationAgent2D")
+InitialSpeed = 250.0
+
+[node name="Sprite2D" type="Sprite2D" parent="EnemyBattle" unique_id=1501114484]
+texture = SubResource("PlaceholderTexture2D_sw3el")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyBattle" unique_id=1992115321]
+shape = SubResource("RectangleShape2D_md8ho")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="EnemyBattle" unique_id=1880634523]
+path_desired_distance = 3.0
+target_desired_distance = 3.0
+debug_path_custom_color = Color(0.8774066, 5.1596166e-05, 0.6605941, 1)
+
+[node name="ReloadPathTimer" type="Timer" parent="EnemyBattle" unique_id=1799302552]
+
+[node name="FindPlayerArea" type="Area2D" parent="EnemyBattle" unique_id=1733554021]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyBattle/FindPlayerArea" unique_id=2099504754]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_sw3el")
+
+[node name="PlayerOrdering" type="Node2D" parent="EnemyBattle" unique_id=978919058]
+y_sort_enabled = true
+position = Vector2(0, -2)
+script = ExtResource("5_62u72")
+
+[node name="CooldownAttackTimer" type="Timer" parent="EnemyBattle" unique_id=1202615439]
+wait_time = 0.5
+one_shot = true
 
 [connection signal="body_entered" from="DialogArea" to="DialogArea" method="_on_body_entered"]
 [connection signal="body_exited" from="DialogArea" to="DialogArea" method="_on_body_exited"]
+[connection signal="timeout" from="EnemyBattle/ReloadPathTimer" to="EnemyBattle" method="_on_reload_path_timeout"]
+[connection signal="body_entered" from="EnemyBattle/FindPlayerArea" to="EnemyBattle" method="_on_find_player_area_body_entered"]
+[connection signal="timeout" from="EnemyBattle/CooldownAttackTimer" to="EnemyBattle" method="_on_cooldown_attack_timer_timeout"]

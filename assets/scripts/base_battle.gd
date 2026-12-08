@@ -30,6 +30,11 @@ var EnabledUi : bool = true
 func won_batle() -> void:
 	EnabledUi = false
 	Dialogic.start(won_dialog)
+	Dialogic.timeline_ended.connect(ended_dialog_won_battle)
+	play_transition("fade_in_win")
+
+func ended_dialog_won_battle() -> void:
+	Global.return_to_cache_overworld()
 
 func _physics_process(delta: float) -> void:
 	if(Input.is_action_just_pressed("ui_reset")):
@@ -49,7 +54,8 @@ func death_screen_end() -> void:
 func play_transition(transition : String):
 	TransitionAnimPlayer.play(transition)
 
-func change_fight() -> void:
+func change_fight(force : bool = false) -> void:
+	if(CurrentBattleStatus == BattleStatus.FIGHT && !force): return
 	KilledEnemyInTurn = false
 	BattleTimer.start()
 	CurrentBattleStatus = BattleStatus.FIGHT
@@ -77,7 +83,9 @@ func reload_tooltip_text() -> void:
 	TooltipText.OgText = _tooltip_text
 	TooltipText.animate()
 
-func change_select() -> void:
+func change_select(force : bool = false) -> void:
+	BattleTimer.stop()
+	if(CurrentBattleStatus == BattleStatus.SELECTING && !force): return
 	TooltipText.hide()
 	CurrentBattleStatus = BattleStatus.SELECTING
 	BattleAnim.play("ChangeSelect")
@@ -88,7 +96,8 @@ func change_select() -> void:
 
 func _ready() -> void:
 	HitFrameShader.hide()
-	change_select()
+	play_transition("fade_out")
+	change_select(true)
 
 func _process(delta: float) -> void:
 	BattleTimeProgressBar.value = BattleTimer.time_left/BattleTimer.wait_time*100

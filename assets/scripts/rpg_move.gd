@@ -10,6 +10,11 @@ var VelocityMod : float = 0.0
 
 var LastDirection : Vector2 
 
+func _ready() -> void:
+	if(Global.was_player_cached):
+		global_position = Global.player_position
+		Global.was_player_cached = false
+
 func _physics_process(delta: float) -> void:
 	if(PhysicsEnabled):
 		var h_direction := Input.get_axis("ui_left", "ui_right")

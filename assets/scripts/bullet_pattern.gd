@@ -1,5 +1,6 @@
 @tool
 extends Node2D
+@export var DEBUGForceAttackString : String = ""
 @export var Bullets : Node2D
 @export var AmountBullets : int = 20
 @export var TemplateBullet : Node2D 
@@ -31,6 +32,9 @@ func destroy_bullets_visual() -> void:
 @onready var UnplayedBulletPatterns = BulletPatterns.duplicate() 
 
 func play_random_bullet_pattern() -> void:
+	if(DEBUGForceAttackString != ""):
+		play_bullet_pattern(DEBUGForceAttackString)
+		return
 	var _pattern_id : int
 	var _pattern : String
 	if(UnplayedBulletPatterns.size() > 0):

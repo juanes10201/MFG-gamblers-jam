@@ -8,6 +8,7 @@ var TimesDone : int = 0
 @onready var Player : CharacterBody2D = Global.get_player()
 @onready var CooldownDialog : Timer = $CooldownDialog
 
+
 func _ready() -> void:
 	pass
 

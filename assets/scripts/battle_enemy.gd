@@ -7,6 +7,9 @@ extends Area2D
 @onready var SelectPosition : Vector2 = global_position
 var Dead : bool = false
 
+func _ready() -> void:
+	reload_life_text()
+
 func _process(delta: float) -> void:
 	if(BattleSystemNode.CurrentBattleStatus == BattleSystemNode.BattleStatus.SELECTING):
 		global_position.x = lerpf(global_position.x, SelectPosition.x, 10*delta)
@@ -27,12 +30,15 @@ func on_death() -> void:
 	monitorable = false
 	monitoring = false
 	#omg he's death. like actually death
-	
+
+
+func reload_life_text() -> void:
+	if($LifeText):
+		$LifeText.text = str(Life) + "/" + str(Initiallife)
 
 func hit(amount : int) -> void:
 	Life -= amount
-	if($LifeText):
-		$LifeText.text = str(Life) + " /" + str(Initiallife)
+	reload_life_text()
 	if(Life <= 0):
 		on_death()
 	else:
