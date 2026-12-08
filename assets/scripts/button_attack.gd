@@ -6,13 +6,15 @@ var MouseEntered : bool = false
 @export var VelChangeSizeGoBack : float = 4.0
 @export var BattleSystemNode : Node2D
 
+@export var DisableWithUi : bool = true
+
 func _ready() -> void:
 	pass
 
 
 func _process(delta: float) -> void:
 	focus_mode = Control.FOCUS_NONE
-	disabled = !BattleSystemNode.EnabledUi
+	if(DisableWithUi): disabled = !BattleSystemNode.EnabledUi
 	scale.x = lerpf(scale.x, BigSize if MouseEntered && BattleSystemNode.EnabledUi else 1.0, VelChangeSize*delta if MouseEntered else VelChangeSizeGoBack*delta)
 	scale.y = lerpf(scale.y, BigSize if MouseEntered && BattleSystemNode.EnabledUi else 1.0, VelChangeSize*delta if MouseEntered else VelChangeSizeGoBack*delta)
 

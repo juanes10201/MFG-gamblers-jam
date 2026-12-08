@@ -20,6 +20,8 @@ var moving_towards_player : bool = false
 
 @onready var Player : CharacterBody2D = Global.get_player()
 func _process(delta: float) -> void:
+	monitorable = visible
+	monitoring = visible
 	if(moving_towards_player):
 		global_position.x = lerpf(global_position.x, Player.global_position.x, vel_move_towards_player*delta)
 		global_position.y = lerpf(global_position.y, Player.global_position.y, vel_move_towards_player*delta)

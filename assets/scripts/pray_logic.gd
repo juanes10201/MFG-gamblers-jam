@@ -25,3 +25,23 @@ func _on_button_pray_button_up() -> void:
 
 func _on_button_item_button_up() -> void:
 	do_item_select()
+
+
+func selected_item(id : int) -> void:
+	
+
+func _selected_item_1() -> void:
+	selected_item(0)
+
+func _selected_item_2() -> void:
+	selected_item(1)
+
+
+func _selected_item_3() -> void:
+	selected_item(2)
+
+func _selected_item_4() -> void:
+	selected_item(3)
+
+func _selected_item_5() -> void:
+	selected_item(4)
