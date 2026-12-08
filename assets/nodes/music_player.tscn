@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bgumsp43sn2f1"]
+
+[ext_resource type="Script" uid="uid://bkcqukvs6vqph" path="res://assets/scripts/global/music_player.gd" id="1_5gupd"]
+[ext_resource type="AudioStream" uid="uid://bvoj10k3d0d1w" path="res://assets/music/ambiance_sampled1.wav" id="2_3bnon"]
+[ext_resource type="AudioStream" uid="uid://dbc0igx1kedkl" path="res://assets/music/Wretched.mp3" id="3_3bnon"]
+
+[node name="MusicPlayer" type="Node2D" unique_id=1664339729 node_paths=PackedStringArray("AllMusicTypes")]
+script = ExtResource("1_5gupd")
+AllMusicTypes = {
+"memory_ambiance": NodePath("AudioAmbianceBOTW"),
+"regular_fight": NodePath("AudioFight")
+}
+
+[node name="AudioAmbianceBOTW" type="AudioStreamPlayer" parent="." unique_id=1597735800]
+stream = ExtResource("2_3bnon")
+
+[node name="AudioFight" type="AudioStreamPlayer" parent="." unique_id=530181449]
+stream = ExtResource("3_3bnon")

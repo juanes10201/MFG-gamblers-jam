@@ -20,6 +20,7 @@ Dialogic="*uid://ds2q0uclmolvu"
 Global="*uid://u31xyk7rutx2"
 GlobalPlayer="*uid://kfwd3aji31c8"
 GlobalItemLogic="*uid://chsy7joq7ek0u"
+MusicPlayer="*uid://bgumsp43sn2f1"
 
 [dialogic]
 

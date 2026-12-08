@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://6ylhdadmwh2a" path="res://assets/nodes/transition.tscn" id="24_mqdwj"]
 [ext_resource type="Texture2D" uid="uid://buwotawk2iuof" path="res://assets/sprites/ui/ui_item_menu.png" id="25_8tjg1"]
 [ext_resource type="PackedScene" uid="uid://bbgxbc6s1uu3k" path="res://assets/nodes/score_text_node.tscn" id="25_qqyvi"]
+[ext_resource type="Script" uid="uid://cgi8o3ev0v7u3" path="res://assets/scripts/control_item_select_logic.gd" id="25_xs32o"]
 [ext_resource type="Script" uid="uid://bacxgqwotyofu" path="res://assets/scripts/pray_logic.gd" id="30_e4aj4"]
 [ext_resource type="PackedScene" uid="uid://bcab100mc5x1t" path="res://assets/nodes/Enemy/default_enemy.tscn" id="30_seukn"]
 [ext_resource type="Resource" uid="uid://iix12b7m8dbq" path="res://assets/dialogic/timeline/InBattle/in_battle_pray.dtl" id="31_51yi8"]
@@ -3008,7 +3009,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 471.505, 166.71)
 script = ExtResource("9_jpbk4")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="BattleUi/Control/Buttons/Row1/ButtonAttack" unique_id=1247004739]
+[node name="Text" type="RichTextLabel" parent="BattleUi/Control/Buttons/Row1/ButtonAttack" unique_id=1247004739]
 z_index = 1
 layout_mode = 0
 offset_right = 209.0
@@ -3059,7 +3060,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 471.505, 166.71)
 script = ExtResource("9_jpbk4")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="BattleUi/Control/Buttons/Row1/ButtonPray" unique_id=1670835595]
+[node name="Text" type="RichTextLabel" parent="BattleUi/Control/Buttons/Row1/ButtonPray" unique_id=1670835595]
 z_index = 1
 layout_mode = 0
 offset_right = 209.0
@@ -3115,7 +3116,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 471.505, 166.71)
 script = ExtResource("9_jpbk4")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="BattleUi/Control/Buttons/Row2/ButtonItem" unique_id=1024689293]
+[node name="Text" type="RichTextLabel" parent="BattleUi/Control/Buttons/Row2/ButtonItem" unique_id=1024689293]
 z_index = 1
 layout_mode = 0
 offset_right = 209.0
@@ -3166,7 +3167,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 471.505, 166.71)
 script = ExtResource("9_jpbk4")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="BattleUi/Control/Buttons/Row2/ButtonEscape" unique_id=972231396]
+[node name="Text" type="RichTextLabel" parent="BattleUi/Control/Buttons/Row2/ButtonEscape" unique_id=972231396]
 z_index = 1
 layout_mode = 0
 offset_right = 209.0
@@ -3195,11 +3196,13 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_sw3el")
 value = 0.78
 show_percentage = false
 
-[node name="ControlItemSelect" type="Control" parent="BattleUi" unique_id=1376937361]
+[node name="ControlItemSelect" type="Control" parent="BattleUi" unique_id=1376937361 node_paths=PackedStringArray("ButtonsNode")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("25_xs32o")
+ButtonsNode = NodePath("Buttons")
 
 [node name="Sprite2D" type="Sprite2D" parent="BattleUi/ControlItemSelect" unique_id=593047542]
 z_index = 3
@@ -3207,11 +3210,18 @@ position = Vector2(560, 304)
 scale = Vector2(0.6130471, 0.61304706)
 texture = ExtResource("25_8tjg1")
 
-[node name="ButtonItem" type="Button" parent="BattleUi/ControlItemSelect/Sprite2D" unique_id=2125492648 node_paths=PackedStringArray("BattleSystemNode")]
-offset_left = -339.2887
-offset_top = -313.18958
-offset_right = 339.2887
-offset_bottom = -234.89224
+[node name="Buttons" type="Control" parent="BattleUi/ControlItemSelect" unique_id=85568747]
+z_index = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ButtonItem" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=2125492648 node_paths=PackedStringArray("BattleSystemNode")]
+layout_mode = 0
+offset_left = 352.00006
+offset_top = 112.000046
+offset_right = 767.942
+offset_bottom = 165.27704
 theme_override_fonts/font = ExtResource("2_unrj8")
 theme_override_font_sizes/font_size = 47
 theme_override_styles/normal = SubResource("StyleBoxFlat_sqgdc")
@@ -3227,21 +3237,53 @@ alignment = 0
 script = ExtResource("7_sqgdc")
 BattleSystemNode = NodePath("../../../..")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Sprite2D/ButtonItem" unique_id=1285948732]
+[node name="Text" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Buttons/ButtonItem" unique_id=1285948732]
 z_index = 1
 layout_mode = 0
-offset_right = 678.5774
+offset_right = 415.99994
 offset_bottom = 75.0
 mouse_filter = 2
 theme = ExtResource("10_a0man")
-theme_override_font_sizes/normal_font_size = 56
+theme_override_font_sizes/normal_font_size = 35
+text = "Text1: Test 20"
+
+[node name="ButtonItem2" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=716494240 node_paths=PackedStringArray("BattleSystemNode")]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 176.0
+offset_right = 767.942
+offset_bottom = 229.27701
+theme_override_fonts/font = ExtResource("2_unrj8")
+theme_override_font_sizes/font_size = 47
+theme_override_styles/normal = SubResource("StyleBoxFlat_sqgdc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v3kiy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kcv5c")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_51yi8")
+theme_override_styles/focus = SubResource("StyleBoxFlat_a0man")
+text = "
+
+
+"
+alignment = 0
+script = ExtResource("7_sqgdc")
+BattleSystemNode = NodePath("../../../..")
+
+[node name="Text" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Buttons/ButtonItem2" unique_id=1391494507]
+z_index = 1
+layout_mode = 0
+offset_right = 416.0
+offset_bottom = 75.0
+mouse_filter = 2
+theme = ExtResource("10_a0man")
+theme_override_font_sizes/normal_font_size = 35
 text = "Neuron: Edible +20 HP"
 
-[node name="ButtonItem2" type="Button" parent="BattleUi/ControlItemSelect/Sprite2D" unique_id=716494240 node_paths=PackedStringArray("BattleSystemNode")]
-offset_left = -339.2888
-offset_top = -208.79309
-offset_right = 339.2886
-offset_bottom = -130.49576
+[node name="ButtonItem3" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=597030860 node_paths=PackedStringArray("BattleSystemNode")]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 248.0
+offset_right = 767.942
+offset_bottom = 301.277
 theme_override_fonts/font = ExtResource("2_unrj8")
 theme_override_font_sizes/font_size = 47
 theme_override_styles/normal = SubResource("StyleBoxFlat_sqgdc")
@@ -3257,21 +3299,22 @@ alignment = 0
 script = ExtResource("7_sqgdc")
 BattleSystemNode = NodePath("../../../..")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Sprite2D/ButtonItem2" unique_id=1391494507]
+[node name="Text" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Buttons/ButtonItem3" unique_id=801401796]
 z_index = 1
 layout_mode = 0
-offset_right = 678.5774
+offset_right = 416.0
 offset_bottom = 75.0
 mouse_filter = 2
 theme = ExtResource("10_a0man")
-theme_override_font_sizes/normal_font_size = 56
+theme_override_font_sizes/normal_font_size = 35
 text = "Neuron: Edible +20 HP"
 
-[node name="ButtonItem3" type="Button" parent="BattleUi/ControlItemSelect/Sprite2D" unique_id=597030860 node_paths=PackedStringArray("BattleSystemNode")]
-offset_left = -339.2888
-offset_top = -91.34698
-offset_right = 339.2886
-offset_bottom = -13.049644
+[node name="ButtonItem4" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=1470625289 node_paths=PackedStringArray("BattleSystemNode")]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 320.0
+offset_right = 767.942
+offset_bottom = 373.277
 theme_override_fonts/font = ExtResource("2_unrj8")
 theme_override_font_sizes/font_size = 47
 theme_override_styles/normal = SubResource("StyleBoxFlat_sqgdc")
@@ -3287,21 +3330,22 @@ alignment = 0
 script = ExtResource("7_sqgdc")
 BattleSystemNode = NodePath("../../../..")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Sprite2D/ButtonItem3" unique_id=801401796]
+[node name="Text" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Buttons/ButtonItem4" unique_id=1950213616]
 z_index = 1
 layout_mode = 0
-offset_right = 678.5774
+offset_right = 416.0
 offset_bottom = 75.0
 mouse_filter = 2
 theme = ExtResource("10_a0man")
-theme_override_font_sizes/normal_font_size = 56
+theme_override_font_sizes/normal_font_size = 35
 text = "Neuron: Edible +20 HP"
 
-[node name="ButtonItem4" type="Button" parent="BattleUi/ControlItemSelect/Sprite2D" unique_id=1470625289 node_paths=PackedStringArray("BattleSystemNode")]
-offset_left = -339.2888
-offset_top = 26.099136
-offset_right = 339.2886
-offset_bottom = 104.39647
+[node name="ButtonItem5" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=1054876270 node_paths=PackedStringArray("BattleSystemNode")]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 392.0
+offset_right = 767.942
+offset_bottom = 445.277
 theme_override_fonts/font = ExtResource("2_unrj8")
 theme_override_font_sizes/font_size = 47
 theme_override_styles/normal = SubResource("StyleBoxFlat_sqgdc")
@@ -3317,44 +3361,14 @@ alignment = 0
 script = ExtResource("7_sqgdc")
 BattleSystemNode = NodePath("../../../..")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Sprite2D/ButtonItem4" unique_id=1950213616]
+[node name="Text" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Buttons/ButtonItem5" unique_id=550935564]
 z_index = 1
 layout_mode = 0
-offset_right = 678.5774
+offset_right = 416.0
 offset_bottom = 75.0
 mouse_filter = 2
 theme = ExtResource("10_a0man")
-theme_override_font_sizes/normal_font_size = 56
-text = "Neuron: Edible +20 HP"
-
-[node name="ButtonItem5" type="Button" parent="BattleUi/ControlItemSelect/Sprite2D" unique_id=1054876270 node_paths=PackedStringArray("BattleSystemNode")]
-offset_left = -339.2888
-offset_top = 143.54526
-offset_right = 339.2886
-offset_bottom = 221.84259
-theme_override_fonts/font = ExtResource("2_unrj8")
-theme_override_font_sizes/font_size = 47
-theme_override_styles/normal = SubResource("StyleBoxFlat_sqgdc")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_v3kiy")
-theme_override_styles/hover = SubResource("StyleBoxFlat_kcv5c")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_51yi8")
-theme_override_styles/focus = SubResource("StyleBoxFlat_a0man")
-text = "
-
-
-"
-alignment = 0
-script = ExtResource("7_sqgdc")
-BattleSystemNode = NodePath("../../../..")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Sprite2D/ButtonItem5" unique_id=550935564]
-z_index = 1
-layout_mode = 0
-offset_right = 678.5774
-offset_bottom = 75.0
-mouse_filter = 2
-theme = ExtResource("10_a0man")
-theme_override_font_sizes/normal_font_size = 56
+theme_override_font_sizes/normal_font_size = 35
 text = "Neuron: Edible +20 HP"
 
 [node name="RpgCharacter" type="CharacterBody2D" parent="." unique_id=1467541196 node_paths=PackedStringArray("BattleSystemNode", "BattleSystem", "Camera", "BulletPattern", "ScoreTextNode", "EnemiesNode") groups=["Player"]]
@@ -4275,10 +4289,11 @@ libraries/ = SubResource("AnimationLibrary_jjawt")
 wait_time = 11.0
 one_shot = true
 
-[node name="ItemAndPrayLogic" type="Node2D" parent="." unique_id=1969370774 node_paths=PackedStringArray("BattleSystemNode")]
+[node name="ItemAndPrayLogic" type="Node2D" parent="." unique_id=1969370774 node_paths=PackedStringArray("BattleSystemNode", "ItemSelectUi")]
 script = ExtResource("30_e4aj4")
 PrayDialog = ExtResource("31_51yi8")
 BattleSystemNode = NodePath("..")
+ItemSelectUi = NodePath("../BattleUi/ControlItemSelect")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=163780153]
 
@@ -4314,21 +4329,21 @@ mouse_filter = 2
 [connection signal="button_up" from="BattleUi/Control/Buttons/Row2/ButtonEscape" to="." method="_button_attack_pressed_up"]
 [connection signal="mouse_entered" from="BattleUi/Control/Buttons/Row2/ButtonEscape" to="BattleUi/Control/Buttons/Row2/ButtonEscape" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="BattleUi/Control/Buttons/Row2/ButtonEscape" to="BattleUi/Control/Buttons/Row2/ButtonEscape" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem" to="BattleUi/ControlItemSelect/Sprite2D/ButtonItem" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem" to="BattleUi/ControlItemSelect/Sprite2D/ButtonItem" method="_on_mouse_exited"]
-[connection signal="pressed" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem" to="ItemAndPrayLogic" method="_selected_item_1"]
-[connection signal="mouse_entered" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem2" to="BattleUi/ControlItemSelect/Sprite2D/ButtonItem2" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem2" to="BattleUi/ControlItemSelect/Sprite2D/ButtonItem2" method="_on_mouse_exited"]
-[connection signal="pressed" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem2" to="ItemAndPrayLogic" method="_selected_item_2"]
-[connection signal="mouse_entered" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem3" to="BattleUi/ControlItemSelect/Sprite2D/ButtonItem3" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem3" to="BattleUi/ControlItemSelect/Sprite2D/ButtonItem3" method="_on_mouse_exited"]
-[connection signal="pressed" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem3" to="ItemAndPrayLogic" method="_selected_item_3"]
-[connection signal="mouse_entered" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem4" to="BattleUi/ControlItemSelect/Sprite2D/ButtonItem4" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem4" to="BattleUi/ControlItemSelect/Sprite2D/ButtonItem4" method="_on_mouse_exited"]
-[connection signal="pressed" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem4" to="ItemAndPrayLogic" method="_selected_item_4"]
-[connection signal="mouse_entered" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem5" to="BattleUi/ControlItemSelect/Sprite2D/ButtonItem5" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem5" to="BattleUi/ControlItemSelect/Sprite2D/ButtonItem5" method="_on_mouse_exited"]
-[connection signal="pressed" from="BattleUi/ControlItemSelect/Sprite2D/ButtonItem5" to="ItemAndPrayLogic" method="_selected_item_5"]
+[connection signal="mouse_entered" from="BattleUi/ControlItemSelect/Buttons/ButtonItem" to="BattleUi/ControlItemSelect/Buttons/ButtonItem" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="BattleUi/ControlItemSelect/Buttons/ButtonItem" to="BattleUi/ControlItemSelect/Buttons/ButtonItem" method="_on_mouse_exited"]
+[connection signal="pressed" from="BattleUi/ControlItemSelect/Buttons/ButtonItem" to="ItemAndPrayLogic" method="_selected_item_1"]
+[connection signal="mouse_entered" from="BattleUi/ControlItemSelect/Buttons/ButtonItem2" to="BattleUi/ControlItemSelect/Buttons/ButtonItem2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="BattleUi/ControlItemSelect/Buttons/ButtonItem2" to="BattleUi/ControlItemSelect/Buttons/ButtonItem2" method="_on_mouse_exited"]
+[connection signal="pressed" from="BattleUi/ControlItemSelect/Buttons/ButtonItem2" to="ItemAndPrayLogic" method="_selected_item_2"]
+[connection signal="mouse_entered" from="BattleUi/ControlItemSelect/Buttons/ButtonItem3" to="BattleUi/ControlItemSelect/Buttons/ButtonItem3" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="BattleUi/ControlItemSelect/Buttons/ButtonItem3" to="BattleUi/ControlItemSelect/Buttons/ButtonItem3" method="_on_mouse_exited"]
+[connection signal="pressed" from="BattleUi/ControlItemSelect/Buttons/ButtonItem3" to="ItemAndPrayLogic" method="_selected_item_3"]
+[connection signal="mouse_entered" from="BattleUi/ControlItemSelect/Buttons/ButtonItem4" to="BattleUi/ControlItemSelect/Buttons/ButtonItem4" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="BattleUi/ControlItemSelect/Buttons/ButtonItem4" to="BattleUi/ControlItemSelect/Buttons/ButtonItem4" method="_on_mouse_exited"]
+[connection signal="pressed" from="BattleUi/ControlItemSelect/Buttons/ButtonItem4" to="ItemAndPrayLogic" method="_selected_item_4"]
+[connection signal="mouse_entered" from="BattleUi/ControlItemSelect/Buttons/ButtonItem5" to="BattleUi/ControlItemSelect/Buttons/ButtonItem5" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="BattleUi/ControlItemSelect/Buttons/ButtonItem5" to="BattleUi/ControlItemSelect/Buttons/ButtonItem5" method="_on_mouse_exited"]
+[connection signal="pressed" from="BattleUi/ControlItemSelect/Buttons/ButtonItem5" to="ItemAndPrayLogic" method="_selected_item_5"]
 [connection signal="area_entered" from="RpgCharacter/SwordArea" to="RpgCharacter" method="_on_sword_area_area_entered"]
 [connection signal="body_entered" from="BulletPattern/Bullets/Bullet_0" to="BulletPattern/Bullets/Bullet_0" method="_on_body_entered"]
 [connection signal="body_entered" from="BulletPattern/Bullets/Bullet_1" to="BulletPattern/Bullets/Bullet_1" method="_on_body_entered"]

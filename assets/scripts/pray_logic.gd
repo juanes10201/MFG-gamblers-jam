@@ -2,6 +2,8 @@ extends Node2D
 @export var PrayDialog : DialogicTimeline
 @export var BattleSystemNode : Node2D
 
+@export var ItemSelectUi : Control
+
 #func _ready() -> void:
 #	do_pray()
 
@@ -18,7 +20,7 @@ func do_pray() -> void:
 	BattleSystemNode.EnabledUi = false
 
 func do_item_select() -> void:
-	pass
+	ItemSelectUi.set_enabled_state(true)
 
 func _on_button_pray_button_up() -> void:
 	do_pray()
@@ -28,7 +30,9 @@ func _on_button_item_button_up() -> void:
 
 
 func selected_item(id : int) -> void:
-	
+	ItemSelectUi.set_enabled_state(false)
+	GlobalItemLogic.use_destroy_item_id(id)
+	BattleSystemNode.change_fight(false)
 
 func _selected_item_1() -> void:
 	selected_item(0)

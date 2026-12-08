@@ -30,6 +30,8 @@ var EnabledUi : bool = true
 @export var SurviveTime : float = 7.0
 @onready var FightTime : float = BattleTimer.wait_time
 
+@export var PlayAmbiance : String = "regular_fight"
+
 func won_batle() -> void:
 	EnabledUi = false
 	Dialogic.start(won_dialog)
@@ -104,6 +106,8 @@ func change_select(force : bool = false) -> void:
 	reload_tooltip_text()
 
 func _ready() -> void:
+	if(PlayAmbiance != ""):
+		MusicPlayer.change_music_type(PlayAmbiance)
 	HitFrameShader.hide()
 	play_transition("fade_out")
 	change_select(true)

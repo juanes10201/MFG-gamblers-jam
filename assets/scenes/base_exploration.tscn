@@ -5,9 +5,11 @@
 [ext_resource type="Script" uid="uid://cv5s6xdt4eoob" path="res://assets/scripts/bg_anim.gd" id="3_dbdgl"]
 [ext_resource type="Texture2D" uid="uid://duqvlvg8pmlpg" path="res://assets/sprites/tilesets/premade/Outside_A4Test.png" id="3_rbapv"]
 [ext_resource type="PackedScene" uid="uid://cmdtthufrqcvv" path="res://assets/nodes/dialog_area.tscn" id="4_6auh1"]
+[ext_resource type="Shader" uid="uid://bwmxgjhwtdoux" path="res://assets/shaders/easy_effects.gdshader" id="4_tljrj"]
 [ext_resource type="Script" uid="uid://djw3re1y6kk7e" path="res://assets/scripts/player_ordering.gd" id="5_62u72"]
 [ext_resource type="Resource" uid="uid://b2g7cu2ep5o74" path="res://assets/dialogic/timeline/test_timeline.dtl" id="5_g6h3v"]
 [ext_resource type="PackedScene" uid="uid://l0rug11cilis" path="res://assets/nodes/enemy_battle.tscn" id="7_gcgfu"]
+[ext_resource type="FontFile" uid="uid://c2f44214fpbiv" path="res://assets/fonts/speedtickers-fonts/pixelart/Vermin Vibes 1989.ttf" id="8_ekifh"]
 [ext_resource type="PackedScene" uid="uid://6ylhdadmwh2a" path="res://assets/nodes/transition.tscn" id="8_ipue2"]
 [ext_resource type="Shader" uid="uid://bwicrj6dfsdtt" path="res://assets/shaders/earthbound_shader.gdshader" id="9_w2h8o"]
 [ext_resource type="Texture2D" uid="uid://bauggj2sdxspw" path="res://assets/sprites/bg/medusas.png" id="10_dbdgl"]
@@ -360,6 +362,16 @@ animations = [{
 "speed": 1.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dbdgl"]
+shader = ExtResource("4_tljrj")
+shader_parameter/blend_mode = 23
+shader_parameter/base_source = 1
+shader_parameter/layer_source = 0
+shader_parameter/blend_color = Color(1, 1, 1, 1)
+shader_parameter/blend_uv_scale = Vector2(1, 1)
+shader_parameter/blend_uv_offset = Vector2(0, 0)
+shader_parameter/opacity = 1.0
+
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_md8ho"]
 vertices = PackedVector2Array(490, 394, 490, 150, 2063.8516, -462.95313, 2229.039, 1396.6406, -469.9375, -451.03906, 374, 150, -461.03906, 1309.3203, 374, 394)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 2, 1, 5), PackedInt32Array(6, 4, 5, 7), PackedInt32Array(3, 6, 7, 0)])
@@ -486,6 +498,19 @@ autoplay = "default"
 frame_progress = 0.0037875571
 script = ExtResource("3_dbdgl")
 
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=183787059]
+z_index = -4
+scroll_scale = Vector2(0, 0)
+
+[node name="Sprite2D2" type="AnimatedSprite2D" parent="Parallax2D2" unique_id=1036723709]
+material = SubResource("ShaderMaterial_dbdgl")
+position = Vector2(462.16666, 439.65625)
+scale = Vector2(2.5704858, 2.5704863)
+sprite_frames = SubResource("SpriteFrames_md8ho")
+autoplay = "default"
+frame_progress = 0.0037875571
+script = ExtResource("3_dbdgl")
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=65450901]
 visible = false
 z_index = -10
@@ -505,10 +530,12 @@ navigation_polygon = SubResource("NavigationPolygon_md8ho")
 tile_map_data = PackedByteArray("AAAMAAUAAQAAAAAAAAAMAAYAAQAAAAEAAAAMAAcAAQAAAAIAAAAMAAgAAQAAAAMAAAAMAAkAAQAAAAQAAAAMAAoAAQAAAAUAAAAMAAsAAQAAAAYAAAAMAAwAAQAAAAcAAAANAAUAAQABAAAAAAANAAYAAQABAAEAAAANAAcAAQABAAIAAAANAAgAAQABAAMAAAANAAkAAQABAAQAAAANAAoAAQABAAUAAAANAAsAAQABAAYAAAANAAwAAQABAAcAAAAOAAUAAQACAAAAAAAOAAYAAQACAAEAAAAOAAcAAQACAAIAAAAOAAgAAQACAAMAAAAOAAkAAQACAAQAAAAOAAoAAQACAAUAAAAOAAsAAQACAAYAAAAOAAwAAQACAAcAAAA=")
 tile_set = SubResource("TileSet_md8ho")
 
-[node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("1_ut45x")]
+[node name="RpgMove" parent="." unique_id=1851684641 node_paths=PackedStringArray("WarningText") instance=ExtResource("1_ut45x")]
 y_sort_enabled = true
 position = Vector2(430, 442)
 collision_layer = 2
+PlayAmbiance = "memory_ambiance"
+WarningText = NodePath("WarningText")
 
 [node name="Camera2D" type="Camera2D" parent="RpgMove" unique_id=2107735432]
 zoom = Vector2(1.47, 1.47)
@@ -516,6 +543,22 @@ limit_left = -630
 limit_top = -281
 limit_right = 1213
 limit_bottom = 694
+
+[node name="WarningText" type="RichTextLabel" parent="RpgMove" unique_id=2011795406]
+z_index = 2
+offset_left = -37.0
+offset_top = -32.0
+offset_right = 10.0
+offset_bottom = 18.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7490196)
+theme_override_constants/shadow_outline_size = 0
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/normal_font = ExtResource("8_ekifh")
+theme_override_font_sizes/normal_font_size = 43
+text = "!"
+scroll_active = false
+horizontal_alignment = 1
 
 [node name="DialogArea" parent="." unique_id=1589335171 instance=ExtResource("4_6auh1")]
 y_sort_enabled = true
@@ -536,7 +579,9 @@ script = ExtResource("5_62u72")
 position = Vector2(146, 559)
 ReloadPathTime = 0.3
 
-[node name="Transition" parent="." unique_id=1308687969 instance=ExtResource("8_ipue2")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1182703649]
+
+[node name="Transition" parent="CanvasLayer" unique_id=1308687969 instance=ExtResource("8_ipue2")]
 
 [connection signal="body_entered" from="DialogArea" to="DialogArea" method="_on_body_entered"]
 [connection signal="body_exited" from="DialogArea" to="DialogArea" method="_on_body_exited"]

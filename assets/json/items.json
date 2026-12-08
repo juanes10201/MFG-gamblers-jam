@@ -1,0 +1,14 @@
+{
+	"neuron": {
+		"name": "Neuron",
+		"description": "Eat your cognitive decline, recover +20 hp",
+		"description-short": "edible",
+		"heal": 20
+	},
+	"therapy": {
+		"name": "Therapy",
+		"description": "Armor",
+		"description-short": "Armor",
+		"armor": -5
+	}
+}

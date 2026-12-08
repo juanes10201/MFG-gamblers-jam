@@ -24,6 +24,14 @@ enum ALL_DIRECTIONS{
 	none
 }
 
+func load_json(path : String):
+	var file := FileAccess.open(path, FileAccess.READ)
+	if !file:
+		print("Items file not found")
+		return
+	var parsed = JSON.parse_string(file.get_as_text())
+	return parsed
+
 func start_fight(enemy_names : Array[String]) -> void:
 	LastKilledEnemiesNames = enemy_names
 	cache_overworld_scene_path()

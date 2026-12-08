@@ -55,6 +55,9 @@ func make_path(_Player : CharacterBody2D = Player) -> void:
 func _on_find_player_area_body_entered(body: Node2D) -> void:
 	CooldownAttackTimer.start()
 	Player = body
+	Player.WarningText.show()
+	await get_tree().create_timer(.7).timeout
+	Player.WarningText.hide()
 	
 func _on_reload_path_timeout() -> void:
 	make_path()

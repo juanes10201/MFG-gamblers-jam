@@ -13,7 +13,14 @@ var LastDirection : Vector2
 @onready var Sprite : AnimatedSprite2D = $MoveSprite 
 var direction : Vector2
 
+@export var PlayAmbiance : String = ""
+
+@export var WarningText : Node
+
 func _ready() -> void:
+	WarningText.hide()
+	if(PlayAmbiance != ""):
+		MusicPlayer.change_music_type(PlayAmbiance)
 	if(Global.was_player_cached):
 		global_position = Global.player_position
 		Global.was_player_cached = false
