@@ -17,7 +17,7 @@ var CurrentBattleStatus : BattleStatus = BattleStatus.SELECTING
 @export_multiline var PossibleTooltipTexts : Array[String] = []
 @onready var AllTooltipTexts : Array[String] = PossibleTooltipTexts.duplicate()
 
-@export var TransitionAnimPlayer : AnimationPlayer
+@export var TransitionAnimPlayer : Node2D
 
 @export var BattleTimeProgressBar : ProgressBar
 @export var BattleTimer : Timer
@@ -26,6 +26,9 @@ var CurrentBattleStatus : BattleStatus = BattleStatus.SELECTING
 @export var won_dialog : DialogicTimeline
 
 var EnabledUi : bool = true
+
+@export var SurviveTime : float = 7.0
+@onready var FightTime : float = BattleTimer.wait_time
 
 func won_batle() -> void:
 	EnabledUi = false
@@ -54,13 +57,19 @@ func death_screen_end() -> void:
 func play_transition(transition : String):
 	TransitionAnimPlayer.play(transition)
 
-func change_fight(force : bool = false) -> void:
+func change_fight(force : bool = false, PlayerCanFight : bool = false) -> void:
 	if(CurrentBattleStatus == BattleStatus.FIGHT && !force): return
+	Player.AlreadyHit = false
 	KilledEnemyInTurn = false
 	BattleTimer.start()
 	CurrentBattleStatus = BattleStatus.FIGHT
 	BattleAnim.play("ChangeAttack")
 	Player.set_enabled(true)
+	Player.PlayerCanFight = PlayerCanFight
+	if(!PlayerCanFight):
+		BattleTimer.wait_time = SurviveTime
+	else:
+		BattleTimer.wait_time = FightTime
 	await get_tree().create_timer(.2).timeout
 	BulletPattern.play_random_bullet_pattern()
 	Player.HitPlayerCooldown.start()
@@ -103,7 +112,7 @@ func _process(delta: float) -> void:
 	BattleTimeProgressBar.value = BattleTimer.time_left/BattleTimer.wait_time*100
 
 func _button_attack_pressed_up() -> void:
-	change_fight()
+	change_fight(false, true)
 
 func hit_enemy(enemy : Area2D, amount_damage : int) -> void:
 	enemy.hit(amount_damage)

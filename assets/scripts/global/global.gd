@@ -29,6 +29,11 @@ func start_fight(enemy_names : Array[String]) -> void:
 	cache_overworld_scene_path()
 	get_tree().change_scene_to_file(BattleScene)
 
+func play_transition(key : String) -> void:
+	var _transition : Node2D = get_group_node("UiTransition")
+	if(_transition):
+		_transition.play(key)
+
 func cache_overworld_scene_path() -> void:
 	return_overworld_scene = get_tree().current_scene.scene_file_path
 	var _player : CharacterBody2D = get_player()

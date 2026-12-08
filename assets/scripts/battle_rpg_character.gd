@@ -24,6 +24,8 @@ var IsKickedPlayerTime : float = 0.0
 @export var Camera : Camera2D
 @export var BulletPattern : Node2D
 
+@export var PlayerCanFight : bool = true
+
 var EndedBattle : bool = false
 
 func _move_physics(delta : float) -> void:
@@ -45,6 +47,7 @@ func _sword_physics(delta : float) -> void:
 	SwordAttacking = !SwordUseTimer.is_stopped()
 	SwordArea.monitoring = SwordAttacking
 	SwordArea.visible = SwordAttacking
+	if(!PlayerCanFight): return
 	if(SwordCooldownTimer.is_stopped() && Input.is_action_pressed("player_attack")):
 		SwordUseTimer.start()
 
@@ -87,17 +90,24 @@ func set_enabled(status : bool = true) -> void:
 @export var ScoreTextNode : Node2D
 @export var EnemiesNode : Node2D
 
+var AlreadyHit : bool = false
+
 func _on_sword_area_area_entered(area: Area2D) -> void:
+	if(AlreadyHit): return
 	Camera.Shake(20.0, 10.0)
 	Camera.do_close_up()
 	BulletPattern.destroy_bullets_visual()
 	set_enabled(false)
 	ScoreTextNode.draw_score(AmountDealDamage, global_position+Vector2(100, -20))
 	BattleSystem.hit_enemy(area, AmountDealDamage)
+	AlreadyHit = true
 	if(!BattleSystem.KilledEnemyInTurn):
+		print("Enemy was damaged!")
 		await Global.FrameFreeze(.4, .5)
+		print("Frame Freezed")
 		BattleSystem.change_select()
 	else:
+		print("Enemy was killed!")
 		await Global.FrameFreeze(.2, .9)
 		var amountdead : int = 0
 		for Enemy in EnemiesNode.get_children():

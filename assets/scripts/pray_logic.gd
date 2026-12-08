@@ -10,7 +10,7 @@ extends Node2D
 
 func dialog_ended() -> void:
 	BattleSystemNode.EnabledUi = true
-	BattleSystemNode.change_fight()
+	BattleSystemNode.change_fight(false, false)
 
 func do_pray() -> void:
 	Dialogic.start(PrayDialog)

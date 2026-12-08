@@ -11,10 +11,11 @@ size = Vector2(67, 93)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
 size = Vector2(173, 173)
 
-[node name="Enemy" type="Area2D" unique_id=1512092004 node_paths=PackedStringArray("MoveAttackReference")]
+[node name="Enemy" type="Area2D" unique_id=1512092004 node_paths=PackedStringArray("BattleSystemNode", "MoveAttackReference")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_c4grc")
+BattleSystemNode = NodePath("MoveAttackReference")
 Name = "BROKEN"
 MoveAttackReference = NodePath("MoveAttackReference")
 

@@ -47,11 +47,14 @@ func play_random_bullet_pattern() -> void:
 	print("Playing bullet pattern: " + str(_pattern))
 	play_bullet_pattern(_pattern)
 
+const resting_position : Vector2 = Vector2(9999.0, 9999.0)
+
 func play_bullet_pattern(pattern : String) -> void:
 	Enabled = true
 	show()
 	for Bullet in Bullets.get_children():
 		Bullet.show_visual()
+		Bullet.global_position = resting_position
 	await get_tree().create_timer(0.3).timeout
 	PatternAnims.play(pattern)
 
