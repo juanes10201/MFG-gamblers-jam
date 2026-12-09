@@ -7,6 +7,7 @@
 [ext_resource type="Theme" uid="uid://ble4nwah1byui" path="res://assets/themes/pixelart_button.tres" id="3_onbrm"]
 [ext_resource type="Shader" uid="uid://bp21wcs6vl868" path="res://assets/shaders/squiggle.gdshader" id="4_3cysr"]
 [ext_resource type="Script" uid="uid://djw3re1y6kk7e" path="res://assets/scripts/player_ordering.gd" id="4_yaft0"]
+[ext_resource type="Texture2D" uid="uid://cdhy8k2ovne2h" path="res://assets/sprites/enemies/enemy-placeholder-blue-colored.png" id="5_vfuhc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
 size = Vector2(173, 173)
@@ -117,11 +118,11 @@ centered = false
 flip_h = true
 
 [node name="EnemySprite" type="Sprite2D" parent="." unique_id=1914747924]
-self_modulate = Color(0.77254903, 0.57254905, 0.9843137, 0.8784314)
+self_modulate = Color(0.8921638, 0.7808949, 0.96938056, 0.8784314)
 material = SubResource("ShaderMaterial_p3803")
 position = Vector2(-118, -105.99999)
 scale = Vector2(0.21833166, 0.21833168)
-texture = ExtResource("2_onbrm")
+texture = ExtResource("5_vfuhc")
 centered = false
 flip_h = true
 

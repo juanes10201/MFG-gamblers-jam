@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://dr7l4sjlberc2"]
+
+[ext_resource type="Script" uid="uid://d3jvqbcheavpj" path="res://assets/scripts/battle_rpg_character.gd" id="1_4jqsb"]
+[ext_resource type="Script" uid="uid://byydjff0uanvs" path="res://assets/scripts/camera.gd" id="2_johbg"]
+[ext_resource type="Texture2D" uid="uid://b5os7k1fnjx3n" path="res://assets/sprites/player/test-uncolored.png" id="3_b2ise"]
+[ext_resource type="Script" uid="uid://c4pkcsijgj8o7" path="res://assets/scripts/juice_stretch_logic.gd" id="4_24jwm"]
+[ext_resource type="Texture2D" uid="uid://cl6t2nftmkrfb" path="res://assets/sprites/overworld/char_sprites/char5.png" id="4_johbg"]
+[ext_resource type="Theme" uid="uid://ble4nwah1byui" path="res://assets/themes/pixelart_button.tres" id="5_b7v0i"]
+[ext_resource type="FontFile" uid="uid://di6vq77welkbe" path="res://assets/fonts/free-comercial/chrysanthemum/Chrysanthemum-BoldItalic.otf" id="6_6glt2"]
+[ext_resource type="PackedScene" uid="uid://bu7a3g61q8vhu" path="res://assets/nodes/trail_2d.tscn" id="7_11ljb"]
+[ext_resource type="PackedScene" uid="uid://bbgxbc6s1uu3k" path="res://assets/nodes/score_text_node.tscn" id="8_8qfpp"]
+
+[sub_resource type="Gradient" id="Gradient_jvxrm"]
+offsets = PackedFloat32Array(0, 0.64117646, 1)
+colors = PackedColorArray(0.353075, 0.543013, 0.52927047, 0, 0.45882353, 0.48235294, 0.7254902, 0.101960786, 0.45490196, 0.50980395, 0.64705884, 0.23921569)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrcy"]
+size = Vector2(79, 139)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_p2xam"]
+size = Vector2(78, 129)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ja1y6"]
+atlas = ExtResource("3_b2ise")
+region = Rect2(547, 0, 547, 1073)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_md8ho"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ja1y6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
+size = Vector2(32, 32)
+
+[node name="RpgCharacter" type="CharacterBody2D" unique_id=1256048113 node_paths=PackedStringArray("Camera", "ScoreTextNode") groups=["Player"]]
+collision_layer = 3
+script = ExtResource("1_4jqsb")
+Camera = NodePath("BattleCamera")
+DefaultAmountHitPlayer = 20
+ScoreTextNode = NodePath("ScoreTextNode")
+
+[node name="Trail2D" parent="." unique_id=1394217941 node_paths=PackedStringArray("MainSprite") instance=ExtResource("7_11ljb")]
+visible = false
+TrailGradients = Array[Gradient]([SubResource("Gradient_jvxrm")])
+MainSprite = NodePath("../PlayerSprite")
+
+[node name="SwordArea" type="Area2D" parent="." unique_id=631418724]
+visible = false
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwordArea" unique_id=734028391]
+position = Vector2(34.5, -8.5)
+shape = SubResource("RectangleShape2D_onrcy")
+
+[node name="Sprite2D" type="Sprite2D" parent="SwordArea" unique_id=1044129170]
+position = Vector2(29.5, -7.25)
+scale = Vector2(0.88461536, 0.8875969)
+texture = SubResource("PlaceholderTexture2D_p2xam")
+
+[node name="BattleCamera" type="Camera2D" parent="." unique_id=1045549686]
+position = Vector2(69.445, 0)
+offset = Vector2(69.445, 0)
+zoom = Vector2(1.47, 1.47)
+limit_left = -245
+limit_top = -320
+limit_right = 1018
+limit_bottom = 351
+limit_smoothed = true
+script = ExtResource("2_johbg")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=456311660]
+scale = Vector2(2, 2)
+texture = ExtResource("4_johbg")
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=166929647]
+visible = false
+scale = Vector2(0.21, 0.21)
+sprite_frames = SubResource("SpriteFrames_md8ho")
+
+[node name="JuiceStretchLogic" type="Node2D" parent="PlayerSprite" unique_id=1555023874]
+script = ExtResource("4_24jwm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=185657177]
+shape = SubResource("RectangleShape2D_md8ho")
+
+[node name="LifePlayerText" type="RichTextLabel" parent="." unique_id=1517035468]
+offset_left = -32.0
+offset_top = -56.0
+offset_right = 96.0
+offset_bottom = -12.0
+theme = ExtResource("5_b7v0i")
+theme_override_fonts/normal_font = ExtResource("6_6glt2")
+theme_override_font_sizes/normal_font_size = 19
+text = "100/100"
+scroll_active = false
+
+[node name="Area2D" type="Area2D" parent="." unique_id=264571775]
+
+[node name="SwordUseTimer" type="Timer" parent="." unique_id=627792951]
+wait_time = 0.2
+one_shot = true
+
+[node name="SwordCooldownTimer" type="Timer" parent="." unique_id=1880660307]
+wait_time = 0.5
+one_shot = true
+
+[node name="HitPlayerCooldown" type="Timer" parent="." unique_id=281657262]
+wait_time = 0.6
+one_shot = true
+
+[node name="ScoreTextNode" parent="." unique_id=1628671978 instance=ExtResource("8_8qfpp")]
+position = Vector2(28, 0)
+
+[connection signal="area_entered" from="SwordArea" to="." method="_on_sword_area_area_entered"]

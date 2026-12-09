@@ -17,8 +17,9 @@ var Trails : Array[Node2D] = []
 @export var MainSprite : Node2D
 
 func _make_material_unique(_node : Node2D) -> void:
-	var unique_material = _node.material.duplicate()
-	_node.material = unique_material
+	if(_node):
+		var unique_material = _node.material.duplicate()
+		_node.material = unique_material
 
 func _ready() -> void:
 	Trails.append(InitialTrail)

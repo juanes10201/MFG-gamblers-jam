@@ -30,6 +30,8 @@ var PreviousDetectDirection : int = -1
 @export var ChasingShaderStrength : float = 4.865
 @onready var DefaultShaderStrength : float = 1.0
  
+@export var DragMovement : bool = false
+
 func _ready() -> void:
 	ReloadPathTimer.wait_time = ReloadPathTime
 	if(get_path() in Global.LastKilledEnemiesNames):
@@ -41,7 +43,22 @@ var LastDirection : Vector2
 @export var ChaseRect : Node
 var SpriteNode : AnimatedSprite2D
 
+@export var TrailNode : Node2D
+@export var TrailSprite : AnimatedSprite2D
+
+@export var DragMovementCooldown : float = 0.5
+var CurrentDragMovement : float = 0.0
+
+var MaxShake : float = 10.0
+var MinShake : float = 5.0
+
 func _physics_process(delta: float) -> void:
+	if(PlayerIn && !FoundPlayer && Player.global_position.distance_to(global_position) < MaxDistancePlayer):
+		FoundPlayer = true
+		ChaseRect.show()
+		MusicPlayer.change_music_type("chase_ambiance")
+		make_path(Player)
+		ReloadPathTimer.start()
 	if(PreviousEnemyType != EnemyType):
 		PreviousEnemyType = EnemyType
 		for _i in range(EnemyTypesNodes.get_child_count()):
@@ -49,6 +66,8 @@ func _physics_process(delta: float) -> void:
 		var VisibleSpriteMainNode : Node2D = EnemyTypesNodes.get_child(EnemyType)
 		VisibleSpriteMainNode.show()
 		SpriteNode = VisibleSpriteMainNode.get_node("MoveSprite")
+		TrailSprite.sprite_frames = SpriteNode.sprite_frames
+		TrailNode.MainSprite = SpriteNode
 	if(PreviousDetectDirection != DetectDirection):
 		PreviousDetectDirection = DetectDirection
 		if(DetectDirection == 0):
@@ -74,7 +93,16 @@ func _physics_process(delta: float) -> void:
 				MusicPlayer.go_to_previous_music_type()
 				FoundPlayer = false
 				ChaseRect.hide()
-			CurrentSpeed += Acc*delta
+			if(!DragMovement):
+				CurrentSpeed += Acc*delta
+			else:
+				CurrentSpeed -= Acc*delta
+				CurrentDragMovement -= delta
+				if(CurrentDragMovement <= 0.0):
+					CurrentSpeed = MaxSpeed
+					CurrentDragMovement = DragMovementCooldown
+					var _shake : float = MinShake+(MaxShake-MinShake)*(global_position.distance_to(Player.global_position)/MaxDistancePlayer)
+					Player.Camera.Shake(_shake, 10.0, true)
 			CurrentSpeed = clampf(CurrentSpeed, InitialSpeed, MaxSpeed)
 			velocity = direction * CurrentSpeed
 			move_and_slide()
@@ -104,11 +132,14 @@ func _on_reload_path_timeout() -> void:
 	if(!Engine.is_editor_hint()):
 		make_path()
 
+var PlayerIn : bool = false
 
 func _on_cooldown_attack_timer_timeout() -> void:
 	if(!Engine.is_editor_hint()):
-		FoundPlayer = true
-		ChaseRect.show()
-		MusicPlayer.change_music_type("chase_ambiance")
-		make_path(Player)
-		ReloadPathTimer.start()
+		PlayerIn = true
+
+
+
+func _on_find_player_area_body_exited(body: Node2D) -> void:
+	if(!Engine.is_editor_hint()):
+		PlayerIn = false

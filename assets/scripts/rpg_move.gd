@@ -16,6 +16,7 @@ var direction : Vector2
 @export var PlayAmbiance : String = ""
 
 @export var WarningText : Node
+@onready var Camera : Camera2D = $Camera2D
 
 func _ready() -> void:
 	WarningText.hide()

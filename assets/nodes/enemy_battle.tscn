@@ -9,6 +9,8 @@
 [ext_resource type="SpriteFrames" uid="uid://djaqcp2alfsek" path="res://assets/resources/overworld_enemy_move_sprite1.tres" id="6_fhiy2"]
 [ext_resource type="Shader" uid="uid://cwx423wvhvuev" path="res://assets/shaders/squiggle2.gdshader" id="6_tu8ia"]
 [ext_resource type="SpriteFrames" uid="uid://ve8xra76uo5" path="res://assets/resources/overworld_enemy_move_sprite2.tres" id="7_tu8ia"]
+[ext_resource type="Script" uid="uid://c0sqc74k461y4" path="res://assets/scripts/trail_2d.gd" id="10_874l1"]
+[ext_resource type="Shader" uid="uid://bnjelkjn0e8xc" path="res://assets/shaders/colorize.gdshader" id="11_cwlb4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
 size = Vector2(159.23438, 162.23438)
@@ -16,8 +18,8 @@ size = Vector2(159.23438, 162.23438)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p2xam"]
 size = Vector2(97.5, 627)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
-size = Vector2(60, 62.5)
+[sub_resource type="CircleShape2D" id="CircleShape2D_tu8ia"]
+radius = 17.004135
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ekifh"]
 shader = ExtResource("2_fhiy2")
@@ -80,14 +82,24 @@ shader_parameter/strength = 1.0
 shader_parameter/fps = 6.0
 shader_parameter/noise = SubResource("NoiseTexture2D_o0ndx")
 
-[node name="EnemyBattle" type="CharacterBody2D" unique_id=30977985 node_paths=PackedStringArray("NavigationAgent", "EnemyTypesNodes")]
+[sub_resource type="Gradient" id="Gradient_jvxrm"]
+offsets = PackedFloat32Array(0, 0.64117646, 1)
+colors = PackedColorArray(0.353075, 0.543013, 0.52927047, 0, 0.45882353, 0.48235294, 0.7254902, 0.101960786, 0.45490196, 0.50980395, 0.64705884, 0.23921569)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sw3el"]
+shader = ExtResource("11_cwlb4")
+shader_parameter/color = Color(0, 0, 0, 0.8)
+
+[node name="EnemyBattle" type="CharacterBody2D" unique_id=30977985 node_paths=PackedStringArray("NavigationAgent", "EnemyTypesNodes", "TrailNode", "TrailSprite")]
 collision_layer = 0
 script = ExtResource("1_6e6db")
 NavigationAgent = NodePath("NavigationAgent2D")
 InitialSpeed = 250.0
 MaxDistancePlayer = 460.0
+DistanceStartBattlePlayer = 30.0
 EnemyTypesNodes = NodePath("Types")
-ChasingShaderStrength = null
+TrailNode = NodePath("Trail2D")
+TrailSprite = NodePath("Trail2D/SpriteTrail")
 
 [node name="FindPlayerArea" type="Area2D" parent="." unique_id=66547803]
 collision_layer = 0
@@ -102,11 +114,12 @@ position = Vector2(-6.75, 253.5)
 shape = SubResource("RectangleShape2D_p2xam")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=771411477]
-shape = SubResource("RectangleShape2D_md8ho")
+position = Vector2(0, 0.375)
+shape = SubResource("CircleShape2D_tu8ia")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=943002085]
-path_desired_distance = 1.0
-target_desired_distance = 0.1
+path_desired_distance = 60.0
+target_desired_distance = 30.0
 debug_path_custom_color = Color(0.8774066, 5.1596166e-05, 0.6605941, 1)
 
 [node name="ReloadPathTimer" type="Timer" parent="." unique_id=1471345518]
@@ -193,6 +206,23 @@ animation = &"idle_down"
 script = ExtResource("4_x3sop")
 Character = NodePath("../../..")
 
+[node name="Trail2D" type="Node2D" parent="." unique_id=1394217941 node_paths=PackedStringArray("InitialTrail", "MainSprite")]
+script = ExtResource("10_874l1")
+TrailGradients = Array[Gradient]([SubResource("Gradient_jvxrm")])
+AmountTrails = 7
+TimeIntervalTrail = 0.1
+TimeRemoveIntervalTrail = 0.1
+InitialTrail = NodePath("SpriteTrail")
+MainSprite = NodePath("../Types/Type0/MoveSprite")
+
+[node name="SpriteTrail" type="AnimatedSprite2D" parent="Trail2D" unique_id=1924765505]
+z_index = -1
+material = SubResource("ShaderMaterial_sw3el")
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_rvfah")
+animation = &"idle_down"
+
 [connection signal="body_entered" from="FindPlayerArea" to="." method="_on_find_player_area_body_entered"]
+[connection signal="body_exited" from="FindPlayerArea" to="." method="_on_find_player_area_body_exited"]
 [connection signal="timeout" from="ReloadPathTimer" to="." method="_on_reload_path_timeout"]
 [connection signal="timeout" from="CooldownAttackTimer" to="." method="_on_cooldown_attack_timer_timeout"]

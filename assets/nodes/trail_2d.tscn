@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bu7a3g61q8vhu"]
+
+[ext_resource type="Script" uid="uid://c0sqc74k461y4" path="res://assets/scripts/trail_2d.gd" id="1_v8hj1"]
+[ext_resource type="Shader" uid="uid://bnjelkjn0e8xc" path="res://assets/shaders/colorize.gdshader" id="2_30o3y"]
+[ext_resource type="Texture2D" uid="uid://b5os7k1fnjx3n" path="res://assets/sprites/player/test-uncolored.png" id="2_v8hj1"]
+
+[sub_resource type="Gradient" id="Gradient_jvxrm"]
+offsets = PackedFloat32Array(0, 0.64705884, 1)
+colors = PackedColorArray(0.6117647, 0.2627451, 1, 0, 0.62352943, 0.50980395, 0.92156863, 0.44705883, 0.6833153, 0.30535212, 0.8562453, 0.5764706)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4jqsb"]
+shader = ExtResource("2_30o3y")
+shader_parameter/color = Color(0, 0, 0, 0.8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ja1y6"]
+atlas = ExtResource("2_v8hj1")
+region = Rect2(547, 0, 547, 1073)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_30o3y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ja1y6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Trail2D" type="Node2D" unique_id=1394217941 node_paths=PackedStringArray("InitialTrail")]
+script = ExtResource("1_v8hj1")
+TrailGradients = Array[Gradient]([SubResource("Gradient_jvxrm")])
+AmountTrails = 7
+TimeIntervalTrail = 0.03
+TimeRemoveIntervalTrail = 0.03
+InitialTrail = NodePath("SpriteTrail")
+
+[node name="SpriteTrail" type="AnimatedSprite2D" parent="." unique_id=34735813]
+material = SubResource("ShaderMaterial_4jqsb")
+scale = Vector2(0.21, 0.21)
+sprite_frames = SubResource("SpriteFrames_30o3y")

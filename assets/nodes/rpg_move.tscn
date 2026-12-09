@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://b8oouh2t08ui2" path="res://assets/sprites/overworld/char_sprites/char13.png" id="15_sdwh8"]
 [ext_resource type="Texture2D" uid="uid://xp0ftkt2oov1" path="res://assets/sprites/overworld/char_sprites/char14.png" id="16_hpu4y"]
 [ext_resource type="Texture2D" uid="uid://dskc8g8jcya4v" path="res://assets/sprites/overworld/char_sprites/char16.png" id="17_o0dxn"]
+[ext_resource type="Script" uid="uid://173fakbkbik0" path="res://assets/scripts/shadow_sprite.gd" id="20_7iasn"]
 
 [sub_resource type="Gradient" id="Gradient_svol7"]
 colors = PackedColorArray(1, 0.49136466, 0.7895209, 1, 0.3199982, 0.46616757, 0.9242924, 1)
@@ -29,9 +30,9 @@ gradient = SubResource("Gradient_svol7")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d35ke"]
 shader = ExtResource("2_svol7")
-shader_parameter/blur_size = 1.510000071725
+shader_parameter/blur_size = 0.990000047025
 shader_parameter/max_alpha = 0.218000010355
-shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/shadow_color = Color(0.6901959, 4.428029e-06, 0.43301618, 1)
 shader_parameter/extend_px = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_md8ho"]
@@ -218,7 +219,7 @@ MaxRunSpeed = 300.0
 [node name="DropShadow" type="Sprite2D" parent="." unique_id=329281446]
 modulate = Color(0.7753396, 0.42770433, 0.6612355, 0.6039216)
 z_index = -1
-position = Vector2(-1, 19)
+position = Vector2(-1, 20)
 scale = Vector2(2, 2)
 texture = ExtResource("2_ynvog")
 
@@ -230,15 +231,14 @@ position = Vector2(666.15735, 364.5204)
 scale = Vector2(36.43257, 25.858738)
 texture = SubResource("GradientTexture2D_md8ho")
 
-[node name="ShadowSprite" type="AnimatedSprite2D" parent="." unique_id=1365417671]
+[node name="ShadowSprite" type="AnimatedSprite2D" parent="." unique_id=1365417671 node_paths=PackedStringArray("MainSprite")]
 z_index = -1
 material = SubResource("ShaderMaterial_d35ke")
-position = Vector2(1, 1)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_md8ho")
 animation = &"idle_right"
-script = ExtResource("3_4lm5w")
-CustomAnimsSet = Array[String](["run_"])
+script = ExtResource("20_7iasn")
+MainSprite = NodePath("../MoveSprite")
 
 [node name="MoveSprite" type="AnimatedSprite2D" parent="." unique_id=1852537513 node_paths=PackedStringArray("Character")]
 scale = Vector2(2, 2)
