@@ -28,14 +28,19 @@ directories/dch_directory={
 "InBattleUi": "res://assets/dialogic/characterrs/InBattleUi.dch",
 "InBattleUiMiddle": "res://assets/dialogic/characterrs/InBattleUiMiddle.dch",
 "IntroSequence": "res://assets/dialogic/characterrs/IntroSequence.dch",
-"MainCharacter": "res://assets/dialogic/characterrs/MainCharacter.dch"
+"MainCharacter": "res://assets/dialogic/characterrs/MainCharacter.dch",
+"PlayerInternalMonologue": "res://assets/dialogic/characterrs/PlayerInternalMonologue.dch",
+"SignInOverworld": "res://assets/dialogic/characterrs/SignInOverworld.dch"
 }
 directories/dtl_directory={
+"IntroCharactertimeline": "res://assets/dialogic/timeline/Intro/IntroCharactertimeline.dtl",
 "IntroDialogue": "res://assets/dialogic/timeline/Intro/IntroDialogue.dtl",
 "in_battle_death": "res://assets/dialogic/timeline/InBattle/in_battle_death.dtl",
 "in_battle_item_select": "res://assets/dialogic/timeline/InBattle/in_battle_item_select.dtl",
 "in_battle_pray": "res://assets/dialogic/timeline/InBattle/in_battle_pray.dtl",
 "in_battle_win_text": "res://assets/dialogic/timeline/InBattle/in_battle_win_text.dtl",
+"interact_broken_door": "res://assets/dialogic/timeline/Interact/interact_broken_door.dtl",
+"interact_first_sign": "res://assets/dialogic/timeline/Interact/interact_first_sign.dtl",
 "test_timeline": "res://assets/dialogic/timeline/test_timeline.dtl"
 }
 layout/style_directory={

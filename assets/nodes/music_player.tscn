@@ -4,11 +4,13 @@
 [ext_resource type="AudioStream" uid="uid://bvoj10k3d0d1w" path="res://assets/music/ambiance_sampled1.wav" id="2_3bnon"]
 [ext_resource type="AudioStream" uid="uid://qda45j5ldbbo" path="res://assets/music/battle_music.wav" id="3_3bnon"]
 [ext_resource type="AudioStream" uid="uid://k7isgbp60sap" path="res://assets/music/chase.wav" id="4_3xe0s"]
+[ext_resource type="AudioStream" uid="uid://ci6e18vdhghes" path="res://assets/music/11_frutiger_sample.wav" id="5_jdl1e"]
 
 [node name="MusicPlayer" type="Node2D" unique_id=1664339729 node_paths=PackedStringArray("AllMusicTypes")]
 script = ExtResource("1_5gupd")
 AllMusicTypes = {
 "chase_ambiance": NodePath("AudioChase"),
+"frutiger_intro": NodePath("AudioFrutiger"),
 "memory_ambiance": NodePath("AudioAmbianceBOTW"),
 "regular_fight": NodePath("AudioFight")
 }
@@ -21,4 +23,8 @@ stream = ExtResource("3_3bnon")
 
 [node name="AudioChase" type="AudioStreamPlayer" parent="." unique_id=1112049932]
 stream = ExtResource("4_3xe0s")
+volume_db = 6.0
+
+[node name="AudioFrutiger" type="AudioStreamPlayer" parent="." unique_id=1636577231]
+stream = ExtResource("5_jdl1e")
 volume_db = 6.0

@@ -5,14 +5,30 @@ var CurrentDialogue : int = 0
 
 
 @export var Dialogue : DialogicTimeline
+
+@export var CharacterDialogue : DialogicTimeline
+
+
 func _ready() -> void:
-	Dialogic.start(Dialogue)
-	Dialogic.timeline_ended.connect(ended_dialog)
+	$AudioFrutiger.play()
+	MusicPlayer.pause_music()
+	#MusicPlayer.change_music_type("frutiger_intro")
+	if(Dialogue):
+		Dialogic.start(Dialogue)
+		Dialogic.timeline_ended.connect(ended_dialog)
 #	show()
 #	render_dialogue()
 
 func ended_dialog() -> void:
 	pass
+
+func do_character_dialogue() -> void:
+	Dialogic.start(CharacterDialogue)
+	Dialogic.timeline_ended.connect(end_character_dialogue)
+	$CanvasLayer/IntroAnim.pause()
+
+func end_character_dialogue() -> void:
+	$CanvasLayer/IntroAnim.play()
 
 #func _process(delta: float) -> void:
 #	$textNext.text = DialogueTexts[CurrentDialogue]

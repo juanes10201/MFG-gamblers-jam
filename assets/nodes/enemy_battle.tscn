@@ -1,185 +1,115 @@
 [gd_scene format=3 uid="uid://l0rug11cilis"]
 
 [ext_resource type="Script" uid="uid://b2y4vbkbyakfo" path="res://assets/scripts/EnemyBattle.gd" id="1_6e6db"]
+[ext_resource type="Shader" uid="uid://46x6friy06vi" path="res://assets/shaders/blur.gdshader" id="2_fhiy2"]
 [ext_resource type="Script" uid="uid://djw3re1y6kk7e" path="res://assets/scripts/player_ordering.gd" id="2_km5nw"]
-[ext_resource type="Texture2D" uid="uid://ifur3elk337k" path="res://assets/sprites/player/player-placeholder.png" id="3_hjxsx"]
+[ext_resource type="SpriteFrames" uid="uid://yiqjdwpkf6vl" path="res://assets/resources/overworld_enemy_move_sprite0.tres" id="4_rvfah"]
 [ext_resource type="Script" uid="uid://b4i7vs4nvip3v" path="res://assets/scripts/move_sprite.gd" id="4_x3sop"]
+[ext_resource type="Script" uid="uid://5e2rsdbbwd5v" path="res://assets/scripts/sprite_shadow.gd" id="5_fhiy2"]
+[ext_resource type="SpriteFrames" uid="uid://djaqcp2alfsek" path="res://assets/resources/overworld_enemy_move_sprite1.tres" id="6_fhiy2"]
+[ext_resource type="Shader" uid="uid://cwx423wvhvuev" path="res://assets/shaders/squiggle2.gdshader" id="6_tu8ia"]
+[ext_resource type="SpriteFrames" uid="uid://ve8xra76uo5" path="res://assets/resources/overworld_enemy_move_sprite2.tres" id="7_tu8ia"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ub0ts"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(24, 64, 24, 32)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
+size = Vector2(159.23438, 162.23438)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tnteo"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(24, 96, 24, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_saex4"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(24, 32, 24, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2rlua"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(24, 0, 24, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4lm5w"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(0, 64, 24, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e2fgr"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(48, 64, 24, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_56smt"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(48, 96, 24, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dpmue"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(0, 96, 24, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_34ysr"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(0, 32, 24, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gc0nl"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(48, 32, 24, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f04do"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(0, 0, 24, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6sck3"]
-atlas = ExtResource("3_hjxsx")
-region = Rect2(48, 0, 24, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_sn18w"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ub0ts")
-}],
-"loop": 1,
-"name": &"idle_down",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tnteo")
-}],
-"loop": 1,
-"name": &"idle_left",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_saex4")
-}],
-"loop": 1,
-"name": &"idle_right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2rlua")
-}],
-"loop": 1,
-"name": &"idle_up",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4lm5w")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ub0ts")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e2fgr")
-}],
-"loop": 1,
-"name": &"move_down",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_56smt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tnteo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dpmue")
-}],
-"loop": 1,
-"name": &"move_left",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_34ysr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_saex4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gc0nl")
-}],
-"loop": 1,
-"name": &"move_right",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f04do")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2rlua")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6sck3")
-}],
-"loop": 1,
-"name": &"move_up",
-"speed": 5.0
-}]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p2xam"]
+size = Vector2(97.5, 627)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
 size = Vector2(60, 62.5)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
-size = Vector2(241.75, 233.75)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ekifh"]
+shader = ExtResource("2_fhiy2")
+shader_parameter/blur_size = 1.34000006365
+shader_parameter/max_alpha = 0.6
+shader_parameter/shadow_color = Color(0, 0, 0, 1)
+shader_parameter/extend_px = 0.0
 
-[node name="EnemyBattle" type="CharacterBody2D" unique_id=30977985 node_paths=PackedStringArray("NavigationAgent")]
+[sub_resource type="Animation" id="Animation_fhiy2"]
+resource_name = "Idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Types/Type0/SpriteShadow:material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.96666664, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_ekifh"), SubResource("ShaderMaterial_ekifh"), SubResource("ShaderMaterial_ekifh")]
+}
+
+[sub_resource type="Animation" id="Animation_tu8ia"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Types/Type0/SpriteShadow:material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_ekifh")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_trm5c"]
+_data = {
+&"Idle": SubResource("Animation_fhiy2"),
+&"RESET": SubResource("Animation_tu8ia")
+}
+
+[sub_resource type="Gradient" id="Gradient_ygp2c"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fdivo"]
+frequency = 0.0034
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o0ndx"]
+noise = SubResource("FastNoiseLite_fdivo")
+color_ramp = SubResource("Gradient_ygp2c")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gv2wg"]
+shader = ExtResource("6_tu8ia")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_o0ndx")
+
+[node name="EnemyBattle" type="CharacterBody2D" unique_id=30977985 node_paths=PackedStringArray("NavigationAgent", "EnemyTypesNodes")]
 collision_layer = 0
 script = ExtResource("1_6e6db")
 NavigationAgent = NodePath("NavigationAgent2D")
 InitialSpeed = 250.0
-
-[node name="MoveSprite" type="AnimatedSprite2D" parent="." unique_id=302280176]
-scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_sn18w")
-animation = &"idle_up"
-script = ExtResource("4_x3sop")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=771411477]
-shape = SubResource("RectangleShape2D_md8ho")
-
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=943002085]
-path_desired_distance = 5.0
-target_desired_distance = 0.1
-path_postprocessing = 1
-debug_path_custom_color = Color(0.8774066, 5.1596166e-05, 0.6605941, 1)
-
-[node name="ReloadPathTimer" type="Timer" parent="." unique_id=1471345518]
+MaxDistancePlayer = 460.0
+EnemyTypesNodes = NodePath("Types")
+ChasingShaderStrength = null
 
 [node name="FindPlayerArea" type="Area2D" parent="." unique_id=66547803]
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FindPlayerArea" unique_id=1951687454]
-position = Vector2(0, -1)
+position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_sw3el")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="FindPlayerArea" unique_id=1861681307]
+position = Vector2(-6.75, 253.5)
+shape = SubResource("RectangleShape2D_p2xam")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=771411477]
+shape = SubResource("RectangleShape2D_md8ho")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=943002085]
+path_desired_distance = 1.0
+target_desired_distance = 0.1
+debug_path_custom_color = Color(0.8774066, 5.1596166e-05, 0.6605941, 1)
+
+[node name="ReloadPathTimer" type="Timer" parent="." unique_id=1471345518]
 
 [node name="PlayerOrdering" type="Node2D" parent="." unique_id=359968422]
 y_sort_enabled = true
@@ -190,6 +120,79 @@ script = ExtResource("2_km5nw")
 wait_time = 0.5
 one_shot = true
 
-[connection signal="timeout" from="ReloadPathTimer" to="." method="_on_reload_path_timeout"]
+[node name="Types" type="Node2D" parent="." unique_id=405943216]
+
+[node name="Type0" type="Node2D" parent="Types" unique_id=259589821]
+
+[node name="SpriteShadow" type="AnimatedSprite2D" parent="Types/Type0" unique_id=1510299915 node_paths=PackedStringArray("ReplicatedSprite")]
+material = SubResource("ShaderMaterial_ekifh")
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_rvfah")
+animation = &"idle_down"
+script = ExtResource("5_fhiy2")
+ReplicatedSprite = NodePath("../MoveSprite")
+
+[node name="AnimShadow" type="AnimationPlayer" parent="Types/Type0/SpriteShadow" unique_id=1941580199]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_trm5c")
+autoplay = &"Idle"
+
+[node name="MoveSprite" type="AnimatedSprite2D" parent="Types/Type0" unique_id=302280176 node_paths=PackedStringArray("Character")]
+material = SubResource("ShaderMaterial_gv2wg")
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("4_rvfah")
+animation = &"idle_down"
+script = ExtResource("4_x3sop")
+Character = NodePath("../../..")
+
+[node name="Type1" type="Node2D" parent="Types" unique_id=914553984]
+visible = false
+
+[node name="SpriteShadow2" type="AnimatedSprite2D" parent="Types/Type1" unique_id=1859203184 node_paths=PackedStringArray("ReplicatedSprite")]
+material = SubResource("ShaderMaterial_ekifh")
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("6_fhiy2")
+animation = &"idle_down"
+script = ExtResource("5_fhiy2")
+ReplicatedSprite = NodePath("../MoveSprite")
+
+[node name="AnimShadow" type="AnimationPlayer" parent="Types/Type1/SpriteShadow2" unique_id=373959310]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_trm5c")
+autoplay = &"Idle"
+
+[node name="MoveSprite" type="AnimatedSprite2D" parent="Types/Type1" unique_id=1090789053 node_paths=PackedStringArray("Character")]
+material = SubResource("ShaderMaterial_gv2wg")
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("6_fhiy2")
+animation = &"idle_down"
+script = ExtResource("4_x3sop")
+Character = NodePath("../../..")
+
+[node name="Type2" type="Node2D" parent="Types" unique_id=876565359]
+visible = false
+
+[node name="SpriteShadow3" type="AnimatedSprite2D" parent="Types/Type2" unique_id=2091431233 node_paths=PackedStringArray("ReplicatedSprite")]
+material = SubResource("ShaderMaterial_ekifh")
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("7_tu8ia")
+animation = &"idle_down"
+script = ExtResource("5_fhiy2")
+ReplicatedSprite = NodePath("../MoveSprite")
+
+[node name="AnimShadow" type="AnimationPlayer" parent="Types/Type2/SpriteShadow3" unique_id=128332889]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_trm5c")
+autoplay = &"Idle"
+
+[node name="MoveSprite" type="AnimatedSprite2D" parent="Types/Type2" unique_id=466473327 node_paths=PackedStringArray("Character")]
+material = SubResource("ShaderMaterial_gv2wg")
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("7_tu8ia")
+animation = &"idle_down"
+script = ExtResource("4_x3sop")
+Character = NodePath("../../..")
+
 [connection signal="body_entered" from="FindPlayerArea" to="." method="_on_find_player_area_body_entered"]
+[connection signal="timeout" from="ReloadPathTimer" to="." method="_on_reload_path_timeout"]
 [connection signal="timeout" from="CooldownAttackTimer" to="." method="_on_cooldown_attack_timer_timeout"]

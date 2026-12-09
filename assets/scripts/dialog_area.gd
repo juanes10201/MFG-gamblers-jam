@@ -1,4 +1,5 @@
 extends Area2D
+signal OnInteracted
 
 var PlayerEntered : bool = false
 var DoingDialog : bool = false
@@ -31,11 +32,13 @@ func dialog_ended() -> void:
 	print("Dialog has ended")
 
 func start_dialog(Dialog : DialogicTimeline = DialogicAction) -> void:
+	emit_signal("OnInteracted")
 	print("Started dialog; Action: " + str(Dialog))
 	if(Player):
 		if(!AllowPlayerMove):
 			Player.PhysicsEnabled = false
 	DoingDialog = true
 	TimesDone += 1
-	Dialogic.start(Dialog)
-	Dialogic.timeline_ended.connect(dialog_ended)
+	if(Dialog):
+		Dialogic.start(Dialog)
+		Dialogic.timeline_ended.connect(dialog_ended)

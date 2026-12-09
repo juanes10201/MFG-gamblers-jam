@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b7nkwkl875djm" path="res://assets/scripts/in_game_ui.gd" id="1_6lhb1"]
 [ext_resource type="Texture2D" uid="uid://cpueigftsk0oq" path="res://assets/sprites/border-4-3-ratio.png" id="2_d7s3q"]
+[ext_resource type="Script" uid="uid://10ddompugai5" path="res://assets/scripts/border_43_ratio.gd" id="3_d7s3q"]
 
 [sub_resource type="Animation" id="Animation_0tls4"]
 resource_name = "HideBorder"
@@ -44,9 +45,11 @@ _data = {
 script = ExtResource("1_6lhb1")
 
 [node name="Border43Ratio" type="Sprite2D" parent="." unique_id=844201086]
+visible = false
 position = Vector2(575, 324.99994)
 scale = Vector2(0.61, 0.61)
 texture = ExtResource("2_d7s3q")
+script = ExtResource("3_d7s3q")
 
 [node name="UiAnimPlayer" type="AnimationPlayer" parent="." unique_id=5426230]
 libraries/ = SubResource("AnimationLibrary_1cevf")

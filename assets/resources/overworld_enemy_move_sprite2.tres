@@ -1,0 +1,41 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ve8xra76uo5"]
+
+[ext_resource type="Texture2D" uid="uid://cw71mk5yr0w7v" path="res://assets/sprites/overworld/truma_c/truama_c1.png" id="1_wriy0"]
+[ext_resource type="Texture2D" uid="uid://d3gx7v8ijrkib" path="res://assets/sprites/overworld/truma_c/truama_c4.png" id="2_jgcko"]
+[ext_resource type="Texture2D" uid="uid://bi6xkiil26ftp" path="res://assets/sprites/overworld/truma_c/truama_c2.png" id="3_etfn0"]
+[ext_resource type="Texture2D" uid="uid://bmo3r1raghkjk" path="res://assets/sprites/overworld/truma_c/truama_c3.png" id="4_nheuv"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wriy0")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jgcko")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_etfn0")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_nheuv")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}]

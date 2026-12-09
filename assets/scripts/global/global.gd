@@ -14,6 +14,10 @@ const BattleScene : String = "res://assets/scenes/base_battle.tscn"
 
 var LastKilledEnemiesNames : Array[String] = [] 
 
+var UseBorder : bool = true
+
+var DoneAreas : Array[int] = []
+
 enum ALL_DIRECTIONS{
 	up,
 	down,
@@ -23,6 +27,12 @@ enum ALL_DIRECTIONS{
 	determine,
 	none
 }
+
+func AddDoneArea(id : int) -> void:
+	DoneAreas.append(id)
+
+func IsAreaDone(id : int) -> bool:
+	return DoneAreas.has(id)
 
 func load_json(path : String):
 	var file := FileAccess.open(path, FileAccess.READ)
@@ -35,7 +45,10 @@ func load_json(path : String):
 func start_fight(enemy_names : Array[String]) -> void:
 	LastKilledEnemiesNames = enemy_names
 	cache_overworld_scene_path()
-	get_tree().change_scene_to_file(BattleScene)
+	change_to_scene(BattleScene)
+	
+func change_to_scene(path : String) -> void:
+	get_tree().change_scene_to_file(path)
 
 func play_transition(key : String) -> void:
 	var _transition : Node2D = get_group_node("UiTransition")

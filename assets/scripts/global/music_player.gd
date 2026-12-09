@@ -5,6 +5,8 @@ var CurrentlyPlayedSong : AudioStreamPlayer = null
 var PreviousMusicType : String = ""
 
 func change_music_type(key : String) -> void:
+	if(CurrentMusicType):
+		CurrentlyPlayedSong.stream_paused = false
 	if(CurrentMusicType != key):
 		PreviousMusicType = CurrentMusicType
 		CurrentMusicType = key
@@ -13,6 +15,14 @@ func change_music_type(key : String) -> void:
 
 func go_to_previous_music_type() -> void:
 	change_music_type(PreviousMusicType)
+
+func pause_music() -> void:
+	if(CurrentlyPlayedSong):
+		CurrentlyPlayedSong.stream_paused = true
+
+func resume_music() -> void:
+	if(CurrentlyPlayedSong):
+		CurrentlyPlayedSong.stream_paused = false
 
 func _process(delta: float) -> void:
 	if (!CurrentlyPlayedSong || !CurrentlyPlayedSong.playing) && CurrentMusicType != "":

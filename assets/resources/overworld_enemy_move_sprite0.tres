@@ -1,0 +1,73 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://yiqjdwpkf6vl"]
+
+[ext_resource type="Texture2D" uid="uid://do6ua7lr4jdqp" path="res://assets/sprites/overworld/truma_b/truama_b1.png" id="1_qh6dy"]
+[ext_resource type="Texture2D" uid="uid://b7naai61krn17" path="res://assets/sprites/overworld/truma_b/truama_b4.png" id="2_e2oth"]
+[ext_resource type="Texture2D" uid="uid://c06h3atw7r34" path="res://assets/sprites/overworld/truma_b/truama_b2.png" id="3_75eb8"]
+[ext_resource type="Texture2D" uid="uid://coe7fax8x8tin" path="res://assets/sprites/overworld/truma_b/truama_b3.png" id="4_u4h48"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qh6dy")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_e2oth")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_75eb8")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qh6dy")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qh6dy")
+}],
+"loop": 1,
+"name": &"move_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_e2oth")
+}],
+"loop": 1,
+"name": &"move_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_75eb8")
+}],
+"loop": 1,
+"name": &"move_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_u4h48")
+}],
+"loop": 1,
+"name": &"move_up",
+"speed": 5.0
+}]

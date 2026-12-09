@@ -8,6 +8,12 @@
 [ext_resource type="Script" uid="uid://dpv2dfiv5dhmr" path="res://addons/dialogic/Modules/Text/node_type_sound.gd" id="5_sr2qw"]
 [ext_resource type="Texture2D" uid="uid://cpueigftsk0oq" path="res://assets/sprites/border-4-3-ratio.png" id="7_e50y2"]
 
+[sub_resource type="Gradient" id="Gradient_svol7"]
+colors = PackedColorArray(1, 0.49136466, 0.7895209, 1, 0.3199982, 0.46616757, 0.9242924, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_e50y2"]
+gradient = SubResource("Gradient_svol7")
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dmg1w"]
 bg_color = Color(0.254902, 0.254902, 0.254902, 1)
 skew = Vector2(0.073, 0)
@@ -28,6 +34,14 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_7jt4d")
 box_panel = "res://addons/dialogic/Modules/DefaultLayoutParts/Layer_SpeakerPortraitTextbox/default_stylebox.tres"
+
+[node name="bgplaceholder" type="Sprite2D" parent="." unique_id=309513601]
+visible = false
+top_level = true
+z_index = -9
+position = Vector2(666.15735, 364.5204)
+scale = Vector2(36.43257, 25.858738)
+texture = SubResource("GradientTexture2D_e50y2")
 
 [node name="Anchor" type="Control" parent="." unique_id=314415426]
 layout_mode = 1
@@ -115,17 +129,18 @@ position = Vector2(59, -7)
 
 [node name="DialogicNode_NameLabel" type="Label" parent="Anchor/Panel/HBox/VBoxContainer" unique_id=231718910]
 unique_name_in_owner = true
+offset_top = -7.0
 offset_right = 374.0
-offset_bottom = 12.0
+offset_bottom = 5.0
 theme_override_font_sizes/font_size = 8
 text = "Name"
 script = ExtResource("2_y0h34")
 
 [node name="DialogicNode_DialogText" type="RichTextLabel" parent="Anchor/Panel/HBox/VBoxContainer" unique_id=998175447 node_paths=PackedStringArray("textbox_root")]
 unique_name_in_owner = true
-offset_top = 31.0
+offset_top = 24.0
 offset_right = 374.0
-offset_bottom = 165.0
+offset_bottom = 158.0
 size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 6
 bbcode_enabled = true
