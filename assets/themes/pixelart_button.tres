@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=4 uid="uid://ble4nwah1byui"]
 
-[ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/fonts/speedtickers-fonts/pixelart/Coder's Crux.otf" id="1_v4afj"]
+[ext_resource type="FontFile" uid="uid://b6jcngdqyhx5c" path="res://assets/fonts/free-comercial/chrysanthemum/Chrysanthemum-Bold.ttf" id="1_v4afj"]
 
 [sub_resource type="Image" id="Image_kcv5c"]
 data = {
@@ -1355,7 +1355,7 @@ cache/1/40/0/underline_thickness = 0.984375
 cache/1/40/0/scale = 1.0
 cache/1/40/0/textures/0/offsets = PackedInt32Array(31, 0, 481, 38)
 cache/1/40/0/textures/0/image = SubResource("Image_hijbn")
-cache/1/40/0/glyphs/21/advance = Vector2(35, 54)
+cache/1/40/0/glyphs/21/advance = Vector2(37, 54)
 cache/1/40/0/glyphs/21/offset = Vector2(-1, -35)
 cache/1/40/0/glyphs/21/size = Vector2(29, 36)
 cache/1/40/0/glyphs/21/uv_rect = Rect2(1, 1, 29, 36)
@@ -1438,7 +1438,7 @@ RichTextLabel/font_sizes/bold_font_size = 16
 RichTextLabel/font_sizes/bold_italics_font_size = 16
 RichTextLabel/font_sizes/italics_font_size = 16
 RichTextLabel/font_sizes/mono_font_size = 16
-RichTextLabel/font_sizes/normal_font_size = 40
+RichTextLabel/font_sizes/normal_font_size = 27
 RichTextLabel/fonts/bold_font = SubResource("FontVariation_1moir")
 RichTextLabel/fonts/bold_italics_font = SubResource("FontVariation_wwgnj")
 RichTextLabel/fonts/italics_font = SubResource("FontVariation_rp12l")

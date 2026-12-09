@@ -8,7 +8,7 @@
 script = ExtResource("2_cu0b5")
 scene = ExtResource("1_guk2w")
 overrides = {
-"global_font": "\"res://assets/fonts/mplus-1m-medium.ttf\"",
+"global_font": "\"res://assets/fonts/speedtickers-fonts/pixelart/Coder's Crux 2.ttf\"",
 "global_font_size": "30.0"
 }
 

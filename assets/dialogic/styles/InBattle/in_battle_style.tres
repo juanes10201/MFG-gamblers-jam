@@ -16,8 +16,8 @@ script = ExtResource("2_pjif0")
 scene = ExtResource("1_4rv3t")
 overrides = {
 "global_bg_color": "Color(0.23529412, 0.09411765, 0.39607844, 1)",
-"global_font": "\"res://assets/fonts/speedtickers-fonts/pixelart/Coder_s-Crux.ttf\"",
-"global_font_size": "38.0"
+"global_font": "\"res://assets/fonts/free-comercial/chrysanthemum/Chrysanthemum-Bold.ttf\"",
+"global_font_size": "28.0"
 }
 
 [sub_resource type="Resource" id="Resource_c136v"]

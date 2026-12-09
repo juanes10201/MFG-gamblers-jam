@@ -63,6 +63,14 @@ func _ready() -> void:
 			shard.position = center
 			shard.hide()
 			shards.append(shard)
+			
+			var poly: Polygon2D = shard.get_node("Polygon2D")
+			poly.texture = texture
+			poly.polygon = t
+			var Sprite : Node2D = get_parent()
+			poly.scale = Sprite.scale
+			poly.position = -center * Sprite.scale
+			poly.uv = t
 
 			#setup polygons & collision shapes
 			shard.get_node("Polygon2D").texture = texture
@@ -74,12 +82,12 @@ func _ready() -> void:
 
 		queue_redraw()
 		call_deferred("add_shards")
-
+	var s := get_parent() as Sprite2D
 
 func add_shards() -> void:
+	var holder := get_parent().get_parent()
 	for s in shards:
-		get_parent().add_child(s)
-
+		holder.add_child(s)
 
 func shatter() -> void:
 	randomize()

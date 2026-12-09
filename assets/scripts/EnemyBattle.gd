@@ -32,8 +32,10 @@ func _physics_process(delta: float) -> void:
 			Global.play_transition("instant_fade")
 			await get_tree().create_timer(.3).timeout
 			Global.start_fight([get_path()])
+			MusicPlayer.go_to_previous_music_type()
 			FoundPlayer = false
 		if(Player.global_position.distance_to(global_position) >= MaxDistancePlayer):
+			MusicPlayer.go_to_previous_music_type()
 			FoundPlayer = false
 		CurrentSpeed += Acc*delta
 		CurrentSpeed = clampf(CurrentSpeed, InitialSpeed, MaxSpeed)
@@ -65,5 +67,6 @@ func _on_reload_path_timeout() -> void:
 
 func _on_cooldown_attack_timer_timeout() -> void:
 	FoundPlayer = true
+	MusicPlayer.change_music_type("chase_ambiance")
 	make_path(Player)
 	ReloadPathTimer.start()

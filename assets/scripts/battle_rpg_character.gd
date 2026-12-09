@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 @export var BattleSystemNode : Node2D
 @export var MaxSpeed : float = 350.0
+@export var MaxRunSpeed : float = 500.0
+@export var RunAcc : float = 250.0
 @export var InitialSpeed : float = 150.0
 @export var MoveAcc : float = 200.0
 var VelocityMod : float = 0.0
@@ -32,8 +34,12 @@ func _move_physics(delta : float) -> void:
 	var h_direction := Input.get_axis("ui_left", "ui_right")
 	var v_direction := Input.get_axis("ui_up", "ui_down")
 	if(h_direction || v_direction):
-		VelocityMod = clamp(VelocityMod, InitialSpeed, MaxSpeed)
-		VelocityMod += delta*MoveAcc
+		if(Input.is_action_pressed("player_run")):
+			VelocityMod = clamp(VelocityMod, InitialSpeed, MaxRunSpeed)
+			VelocityMod += delta*RunAcc
+		else:
+			VelocityMod = clamp(VelocityMod, InitialSpeed, MaxSpeed)
+			VelocityMod += delta*MoveAcc
 	else:
 		VelocityMod = lerpf(VelocityMod, 0.0, 5*delta)
 	

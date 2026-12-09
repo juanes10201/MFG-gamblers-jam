@@ -504,8 +504,8 @@ scroll_scale = Vector2(0, 0)
 
 [node name="Sprite2D2" type="AnimatedSprite2D" parent="Parallax2D2" unique_id=1036723709]
 material = SubResource("ShaderMaterial_dbdgl")
-position = Vector2(462.16666, 439.65625)
-scale = Vector2(2.5704858, 2.5704863)
+position = Vector2(440, 447.99997)
+scale = Vector2(3.5378468, 2.5704863)
 sprite_frames = SubResource("SpriteFrames_md8ho")
 autoplay = "default"
 frame_progress = 0.0037875571
