@@ -20,9 +20,6 @@ var VelocityMod : float = 0.0
 var IsKickedPlayerTime : float = 0.0
 @export var KickedPlayerSpeed : float = -800.0
 
-@export var Life : int = 100
-@onready var InitialLife : int = Life
-
 @export var Camera : Camera2D
 @export var BulletPattern : Node2D
 
@@ -30,9 +27,16 @@ var IsKickedPlayerTime : float = 0.0
 
 var EndedBattle : bool = false
 
+@export var PlayerSprite : AnimatedSprite2D
+
 func _move_physics(delta : float) -> void:
 	var h_direction := Input.get_axis("ui_left", "ui_right")
 	var v_direction := Input.get_axis("ui_up", "ui_down")
+	PlayerSprite.flip_h = h_direction < 0.0
+	if(velocity.x >= 0.0):
+		PlayerSprite.play("run")
+	else:
+		PlayerSprite.play("default")
 	if(h_direction || v_direction):
 		if(Input.is_action_pressed("player_run")):
 			VelocityMod = clamp(VelocityMod, InitialSpeed, MaxRunSpeed)
@@ -67,14 +71,14 @@ func hitted_player(amount : int = DefaultAmountHitPlayer) -> void:
 	
 	HitPlayerCooldown.start()
 	IsKickedPlayerTime = KickedPlayerTime
-	Life -= amount
-	if(Life <= 0):
-		Life = 0
+	GlobalPlayer.CurrentLife -= amount
+	if(GlobalPlayer.CurrentLife <= 0):
+		GlobalPlayer.CurrentLife = 0
 		on_death()
 	Camera.Shake(10.0, 10.0)
 
 func _physics_process(delta: float) -> void:
-	$LifePlayerText.text = str(Life)+"/"+str(InitialLife)
+	$LifePlayerText.text = str(GlobalPlayer.CurrentLife)+"/"+str(GlobalPlayer.InitialLife)
 	if(PhysicsEnabled):
 		if(IsKickedPlayerTime >= 0.0):
 			velocity.x = KickedPlayerSpeed*(IsKickedPlayerTime/KickedPlayerTime)
@@ -100,6 +104,7 @@ var AlreadyHit : bool = false
 
 func _on_sword_area_area_entered(area: Area2D) -> void:
 	if(AlreadyHit): return
+	PlayerSprite.play("attack")
 	Camera.Shake(20.0, 10.0)
 	Camera.do_close_up()
 	BulletPattern.destroy_bullets_visual()
@@ -127,7 +132,7 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 	BattleSystem.hide_hitframe()
 	BattleSystem.hide_tiny_hitframe()
 	Camera.stop_close_up()
-	
+	PlayerSprite.play("default")
 
 func on_death() -> void:
 	if(EndedBattle): return

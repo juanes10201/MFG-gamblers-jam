@@ -1,5 +1,7 @@
 extends Node
 
+@onready var LoadTutorial : bool = !OS.has_feature("editor")
+
 var return_overworld_scene: String = ""
 var was_player_cached : bool = false
 var player_position : Vector2 = Vector2()
@@ -163,3 +165,54 @@ func restart_scene() -> void:
 
 func restart_battle() -> void:
 	restart_scene()
+
+const EscapeMinChance : int = 11
+const EscapeMaxChance : int = 5
+const EscapeAmountChances : int = 5
+@onready var EscapeChance = -1
+
+func EscapeBattle() -> void:
+	play_transition("fade_in_fight")
+	await get_tree().create_timer(.7).timeout
+	return_to_cache_overworld()
+
+func IncrementEscapeChances() -> void:
+	if(EscapeChance == -1):
+		EscapeChance = EscapeMinChance
+	else:
+		EscapeChance -= 1
+	clamp(EscapeChance, EscapeMinChance, EscapeMaxChance)
+
+func TryToEscape() -> void:
+	#Aca poner el sonido
+	await get_tree().create_timer(.7).timeout
+	var Chance : int = randf_range(1, EscapeChance)
+	print("Tried to Escape: ")
+	print("Actual Chances: 1/" + str(EscapeChance))
+	print("Your funny numer: " + str(Chance))
+	if(Chance == EscapeChance-1 && EscapeChance != -1):
+		EscapeChance = 0
+		EscapeBattle()
+	else:
+		IncrementEscapeChances()
+		get_group_node("PrayItemLogic").failed_escape()
+		print("Failed, but your chances now are: " + str(EscapeChance))
+
+const PrayMinChance : int = 11
+const PrayMaxChance : int = 5
+const PrayAmountChances : int = 5
+
+func TryToPray() -> void:
+	#Aca poner el sonido
+	await get_tree().create_timer(.7).timeout
+	var Chance : int = randf_range(1, EscapeChance)
+	print("Tried to Escape: ")
+	print("Actual Chances: 1/" + str(EscapeChance))
+	print("Your funny numer: " + str(Chance))
+	if(Chance == EscapeChance-1 && EscapeChance != -1):
+		EscapeChance = 0
+		EscapeBattle()
+	else:
+		IncrementEscapeChances()
+		get_group_node("PrayItemLogic").failed_escape()
+		print("Failed, but your chances now are: " + str(EscapeChance))

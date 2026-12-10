@@ -61,6 +61,10 @@ func play_transition(transition : String):
 
 func change_fight(force : bool = false, PlayerCanFight : bool = false) -> void:
 	if(CurrentBattleStatus == BattleStatus.FIGHT && !force): return
+	if(Global.LoadTutorial && $TutorialText/AnimTutorial):
+		Global.LoadTutorial = false
+		$TutorialText.show()
+		$TutorialText/AnimTutorial.play("AnimTutorial")
 	Player.AlreadyHit = false
 	KilledEnemyInTurn = false
 	BattleTimer.start()
@@ -95,6 +99,7 @@ func reload_tooltip_text() -> void:
 	TooltipText.animate()
 
 func change_select(force : bool = false) -> void:
+	if($TutorialText): $TutorialText.hide()
 	BattleTimer.stop()
 	if(CurrentBattleStatus == BattleStatus.SELECTING && !force): return
 	TooltipText.hide()
@@ -106,6 +111,7 @@ func change_select(force : bool = false) -> void:
 	reload_tooltip_text()
 
 func _ready() -> void:
+	if($TutorialText): $TutorialText.hide()
 	if(PlayAmbiance != ""):
 		MusicPlayer.change_music_type(PlayAmbiance)
 	HitFrameShader.hide()

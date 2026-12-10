@@ -27,6 +27,7 @@ MusicPlayer="*uid://bgumsp43sn2f1"
 directories/dch_directory={
 "InBattleUi": "res://assets/dialogic/characterrs/InBattleUi.dch",
 "InBattleUiMiddle": "res://assets/dialogic/characterrs/InBattleUiMiddle.dch",
+"InGameMedic": "res://assets/dialogic/characterrs/InGameMedic.dch",
 "IntroSequence": "res://assets/dialogic/characterrs/IntroSequence.dch",
 "MainCharacter": "res://assets/dialogic/characterrs/MainCharacter.dch",
 "PlayerInternalMonologue": "res://assets/dialogic/characterrs/PlayerInternalMonologue.dch",
@@ -35,7 +36,9 @@ directories/dch_directory={
 directories/dtl_directory={
 "IntroCharactertimeline": "res://assets/dialogic/timeline/Intro/IntroCharactertimeline.dtl",
 "IntroDialogue": "res://assets/dialogic/timeline/Intro/IntroDialogue.dtl",
+"cutscene1": "res://assets/dialogic/timeline/Cutscene/cutscene1.dtl",
 "in_battle_death": "res://assets/dialogic/timeline/InBattle/in_battle_death.dtl",
+"in_battle_failed_escape": "res://assets/dialogic/timeline/InBattle/in_battle_failed_escape.dtl",
 "in_battle_item_select": "res://assets/dialogic/timeline/InBattle/in_battle_item_select.dtl",
 "in_battle_pray": "res://assets/dialogic/timeline/InBattle/in_battle_pray.dtl",
 "in_battle_win_text": "res://assets/dialogic/timeline/InBattle/in_battle_win_text.dtl",

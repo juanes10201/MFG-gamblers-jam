@@ -8,10 +8,6 @@ var MouseEntered : bool = false
 
 @export var DisableWithUi : bool = true
 
-func _ready() -> void:
-	pass
-
-
 func _process(delta: float) -> void:
 	focus_mode = Control.FOCUS_NONE
 	if(DisableWithUi): disabled = !BattleSystemNode.EnabledUi

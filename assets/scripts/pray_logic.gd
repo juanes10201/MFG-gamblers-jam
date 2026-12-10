@@ -1,5 +1,7 @@
 extends Node2D
 @export var PrayDialog : DialogicTimeline
+@export var FailedEscapeDialog : DialogicTimeline
+
 @export var BattleSystemNode : Node2D
 
 @export var ItemSelectUi : Control
@@ -16,6 +18,11 @@ func dialog_ended() -> void:
 
 func do_pray() -> void:
 	Dialogic.start(PrayDialog)
+	Dialogic.timeline_ended.connect(dialog_ended)
+	BattleSystemNode.EnabledUi = false
+
+func failed_escape() -> void:
+	Dialogic.start(FailedEscapeDialog)
 	Dialogic.timeline_ended.connect(dialog_ended)
 	BattleSystemNode.EnabledUi = false
 
@@ -49,3 +56,8 @@ func _selected_item_4() -> void:
 
 func _selected_item_5() -> void:
 	selected_item(4)
+	
+
+
+func _on_button_escape_button_up() -> void:
+	Global.TryToEscape()

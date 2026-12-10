@@ -1,0 +1,40 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dntyfmtsbi4xd"]
+
+[ext_resource type="Texture2D" uid="uid://dgcdc08aricvh" path="res://assets/sprites/overworld/char_sprites/Attack/attack.png" id="1_0dvfj"]
+[ext_resource type="Texture2D" uid="uid://cl6t2nftmkrfb" path="res://assets/sprites/overworld/char_sprites/char5.png" id="1_dqbnw"]
+[ext_resource type="Texture2D" uid="uid://r2d2g40717k6" path="res://assets/sprites/overworld/char_sprites/Run/1.png" id="2_0dvfj"]
+[ext_resource type="Texture2D" uid="uid://cjtct2dywsi8q" path="res://assets/sprites/overworld/char_sprites/Run/2.png" id="3_ew3iq"]
+[ext_resource type="Texture2D" uid="uid://byflhhjowiq3d" path="res://assets/sprites/overworld/char_sprites/Run/3.png" id="4_s30lo"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0dvfj")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dqbnw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_0dvfj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ew3iq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s30lo")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]

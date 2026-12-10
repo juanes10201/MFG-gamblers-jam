@@ -4,7 +4,7 @@ var ShakeRangeStrenght : float = 30.0
 var ShakeFade : float = 5.0
 var ShakeStrenght : float = 0.0
 var rng = RandomNumberGenerator.new()
-var ShakeEnabled : bool = true
+@export var ShakeEnabled : bool = true
 
 func _process(delta: float) -> void:
 	TickShake(delta)

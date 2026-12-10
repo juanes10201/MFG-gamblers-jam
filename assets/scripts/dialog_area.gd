@@ -8,7 +8,7 @@ var TimesDone : int = 0
 @export var AllowPlayerMove : bool = false
 @onready var Player : CharacterBody2D = Global.get_player()
 @onready var CooldownDialog : Timer = $CooldownDialog
-
+@export var PauseAnimPlayer : AnimationPlayer
 
 func _ready() -> void:
 	pass
@@ -24,6 +24,7 @@ func _on_body_exited(body: Node2D) -> void:
 	PlayerEntered = false
 
 func dialog_ended() -> void:
+	if(PauseAnimPlayer): PauseAnimPlayer.play()
 	DoingDialog = false
 	if(Player && !AllowPlayerMove):
 		Player.PhysicsEnabled = true
@@ -32,6 +33,9 @@ func dialog_ended() -> void:
 	print("Dialog has ended")
 
 func start_dialog(Dialog : DialogicTimeline = DialogicAction) -> void:
+	if(!Dialog): Dialog = DialogicAction
+	if(PauseAnimPlayer):
+		PauseAnimPlayer.pause()
 	emit_signal("OnInteracted")
 	print("Started dialog; Action: " + str(Dialog))
 	if(Player):

@@ -12,5 +12,5 @@ func add_life(amount : int) -> void:
 	CurrentLife = clamp(CurrentLife, 0, MaxLife)
 
 func add_armor(amount : int) -> void:
-	CurrentArmor += amount
+	CurrentArmor = amount
 	CurrentArmor = clamp(CurrentArmor, 0, MaxArmor)
