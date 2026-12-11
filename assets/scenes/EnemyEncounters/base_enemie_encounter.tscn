@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bkd24ddf4ebhv"]
+
+[ext_resource type="PackedScene" uid="uid://bcab100mc5x1t" path="res://assets/nodes/Enemy/default_enemy.tscn" id="1_2f75w"]
+
+[node name="Enemies" type="Node2D" unique_id=1133065927]
+
+[node name="Enemy" parent="." unique_id=1512092004 instance=ExtResource("1_2f75w")]
+position = Vector2(360, -40)

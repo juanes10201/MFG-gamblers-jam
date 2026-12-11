@@ -98,8 +98,10 @@ InitialSpeed = 250.0
 MaxDistancePlayer = 460.0
 DistanceStartBattlePlayer = 30.0
 EnemyTypesNodes = NodePath("Types")
+WaitTimeAttack = 0.5
 TrailNode = NodePath("Trail2D")
 TrailSprite = NodePath("Trail2D/SpriteTrail")
+PlayerZoomMult = null
 
 [node name="FindPlayerArea" type="Area2D" parent="." unique_id=66547803]
 collision_layer = 0

@@ -2,6 +2,7 @@
 extends CharacterBody2D
 
 @onready var Player : CharacterBody2D = Global.get_player()
+@export var EnemyEncounterId : int = 0
 @export var NavigationAgent : NavigationAgent2D
 
 @export var MaxSpeed : float = 400.0
@@ -32,12 +33,11 @@ var PreviousDetectDirection : int = -1
  
 @export var DragMovement : bool = false
 
-@export var WaitTimeAttack : float = .5
+@export var WaitTimeAttack : float = .7
 
 func _ready() -> void:
-	CooldownAttackTimer.wait_time = WaitTimeAttack
 	ReloadPathTimer.wait_time = ReloadPathTime
-	if(get_path() in Global.LastKilledEnemiesNames):
+	if(EnemyEncounterId in Global.LastKilledEnemiesNames):
 		queue_free()
 
 var direction : Vector2
@@ -59,8 +59,15 @@ var MinShake : float = 5.0
 
 @export var PlayerZoomMult : float = 1.0
 
+const TimeShowAttackSign : float = .7
+@onready var CurrentTimeShowAttackSign : float = TimeShowAttackSign
+
 func _physics_process(delta: float) -> void:
 	if(!visible || (Parent is Node2D && !Parent.visible)): return
+	if(PlayerIn):
+		if(CurrentTimeShowAttackSign > 0.0):
+			CurrentTimeShowAttackSign -= delta
+		Player.WarningText.visible = CurrentTimeShowAttackSign > 0.0
 	if(PlayerIn && !FoundPlayer && Player.global_position.distance_to(global_position) < MaxDistancePlayer):
 		FoundPlayer = true
 		if(PlayerZoomMult != 0.0):
@@ -69,9 +76,10 @@ func _physics_process(delta: float) -> void:
 			PlayerIn = true
 		else:
 			CooldownAttackTimer.start()
-		Player.WarningText.show()
-		await get_tree().create_timer(.7).timeout
-		Player.WarningText.hide()
+		#Player.WarningText.show()
+		CurrentTimeShowAttackSign = WaitTimeAttack - TimeShowAttackSign
+		await get_tree().create_timer(WaitTimeAttack).timeout
+		#Player.WarningText.hide()
 		
 		ChaseRect.show()
 		MusicPlayer.change_music_type("chase_ambiance")
@@ -103,7 +111,7 @@ func _physics_process(delta: float) -> void:
 			if(Player.global_position.distance_to(global_position) <= DistanceStartBattlePlayer):
 				Global.play_transition("instant_fade")
 				await get_tree().create_timer(.3).timeout
-				Global.start_fight([get_path()])
+				Global.start_fight(EnemyEncounterId)
 				MusicPlayer.go_to_previous_music_type()
 				FoundPlayer = false
 				if(PlayerZoomMult != 0.0):

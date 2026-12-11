@@ -23,4 +23,5 @@ func _on_body_entered(body: Node2D) -> void:
 	if(OnlyOnce): Done = true
 	if(PlayerZoomMult != 0.0):
 		body.Camera.zoom *= PlayerZoomMult
-	AnimPlayer.play(Anim)
+	if(AnimPlayer):
+		AnimPlayer.play(Anim)

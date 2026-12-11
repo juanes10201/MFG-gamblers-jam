@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dgpst6v2up2j5"]
+
+[ext_resource type="PackedScene" uid="uid://bcab100mc5x1t" path="res://assets/nodes/Enemy/default_enemy.tscn" id="1_5f3cl"]
+[ext_resource type="Texture2D" uid="uid://dxkllh76ryyca" path="res://assets/sprites/enemies/enemie-mouth.png" id="2_pfg0n"]
+[ext_resource type="Shader" uid="uid://bp21wcs6vl868" path="res://assets/shaders/squiggle.gdshader" id="3_pfg0n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bints"]
+size = Vector2(170.5, 154.5)
+
+[sub_resource type="Gradient" id="Gradient_bints"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d806q"]
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5wniq"]
+noise = SubResource("FastNoiseLite_d806q")
+color_ramp = SubResource("Gradient_bints")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_os0v6"]
+shader = ExtResource("3_pfg0n")
+shader_parameter/outline_width = 0.0050000002375
+shader_parameter/outline_tint = Color(1, 1, 1, 1)
+shader_parameter/atlas_region_pos = Vector2(0, 0)
+shader_parameter/atlas_region_size = Vector2(1, 1)
+shader_parameter/draw_size = Vector2(1, 1)
+shader_parameter/scale = Vector2(20.555, 1)
+shader_parameter/strength = 0.74
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_5wniq")
+
+[node name="Enemy" unique_id=1512092004 instance=ExtResource("1_5f3cl")]
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=566276907]
+position = Vector2(1.25, 9.25)
+shape = SubResource("RectangleShape2D_bints")
+
+[node name="MoveAttackReference" parent="." index="1" unique_id=1693934285]
+position = Vector2(282, -6)
+
+[node name="EnemySpriteShadow" parent="." index="3" unique_id=1010306304]
+position = Vector2(-27, -33)
+scale = Vector2(0.14379086, 0.14379086)
+texture = ExtResource("2_pfg0n")
+
+[node name="EnemySprite" parent="." index="4" unique_id=1914747924]
+modulate = Color(0.9563964, 0.92866665, 0.9565026, 1)
+self_modulate = Color(1, 1, 1, 0.8784314)
+material = SubResource("ShaderMaterial_os0v6")
+scale = Vector2(0.16993465, 0.16993466)
+texture = ExtResource("2_pfg0n")
+offset = Vector2(378.425, 300)
+
+[node name="LifeText" parent="EnemySprite" index="1" unique_id=656732687]
+offset_left = 23.538464
+offset_top = 194.19223
+offset_right = 1335.1377
+offset_bottom = 469.0035

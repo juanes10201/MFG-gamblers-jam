@@ -2,7 +2,7 @@ extends Control
 
 const max_amount_names : int = 3
 @export var EnemiesNode : Node2D
-@onready var Enemies : Array[Node] = EnemiesNode.get_children()
+var Enemies : Array[Node]
 
 func _process(delta: float) -> void:
 	set_enemies_node_text(Enemies)

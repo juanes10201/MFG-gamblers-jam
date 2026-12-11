@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://vx32nplcp7bi"]
+
+[ext_resource type="PackedScene" uid="uid://bcab100mc5x1t" path="res://assets/nodes/Enemy/default_enemy.tscn" id="1_q736c"]
+[ext_resource type="Texture2D" uid="uid://lnjg3tyfkh8d" path="res://assets/sprites/enemies/enemy-ballsack.png" id="2_pvkb1"]
+[ext_resource type="Shader" uid="uid://bp21wcs6vl868" path="res://assets/shaders/squiggle.gdshader" id="3_17b2u"]
+
+[sub_resource type="Gradient" id="Gradient_loi7h"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2fnl2"]
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_q62w3"]
+noise = SubResource("FastNoiseLite_2fnl2")
+color_ramp = SubResource("Gradient_loi7h")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sccf4"]
+shader = ExtResource("3_17b2u")
+shader_parameter/outline_width = 0.0050000002375
+shader_parameter/outline_tint = Color(0.382275, 0.29611683, 0.86250705, 1)
+shader_parameter/atlas_region_pos = Vector2(0, 0)
+shader_parameter/atlas_region_size = Vector2(1, 1)
+shader_parameter/draw_size = Vector2(1, 1)
+shader_parameter/scale = Vector2(1.435, 22.715)
+shader_parameter/strength = 0.615
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_q62w3")
+
+[node name="Enemy" unique_id=1512092004 instance=ExtResource("1_q736c")]
+Life = 40
+IdleAnim = "Idle_Fly"
+
+[node name="MoveAttackReference" parent="." index="1" unique_id=1693934285]
+position = Vector2(480, 56)
+
+[node name="EnemySprite2" parent="." index="3" unique_id=1010306304]
+position = Vector2(-107, -131.49066)
+scale = Vector2(0.23453239, 0.23453237)
+texture = ExtResource("2_pvkb1")
+
+[node name="EnemySprite" parent="." index="4" unique_id=1914747924]
+self_modulate = Color(0.9970148, 0.96986777, 0.9813033, 0.8784314)
+material = SubResource("ShaderMaterial_sccf4")
+scale = Vector2(0.2546763, 0.25467634)
+texture = ExtResource("2_pvkb1")

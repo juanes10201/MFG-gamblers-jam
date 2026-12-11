@@ -8,8 +8,8 @@ var CurrentBattleStatus : BattleStatus = BattleStatus.SELECTING
 @export var Player : CharacterBody2D
 @export var BulletPattern : Node2D
 
-@export var EnemiesNode : Node2D
-@onready var Enemies : Array[Node] = EnemiesNode.get_children()
+var EnemiesNode : Node2D
+var Enemies : Array[Node]
 @export var EnemiesTextUi : Control
 @export var PlayerCamera : Camera2D
 @export var TooltipText : RichTextLabel
@@ -31,6 +31,19 @@ var EnabledUi : bool = true
 @onready var FightTime : float = BattleTimer.wait_time
 
 @export var PlayAmbiance : String = "regular_fight"
+
+@export var UiEnemies : Control
+@export var DebugCurrentEnemieEncounter : String = ""
+
+func setup_enemies() -> void:
+	var _encounter_path = DebugCurrentEnemieEncounter if DebugCurrentEnemieEncounter != "" else GlobalBattleSystem.CurrentEnemyEncounterPath
+	EnemiesNode = load(_encounter_path).instantiate()
+	add_child(EnemiesNode)
+	Enemies = EnemiesNode.get_children()
+	UiEnemies.Enemies = EnemiesNode.get_children()
+	print("SELF: " + str(self))
+	for Enemie in Enemies:
+		Enemie.BattleSystemNode = self
 
 func won_batle() -> void:
 	EnabledUi = false
@@ -116,6 +129,7 @@ func change_select(force : bool = false) -> void:
 
 func _ready() -> void:
 	if($TutorialText): $TutorialText.hide()
+	setup_enemies()
 	if(PlayAmbiance != ""):
 		MusicPlayer.change_music_type(PlayAmbiance)
 	HitFrameShader.hide()

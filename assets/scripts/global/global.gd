@@ -14,7 +14,7 @@ var DialogueLevelId : int = 0
 
 const BattleScene : String = "res://assets/scenes/base_battle.tscn"
 
-var LastKilledEnemiesNames : Array[String] = [] 
+var LastKilledEnemiesNames : Array[int] = [] 
 
 var UseBorder : bool = true
 
@@ -44,8 +44,8 @@ func load_json(path : String):
 	var parsed = JSON.parse_string(file.get_as_text())
 	return parsed
 
-func start_fight(enemy_names : Array[String]) -> void:
-	LastKilledEnemiesNames = enemy_names
+func start_fight(encounter_id : int) -> void:
+	LastKilledEnemiesNames.append(encounter_id)
 	cache_overworld_scene_path()
 	change_to_scene(BattleScene)
 	
