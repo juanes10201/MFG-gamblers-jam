@@ -32,7 +32,10 @@ var PreviousDetectDirection : int = -1
  
 @export var DragMovement : bool = false
 
+@export var WaitTimeAttack : float = .5
+
 func _ready() -> void:
+	CooldownAttackTimer.wait_time = WaitTimeAttack
 	ReloadPathTimer.wait_time = ReloadPathTime
 	if(get_path() in Global.LastKilledEnemiesNames):
 		queue_free()

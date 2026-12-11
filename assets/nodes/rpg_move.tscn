@@ -209,7 +209,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
-size = Vector2(32, 32)
+size = Vector2(22, 32)
 
 [sub_resource type="Curve" id="Curve_p2xam"]
 _data = [Vector2(0.39440995, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]

@@ -120,6 +120,7 @@ shape = SubResource("CircleShape2D_tu8ia")
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=943002085]
 path_desired_distance = 60.0
 target_desired_distance = 30.0
+path_postprocessing = 1
 debug_path_custom_color = Color(0.8774066, 5.1596166e-05, 0.6605941, 1)
 
 [node name="ReloadPathTimer" type="Timer" parent="." unique_id=1471345518]
