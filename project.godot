@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Eleven-dimensional-supergravity"
+run/main_scene="uid://cn5e3rukf87rx"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -46,6 +47,7 @@ directories/dtl_directory={
 "in_battle_win_text": "res://assets/dialogic/timeline/InBattle/in_battle_win_text.dtl",
 "interact_broken_door": "res://assets/dialogic/timeline/Interact/interact_broken_door.dtl",
 "interact_first_sign": "res://assets/dialogic/timeline/Interact/interact_first_sign.dtl",
+"intermission": "res://assets/dialogic/timeline/Cutscene/intermission.dtl",
 "test_timeline": "res://assets/dialogic/timeline/test_timeline.dtl"
 }
 layout/style_directory={

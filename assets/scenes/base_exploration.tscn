@@ -644,10 +644,13 @@ ReloadPathTime = 0.3
 DetectDirection = 2
 DragMovement = true
 ChaseRect = NodePath("../CanvasLayer2/ChaseRect")
+PlayerZoomMult = 1.0
+TimeShowAttackSign = 2.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1182703649]
 
 [node name="Transition" parent="CanvasLayer" unique_id=1308687969 instance=ExtResource("8_ipue2")]
+self_modulate = Color(1, 1, 1, 0)
 AutoPlayAnim = "fade_out_overworld"
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1711575113]

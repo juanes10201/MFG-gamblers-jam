@@ -44,8 +44,9 @@ func load_json(path : String):
 	var parsed = JSON.parse_string(file.get_as_text())
 	return parsed
 
-func start_fight(encounter_id : int) -> void:
+func start_fight(encounter_id : int, enemies_path : String) -> void:
 	LastKilledEnemiesNames.append(encounter_id)
+	GlobalBattleSystem.CurrentEnemyEncounterPath = enemies_path
 	cache_overworld_scene_path()
 	change_to_scene(BattleScene)
 	

@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 @onready var Player : CharacterBody2D = Global.get_player()
 @export var EnemyEncounterId : int = 0
+@export var EnemyEncounter : String = "Regular"
 @export var NavigationAgent : NavigationAgent2D
 
 @export var MaxSpeed : float = 400.0
@@ -37,6 +38,7 @@ var PreviousDetectDirection : int = -1
 
 func _ready() -> void:
 	ReloadPathTimer.wait_time = ReloadPathTime
+	if(!Engine.is_editor_hint() && CurrentTimeShowAttackSign == 0.0): CurrentTimeShowAttackSign = .7
 	if(EnemyEncounterId in Global.LastKilledEnemiesNames):
 		queue_free()
 
@@ -59,7 +61,7 @@ var MinShake : float = 5.0
 
 @export var PlayerZoomMult : float = 1.0
 
-const TimeShowAttackSign : float = .7
+@export var TimeShowAttackSign : float = .7
 @onready var CurrentTimeShowAttackSign : float = TimeShowAttackSign
 
 func _physics_process(delta: float) -> void:
@@ -77,7 +79,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			CooldownAttackTimer.start()
 		#Player.WarningText.show()
-		CurrentTimeShowAttackSign = WaitTimeAttack - TimeShowAttackSign
+		if(!Engine.is_editor_hint()):
+			CurrentTimeShowAttackSign = WaitTimeAttack - TimeShowAttackSign
 		await get_tree().create_timer(WaitTimeAttack).timeout
 		#Player.WarningText.hide()
 		
@@ -111,7 +114,7 @@ func _physics_process(delta: float) -> void:
 			if(Player.global_position.distance_to(global_position) <= DistanceStartBattlePlayer):
 				Global.play_transition("instant_fade")
 				await get_tree().create_timer(.3).timeout
-				Global.start_fight(EnemyEncounterId)
+				GlobalBattleSystem.start_fight(EnemyEncounterId, EnemyEncounter)
 				MusicPlayer.go_to_previous_music_type()
 				FoundPlayer = false
 				if(PlayerZoomMult != 0.0):

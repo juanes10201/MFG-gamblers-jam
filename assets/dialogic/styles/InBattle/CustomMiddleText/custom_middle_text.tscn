@@ -25,7 +25,7 @@ box_modulate_global_color = false
 apply_overrides_on_ready = true
 
 [node name="VBoxContainer" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox" parent_id_path=PackedInt32Array(1671191245, 1771743284) index="1" unique_id=1178960937]
-position = Vector2(-234, -157.66)
+position = Vector2(-234, -175.66)
 
 [node name="Glossary" parent="." unique_id=1925041607 instance=ExtResource("8_7w1ff")]
 apply_overrides_on_ready = true
