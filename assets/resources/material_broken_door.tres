@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b5c3nv8hut3o0"]
+
+[ext_resource type="Shader" uid="uid://cwx423wvhvuev" path="res://assets/shaders/squiggle2.gdshader" id="1_313dx"]
+
+[sub_resource type="Gradient" id="Gradient_iclj5"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dmt11"]
+frequency = 0.135
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lt3wg"]
+noise = SubResource("FastNoiseLite_dmt11")
+color_ramp = SubResource("Gradient_iclj5")
+
+[resource]
+shader = ExtResource("1_313dx")
+shader_parameter/scale = Vector2(64.245, 1)
+shader_parameter/strength = 1.0
+shader_parameter/fps = 1.0
+shader_parameter/noise = SubResource("NoiseTexture2D_lt3wg")

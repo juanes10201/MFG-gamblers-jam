@@ -2,13 +2,24 @@
 
 [ext_resource type="Script" uid="uid://d3jvqbcheavpj" path="res://assets/scripts/battle_rpg_character.gd" id="1_ymhu2"]
 [ext_resource type="SpriteFrames" uid="uid://dntyfmtsbi4xd" path="res://assets/resources/sprites_player_fight.tres" id="2_oqipi"]
+[ext_resource type="Texture2D" uid="uid://b1o8p7yhk43ok" path="res://assets/sprites/overworld/drop_shadow.png" id="2_up8n8"]
+[ext_resource type="Shader" uid="uid://46x6friy06vi" path="res://assets/shaders/blur.gdshader" id="3_dyljp"]
 [ext_resource type="Script" uid="uid://c4pkcsijgj8o7" path="res://assets/scripts/juice_stretch_logic.gd" id="4_15x61"]
+[ext_resource type="Script" uid="uid://173fakbkbik0" path="res://assets/scripts/shadow_sprite.gd" id="5_j68co"]
 [ext_resource type="Theme" uid="uid://ble4nwah1byui" path="res://assets/themes/pixelart_button.tres" id="5_sv1mn"]
 [ext_resource type="Script" uid="uid://c0sqc74k461y4" path="res://assets/scripts/trail_2d.gd" id="5_ymhu2"]
 [ext_resource type="Shader" uid="uid://bnjelkjn0e8xc" path="res://assets/shaders/colorize.gdshader" id="6_oqipi"]
 [ext_resource type="FontFile" uid="uid://di6vq77welkbe" path="res://assets/fonts/free-comercial/chrysanthemum/Chrysanthemum-BoldItalic.otf" id="6_up8n8"]
 [ext_resource type="Texture2D" uid="uid://cl6t2nftmkrfb" path="res://assets/sprites/overworld/char_sprites/char5.png" id="7_api0u"]
+[ext_resource type="Gradient" uid="uid://b0nigd740e3ws" path="res://assets/resources/gradient_attack_player.tres" id="7_mhwlm"]
 [ext_resource type="PackedScene" uid="uid://bbgxbc6s1uu3k" path="res://assets/nodes/score_text_node.tscn" id="8_j68co"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gytcb"]
+shader = ExtResource("3_dyljp")
+shader_parameter/blur_size = 0.990000047025
+shader_parameter/max_alpha = 0.218000010355
+shader_parameter/shadow_color = Color(0.6901959, 4.428029e-06, 0.43301618, 1)
+shader_parameter/extend_px = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrcy"]
 size = Vector2(79, 139)
@@ -19,9 +30,9 @@ size = Vector2(78, 129)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
 size = Vector2(32, 32)
 
-[sub_resource type="Gradient" id="Gradient_jvxrm"]
-offsets = PackedFloat32Array(0, 0.64705884, 1)
-colors = PackedColorArray(0.6117647, 0.2627451, 1, 0, 0.62352943, 0.50980395, 0.92156863, 0.44705883, 0.6833153, 0.30535212, 0.8562453, 0.5764706)
+[sub_resource type="Gradient" id="Gradient_15x61"]
+offsets = PackedFloat32Array(0.47941175, 0.62058824, 0.8235294, 0.89705884, 1)
+colors = PackedColorArray(0.6117647, 0.2627451, 1, 0, 0.40269002, 0.5335879, 0.8529827, 0.25604278, 0.54901963, 0.5294118, 0.9647059, 0.25490198, 0.7294118, 0.31764707, 0.9529412, 0.3372549, 0.7764706, 0.18039216, 0.8392157, 0.35686275)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4jqsb"]
 shader = ExtResource("6_oqipi")
@@ -30,9 +41,34 @@ shader_parameter/color = Color(0, 0, 0, 0.8)
 [node name="RpgCharacter" type="CharacterBody2D" unique_id=134272321 node_paths=PackedStringArray("PlayerSprite", "ScoreTextNode") groups=["Player"]]
 collision_layer = 3
 script = ExtResource("1_ymhu2")
+MaxSpeed = null
+MaxRunSpeed = null
+RunAcc = null
+InitialSpeed = null
+MoveAcc = null
+PhysicsEnabled = null
+AmountDealDamage = null
+KickedPlayerTime = null
+KickedPlayerSpeed = null
+PlayerCanFight = null
 PlayerSprite = NodePath("PlayerSprite")
 DefaultAmountHitPlayer = 20
 ScoreTextNode = NodePath("ScoreTextNode")
+
+[node name="DropShadow" type="Sprite2D" parent="." unique_id=947190310]
+modulate = Color(0.7753396, 0.42770433, 0.6612355, 0.6039216)
+z_index = -1
+position = Vector2(-1, 20)
+scale = Vector2(2, 2)
+texture = ExtResource("2_up8n8")
+
+[node name="ShadowSprite" type="AnimatedSprite2D" parent="." unique_id=1674036705 node_paths=PackedStringArray("MainSprite")]
+z_index = -1
+material = SubResource("ShaderMaterial_gytcb")
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("2_oqipi")
+script = ExtResource("5_j68co")
+MainSprite = NodePath("../PlayerSprite")
 
 [node name="SwordArea" type="Area2D" parent="." unique_id=720623287]
 visible = false
@@ -44,6 +80,7 @@ position = Vector2(34.5, -8.5)
 shape = SubResource("RectangleShape2D_onrcy")
 
 [node name="Sprite2D" type="Sprite2D" parent="SwordArea" unique_id=1462419717]
+visible = false
 position = Vector2(29.5, -7.25)
 scale = Vector2(0.88461536, 0.8875969)
 texture = SubResource("PlaceholderTexture2D_p2xam")
@@ -86,8 +123,8 @@ one_shot = true
 [node name="Trail2D" type="Node2D" parent="." unique_id=1394217941 node_paths=PackedStringArray("InitialTrail", "MainSprite")]
 z_index = -1
 script = ExtResource("5_ymhu2")
-TrailGradients = Array[Gradient]([SubResource("Gradient_jvxrm")])
-AmountTrails = 7
+TrailGradients = Array[Gradient]([SubResource("Gradient_15x61"), ExtResource("7_mhwlm")])
+AmountTrails = 12
 TimeIntervalTrail = 0.03
 TimeRemoveIntervalTrail = 0.03
 InitialTrail = NodePath("SpriteTrail")
@@ -97,7 +134,6 @@ MainSprite = NodePath("../PlayerSprite")
 material = SubResource("ShaderMaterial_4jqsb")
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("2_oqipi")
-animation = &"run"
 
 [node name="ScoreTextNode" parent="." unique_id=1628671978 instance=ExtResource("8_j68co")]
 position = Vector2(28, 0)

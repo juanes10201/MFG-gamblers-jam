@@ -115,7 +115,7 @@ func _process(delta: float) -> void:
 		if(CurrentTime <= 0.0):
 			CurrentTime = TimeIntervalTrail
 			if(Enabled):
-				RecordedPositions.push_back(MainSprite.global_position)
+				RecordedPositions.push_back(MainSprite.global_position+MainSprite.offset)
 				var _current_frame : Array = get_current_frame()
 				
 				RecordedSprites.push_back(_current_frame)

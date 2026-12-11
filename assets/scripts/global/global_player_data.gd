@@ -3,6 +3,7 @@ extends Node
 var MaxLife : int = 100.0
 @onready var CurrentLife : int = MaxLife
 @onready var InitialLife : int = CurrentLife
+var InitialFightLife : int = -1
 
 var MaxArmor : int = 15
 var CurrentArmor : int = 0

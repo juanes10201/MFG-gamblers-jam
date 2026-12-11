@@ -12,6 +12,7 @@ func destroy_bullet() -> void:
 		$MovingTrailGpu.emitting = false
 
 func show_visual() -> void:
+	show()
 	$Sprite2D.show()
 	if($MovingTrailGpu):
 		$MovingTrailGpu.emitting = true

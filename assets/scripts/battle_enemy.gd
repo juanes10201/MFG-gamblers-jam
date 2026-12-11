@@ -50,3 +50,5 @@ func hit(amount : int) -> void:
 		AnimEnemy.play("Idle")
 	else:
 		BattleSystemNode.show_tiny_hitframe()
+		await get_tree().create_timer(3.0).timeout
+		AnimEnemy.play("Idle")

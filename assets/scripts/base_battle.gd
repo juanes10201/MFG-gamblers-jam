@@ -61,7 +61,7 @@ func play_transition(transition : String):
 
 func change_fight(force : bool = false, PlayerCanFight : bool = false) -> void:
 	if(CurrentBattleStatus == BattleStatus.FIGHT && !force): return
-	if(Global.LoadTutorial && $TutorialText/AnimTutorial):
+	if(PlayerCanFight && Global.LoadTutorial && $TutorialText/AnimTutorial):
 		Global.LoadTutorial = false
 		$TutorialText.show()
 		$TutorialText/AnimTutorial.play("AnimTutorial")
@@ -71,6 +71,7 @@ func change_fight(force : bool = false, PlayerCanFight : bool = false) -> void:
 	CurrentBattleStatus = BattleStatus.FIGHT
 	BattleAnim.play("ChangeAttack")
 	Player.set_enabled(true)
+	Player.PlayerSprite.flip_h = false
 	Player.PlayerCanFight = PlayerCanFight
 	if(!PlayerCanFight):
 		BattleTimer.wait_time = SurviveTime
@@ -100,6 +101,7 @@ func reload_tooltip_text() -> void:
 
 func change_select(force : bool = false) -> void:
 	if($TutorialText): $TutorialText.hide()
+	Player.PlayerSprite.flip_h = false
 	BattleTimer.stop()
 	if(CurrentBattleStatus == BattleStatus.SELECTING && !force): return
 	TooltipText.hide()

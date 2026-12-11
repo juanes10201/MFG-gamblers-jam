@@ -33,9 +33,16 @@ func _move_physics(delta : float) -> void:
 	var h_direction := Input.get_axis("ui_left", "ui_right")
 	var v_direction := Input.get_axis("ui_up", "ui_down")
 	PlayerSprite.flip_h = h_direction < 0.0
-	if(velocity.x >= 0.0):
+	var _highest_dim_vel : float = max(abs(velocity.x), abs(velocity.y))
+	if(SwordAttacking):
+		PlayerSprite.offset = Vector2(-3.15, 3.093)
+		PlayerSprite.play("attack")
+	elif(_highest_dim_vel >= 0.0):
 		PlayerSprite.play("run")
+		PlayerSprite.offset.x = -7.9 if !PlayerSprite.flip_h else 7.9
+		PlayerSprite.speed_scale = _highest_dim_vel/InitialSpeed
 	else:
+		PlayerSprite.offset.x = 0.0
 		PlayerSprite.play("default")
 	if(h_direction || v_direction):
 		if(Input.is_action_pressed("player_run")):
@@ -54,12 +61,15 @@ var SwordAttacking : bool = false
 func _sword_physics(delta : float) -> void:
 	if(SwordAttacking && SwordUseTimer.is_stopped()):
 		SwordCooldownTimer.start()
+		Trail2D.set_gradient(0)
 	SwordAttacking = !SwordUseTimer.is_stopped()
 	SwordArea.monitoring = SwordAttacking
 	SwordArea.visible = SwordAttacking
 	if(!PlayerCanFight): return
 	if(SwordCooldownTimer.is_stopped() && Input.is_action_pressed("player_attack")):
 		SwordUseTimer.start()
+		Trail2D.set_gradient(1)
+		JuiceStretchLogic.stretch_size(Vector2(2.2, 2.2), Vector2(.85, .85), .2, true, false, Tween.EASE_OUT, Tween.TRANS_QUINT)
 
 @onready var SelectPosition : Vector2 = global_position
 @export var DefaultAmountHitPlayer : int = 200.0
@@ -69,6 +79,8 @@ func hitted_player(amount : int = DefaultAmountHitPlayer) -> void:
 	if(EndedBattle): return
 	if(IsKickedPlayerTime > 0.0 || !HitPlayerCooldown.is_stopped() || BattleSystemNode.CurrentBattleStatus != BattleSystemNode.BattleStatus.FIGHT): return
 	
+	JuiceStretchLogic.stretch_size(Vector2(1.2, 1.2), Vector2(.85, .85), .3, true, false)
+	
 	HitPlayerCooldown.start()
 	IsKickedPlayerTime = KickedPlayerTime
 	GlobalPlayer.CurrentLife -= amount
@@ -77,8 +89,16 @@ func hitted_player(amount : int = DefaultAmountHitPlayer) -> void:
 		on_death()
 	Camera.Shake(10.0, 10.0)
 
+@onready var Trail2D : Node2D = $Trail2D
+@onready var JuiceStretchLogic : Node2D = $PlayerSprite/JuiceStretchLogic
+
+@onready var LifePlayerTextInitialPos : Vector2 = $LifePlayerText.position
+
 func _physics_process(delta: float) -> void:
+	Trail2D.set_enabled_timed(PhysicsEnabled)
+	JuiceStretchLogic._stretch_tick(delta)
 	$LifePlayerText.text = str(GlobalPlayer.CurrentLife)+"/"+str(GlobalPlayer.InitialLife)
+	$LifePlayerText.position.x = LifePlayerTextInitialPos.x+PlayerSprite.offset.x
 	if(PhysicsEnabled):
 		if(IsKickedPlayerTime >= 0.0):
 			velocity.x = KickedPlayerSpeed*(IsKickedPlayerTime/KickedPlayerTime)
@@ -89,6 +109,8 @@ func _physics_process(delta: float) -> void:
 			_sword_physics(delta)
 		
 		move_and_slide()
+	else:
+		JuiceStretchLogic.stretch_reset()
 	if(BattleSystem.CurrentBattleStatus == BattleSystem.BattleStatus.SELECTING):
 		global_position.x = lerpf(global_position.x, SelectPosition.x, 10*delta)
 		global_position.y = lerpf(global_position.y, SelectPosition.x, 10*delta)
@@ -105,6 +127,7 @@ var AlreadyHit : bool = false
 func _on_sword_area_area_entered(area: Area2D) -> void:
 	if(AlreadyHit): return
 	PlayerSprite.play("attack")
+	
 	Camera.Shake(20.0, 10.0)
 	Camera.do_close_up()
 	BulletPattern.destroy_bullets_visual()
@@ -137,6 +160,7 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 func on_death() -> void:
 	if(EndedBattle): return
 	PhysicsEnabled = false
+	Trail2D.set_gradient(0)
 	BulletPattern.pause_bullet_pattern()
 	await get_tree().create_timer(.6).timeout
 	BulletPattern.death_screen_bullets()

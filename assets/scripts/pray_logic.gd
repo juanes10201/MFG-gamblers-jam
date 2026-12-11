@@ -61,3 +61,4 @@ func _selected_item_5() -> void:
 
 func _on_button_escape_button_up() -> void:
 	Global.TryToEscape()
+	BattleSystemNode.EnabledUi = false

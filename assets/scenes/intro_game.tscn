@@ -5,12 +5,18 @@
 [ext_resource type="FontFile" uid="uid://b6jcngdqyhx5c" path="res://assets/fonts/free-comercial/chrysanthemum/Chrysanthemum-Bold.ttf" id="3_g0ua5"]
 [ext_resource type="Texture2D" uid="uid://gwvbadi5uj2s" path="res://assets/sprites/bg/neurons.png" id="4_7joql"]
 [ext_resource type="PackedScene" uid="uid://dg2xdjrbv5iha" path="res://assets/nodes/rpg_move.tscn" id="4_ybmpj"]
-[ext_resource type="FontFile" uid="uid://c2f44214fpbiv" path="res://assets/fonts/speedtickers-fonts/pixelart/Vermin Vibes 1989.ttf" id="5_xyumt"]
 [ext_resource type="PackedScene" uid="uid://cmdtthufrqcvv" path="res://assets/nodes/dialog_area.tscn" id="7_44okx"]
 [ext_resource type="Script" uid="uid://djw3re1y6kk7e" path="res://assets/scripts/player_ordering.gd" id="7_ls0en"]
 [ext_resource type="Script" uid="uid://b0ty45wpr2buf" path="res://assets/scripts/door_action.gd" id="9_44okx"]
 [ext_resource type="PackedScene" uid="uid://6ylhdadmwh2a" path="res://assets/nodes/transition.tscn" id="10_d35ke"]
+[ext_resource type="Texture2D" uid="uid://cwwtt0cmra3dx" path="res://assets/resources/red_door.tres" id="11_8err3"]
 [ext_resource type="AudioStream" uid="uid://ci6e18vdhghes" path="res://assets/music/11_frutiger_sample.wav" id="11_k6lr3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
+size = Vector2(146.5, 1999.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xyumt"]
+size = Vector2(3717.5, 284.5)
 
 [sub_resource type="Animation" id="Animation_g0ua5"]
 resource_name = "IntroDialog"
@@ -143,10 +149,10 @@ tracks/3/path = NodePath("../RpgMove:PhysicsEnabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(2.8333333, 3.4333334),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(2.8333333, 3.4333334, 8.866667),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [false, true, true]
 }
 tracks/4/type = "method"
 tracks/4/imported = false
@@ -535,19 +541,68 @@ width = 1920
 height = 1080
 fill_from = Vector2(0, 0.2948295)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
-size = Vector2(146.5, 1999.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xyumt"]
-size = Vector2(3717.5, 284.5)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_md8ho"]
-size = Vector2(35, 61)
-
 [node name="IntroGame" type="Node2D" unique_id=57869928]
 script = ExtResource("1_ftl5e")
 DialogueTexts = Array[String](["La muerte", "Que pasa despues?", "Es imposible saber", "Pero a lo que SI nos podemos acercar....", "... es que pasa minutos antes", "......compuestos naturales como Dimethyltryptamine", "suben mas de 200 veces a donde deberia de estar normalmente", "....ondas gama del hipocampus....", ".....", "", "Un esquema similar a cuando uno intenta alcanzar un recuerdo profundo", "O peor aun.... el de un sueño, no, 1000 sueños"])
 CharacterDialogue = ExtResource("2_xyumt")
+
+[node name="TrapCollisions" type="Node2D" parent="." unique_id=33957587]
+visible = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="TrapCollisions" unique_id=355202779]
+position = Vector2(126, -57)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions/StaticBody2D" unique_id=1592838731]
+position = Vector2(-5.25, 165.25)
+shape = SubResource("RectangleShape2D_md8ho")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="TrapCollisions" unique_id=912976757]
+position = Vector2(-112, -44)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions/StaticBody2D2" unique_id=168246579]
+position = Vector2(-5.25, 165.25)
+shape = SubResource("RectangleShape2D_md8ho")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="TrapCollisions" unique_id=1576981295]
+position = Vector2(133, 186)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions/StaticBody2D3" unique_id=1866633205]
+shape = SubResource("RectangleShape2D_xyumt")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="TrapCollisions" unique_id=1953083317]
+position = Vector2(136, -187)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions/StaticBody2D4" unique_id=1385493270]
+shape = SubResource("RectangleShape2D_xyumt")
+
+[node name="TrapCollisions2" type="Node2D" parent="." unique_id=1439620374]
+visible = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="TrapCollisions2" unique_id=1196460300]
+position = Vector2(493, -912)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions2/StaticBody2D" unique_id=1263625373]
+position = Vector2(-5.25, 165.25)
+shape = SubResource("RectangleShape2D_md8ho")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="TrapCollisions2" unique_id=386966694]
+position = Vector2(-488, -913)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions2/StaticBody2D2" unique_id=863159820]
+position = Vector2(-5.25, 165.25)
+shape = SubResource("RectangleShape2D_md8ho")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="TrapCollisions2" unique_id=393723927]
+position = Vector2(50, -1749)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions2/StaticBody2D3" unique_id=1649449410]
+shape = SubResource("RectangleShape2D_xyumt")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="TrapCollisions2" unique_id=1314605360]
+position = Vector2(105, 372)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions2/StaticBody2D4" unique_id=1365565070]
+shape = SubResource("RectangleShape2D_xyumt")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1528433513]
 
@@ -613,79 +668,6 @@ WarningText = NodePath("WarningText")
 [node name="Camera2D" type="Camera2D" parent="RpgMove" unique_id=603545550]
 zoom = Vector2(1.47, 1.47)
 
-[node name="WarningText" type="RichTextLabel" parent="RpgMove" unique_id=994511809]
-z_index = 2
-offset_left = -37.0
-offset_top = -32.0
-offset_right = 10.0
-offset_bottom = 18.0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7490196)
-theme_override_constants/shadow_outline_size = 0
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 3
-theme_override_fonts/normal_font = ExtResource("5_xyumt")
-theme_override_font_sizes/normal_font_size = 43
-text = "!"
-scroll_active = false
-horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="TrapCollisions" type="Node2D" parent="." unique_id=33957587]
-
-[node name="StaticBody2D" type="StaticBody2D" parent="TrapCollisions" unique_id=355202779]
-position = Vector2(126, -57)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions/StaticBody2D" unique_id=1592838731]
-position = Vector2(-5.25, 165.25)
-shape = SubResource("RectangleShape2D_md8ho")
-
-[node name="StaticBody2D2" type="StaticBody2D" parent="TrapCollisions" unique_id=912976757]
-position = Vector2(-112, -44)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions/StaticBody2D2" unique_id=168246579]
-position = Vector2(-5.25, 165.25)
-shape = SubResource("RectangleShape2D_md8ho")
-
-[node name="StaticBody2D3" type="StaticBody2D" parent="TrapCollisions" unique_id=1576981295]
-position = Vector2(133, 186)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions/StaticBody2D3" unique_id=1866633205]
-shape = SubResource("RectangleShape2D_xyumt")
-
-[node name="StaticBody2D4" type="StaticBody2D" parent="TrapCollisions" unique_id=1953083317]
-position = Vector2(136, -187)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions/StaticBody2D4" unique_id=1385493270]
-shape = SubResource("RectangleShape2D_xyumt")
-
-[node name="TrapCollisions2" type="Node2D" parent="." unique_id=1439620374]
-
-[node name="StaticBody2D" type="StaticBody2D" parent="TrapCollisions2" unique_id=1196460300]
-position = Vector2(493, -912)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions2/StaticBody2D" unique_id=1263625373]
-position = Vector2(-5.25, 165.25)
-shape = SubResource("RectangleShape2D_md8ho")
-
-[node name="StaticBody2D2" type="StaticBody2D" parent="TrapCollisions2" unique_id=386966694]
-position = Vector2(-488, -913)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions2/StaticBody2D2" unique_id=863159820]
-position = Vector2(-5.25, 165.25)
-shape = SubResource("RectangleShape2D_md8ho")
-
-[node name="StaticBody2D3" type="StaticBody2D" parent="TrapCollisions2" unique_id=393723927]
-position = Vector2(50, -1749)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions2/StaticBody2D3" unique_id=1649449410]
-shape = SubResource("RectangleShape2D_xyumt")
-
-[node name="StaticBody2D4" type="StaticBody2D" parent="TrapCollisions2" unique_id=1314605360]
-position = Vector2(105, 372)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TrapCollisions2/StaticBody2D4" unique_id=1365565070]
-shape = SubResource("RectangleShape2D_xyumt")
-
 [node name="DialogArea" parent="." unique_id=1589335171 instance=ExtResource("7_44okx")]
 y_sort_enabled = true
 position = Vector2(0, -295)
@@ -697,12 +679,14 @@ y_sort_enabled = true
 position = Vector2(0, -2)
 script = ExtResource("7_ls0en")
 
-[node name="Sprite2D" type="Sprite2D" parent="DialogArea" unique_id=1375815894]
-texture = SubResource("PlaceholderTexture2D_md8ho")
-
 [node name="DoorAction" type="Node2D" parent="DialogArea" unique_id=1418072428]
 script = ExtResource("9_44okx")
 NextSceneString = "res://assets/scenes/base_exploration.tscn"
+
+[node name="Sprite2D" type="Sprite2D" parent="DialogArea" unique_id=137479131]
+position = Vector2(0, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("11_8err3")
 
 [node name="AudioFrutiger" type="AudioStreamPlayer" parent="." unique_id=1798100937]
 stream = ExtResource("11_k6lr3")

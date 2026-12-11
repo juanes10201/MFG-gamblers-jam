@@ -82,6 +82,9 @@ func _ready() -> void:
 	if(!Engine.is_editor_hint()):
 		TemplateBullet.queue_free()
 	stop_bullet_pattern()
+	for Bullet in Bullets.get_children():
+		Bullet.hide()
+	TemplateBullet.hide()
 
 func _process(delta: float) -> void:
 	if(!Engine.is_editor_hint()):

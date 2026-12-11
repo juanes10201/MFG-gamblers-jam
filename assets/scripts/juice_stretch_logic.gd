@@ -29,7 +29,7 @@ func stretch_reset():
 	CanOverride = true
 
 func stretch_size(From : Vector2, To : Vector2, TimeTo : float = .7, Override : bool = true, GoBack : bool = true, ease : Tween.EaseType = Tween.EASE_IN_OUT, trans : Tween.TransitionType = Tween.TRANS_CUBIC, _OffsetDirection : OffsetDirections = OffsetDirections.Center, _CanBeOverriden : bool = true):
-	if(!Juice): return
+	if(!Juice): return 
 	if(!CanOverride && Doing_Tween): return
 	CanOverride = _CanBeOverriden
 	TweenTickContinue = true

@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://xp0ftkt2oov1" path="res://assets/sprites/overworld/char_sprites/char14.png" id="16_hpu4y"]
 [ext_resource type="Texture2D" uid="uid://dskc8g8jcya4v" path="res://assets/sprites/overworld/char_sprites/char16.png" id="17_o0dxn"]
 [ext_resource type="Script" uid="uid://173fakbkbik0" path="res://assets/scripts/shadow_sprite.gd" id="20_7iasn"]
+[ext_resource type="FontFile" uid="uid://c2f44214fpbiv" path="res://assets/fonts/speedtickers-fonts/pixelart/Vermin Vibes 1989.ttf" id="22_yqjo4"]
 
 [sub_resource type="Gradient" id="Gradient_svol7"]
 colors = PackedColorArray(1, 0.49136466, 0.7895209, 1, 0.3199982, 0.46616757, 0.9242924, 1)
@@ -209,12 +210,13 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
 size = Vector2(32, 32)
 
-[node name="RpgMove" type="CharacterBody2D" unique_id=1851684641 groups=["Player"]]
+[node name="RpgMove" type="CharacterBody2D" unique_id=1851684641 node_paths=PackedStringArray("WarningText") groups=["Player"]]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_6etbo")
 WalkSpeed = 150.0
 MaxRunSpeed = 300.0
+WarningText = NodePath("WarningText")
 
 [node name="DropShadow" type="Sprite2D" parent="." unique_id=329281446]
 modulate = Color(0.7753396, 0.42770433, 0.6612355, 0.6039216)
@@ -243,10 +245,27 @@ MainSprite = NodePath("../MoveSprite")
 [node name="MoveSprite" type="AnimatedSprite2D" parent="." unique_id=1852537513 node_paths=PackedStringArray("Character")]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_md8ho")
-animation = &"idle_right"
+animation = &"run_right"
 script = ExtResource("3_4lm5w")
 Character = NodePath("..")
 CustomAnimsSet = Array[String](["run_"])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1359485799]
 shape = SubResource("RectangleShape2D_md8ho")
+
+[node name="WarningText" type="RichTextLabel" parent="." unique_id=297247518]
+z_index = 2
+offset_left = -37.0
+offset_top = -32.0
+offset_right = 10.0
+offset_bottom = 18.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7490196)
+theme_override_constants/shadow_outline_size = 0
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/normal_font = ExtResource("22_yqjo4")
+theme_override_font_sizes/normal_font_size = 43
+text = "!"
+scroll_active = false
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
