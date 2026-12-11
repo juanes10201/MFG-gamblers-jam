@@ -30,6 +30,11 @@ func _physics_process(delta: float) -> void:
 	var h_direction := Input.get_axis("ui_left", "ui_right")
 	var v_direction := Input.get_axis("ui_up", "ui_down")
 	if(PhysicsEnabled):
+		if($Footsteps/FootstepsGpu && !$Footsteps/FootstepsGpu.emitting):
+			$Footsteps/FootstepsGpu.emitting = velocity.x >= 0.0 || velocity.y >= 0.0
+			var angle := rad_to_deg(velocity.angle())
+			$Footsteps/FootstepsGpu.process_material.angle_min = angle+90
+			$Footsteps/FootstepsGpu.process_material.angle_max = angle+90
 		if(Running):
 			Sprite.play_custom_anim_set("run_")
 		else:
@@ -48,3 +53,7 @@ func _physics_process(delta: float) -> void:
 		
 		move_and_slide()
 	
+
+
+func _on_footsteps_gpu_finished() -> void:
+	pass # Replace with function body.

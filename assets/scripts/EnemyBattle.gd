@@ -52,9 +52,18 @@ var CurrentDragMovement : float = 0.0
 var MaxShake : float = 10.0
 var MinShake : float = 5.0
 
+@onready var Parent : Node = get_parent()
+
 func _physics_process(delta: float) -> void:
+	if(!visible || (Parent is Node2D && !Parent.visible)): return
 	if(PlayerIn && !FoundPlayer && Player.global_position.distance_to(global_position) < MaxDistancePlayer):
 		FoundPlayer = true
+		
+		CooldownAttackTimer.start()
+		Player.WarningText.show()
+		await get_tree().create_timer(.7).timeout
+		Player.WarningText.hide()
+		
 		ChaseRect.show()
 		MusicPlayer.change_music_type("chase_ambiance")
 		make_path(Player)
@@ -122,11 +131,8 @@ func make_path(_Player : CharacterBody2D = Player) -> void:
 
 func _on_find_player_area_body_entered(body: Node2D) -> void:
 	if(!Engine.is_editor_hint()):
-		CooldownAttackTimer.start()
+		PlayerIn = true
 		Player = body
-		Player.WarningText.show()
-		await get_tree().create_timer(.7).timeout
-		Player.WarningText.hide()
 	
 func _on_reload_path_timeout() -> void:
 	if(!Engine.is_editor_hint()):
@@ -137,8 +143,6 @@ var PlayerIn : bool = false
 func _on_cooldown_attack_timer_timeout() -> void:
 	if(!Engine.is_editor_hint()):
 		PlayerIn = true
-
-
 
 func _on_find_player_area_body_exited(body: Node2D) -> void:
 	if(!Engine.is_editor_hint()):

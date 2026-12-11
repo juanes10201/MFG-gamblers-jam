@@ -6,7 +6,9 @@ extends Sprite2D
 
 func _ready() -> void:
 	if(Engine.is_editor_hint()):
-		hide()
+		self_modulate.a = 0.0
+	else:
+		self_modulate.a = 1.0
 	if($bgplaceholder):
 		$bgplaceholder.hide()
 	if(AutoPlayAnim != ""):
