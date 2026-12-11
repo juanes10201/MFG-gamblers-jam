@@ -57,12 +57,18 @@ var MinShake : float = 5.0
 
 @onready var Parent : Node = get_parent()
 
+@export var PlayerZoomMult : float = 1.0
+
 func _physics_process(delta: float) -> void:
 	if(!visible || (Parent is Node2D && !Parent.visible)): return
 	if(PlayerIn && !FoundPlayer && Player.global_position.distance_to(global_position) < MaxDistancePlayer):
 		FoundPlayer = true
-		
-		CooldownAttackTimer.start()
+		if(PlayerZoomMult != 0.0):
+			Player.Camera.zoom *= PlayerZoomMult
+		if(WaitTimeAttack <= 0.0):
+			PlayerIn = true
+		else:
+			CooldownAttackTimer.start()
 		Player.WarningText.show()
 		await get_tree().create_timer(.7).timeout
 		Player.WarningText.hide()
@@ -100,10 +106,13 @@ func _physics_process(delta: float) -> void:
 				Global.start_fight([get_path()])
 				MusicPlayer.go_to_previous_music_type()
 				FoundPlayer = false
+				if(PlayerZoomMult != 0.0):
+					Player.Camera.zoom /= PlayerZoomMult
 				ChaseRect.hide()
 			if(Player.global_position.distance_to(global_position) >= MaxDistancePlayer):
 				MusicPlayer.go_to_previous_music_type()
 				FoundPlayer = false
+				Player.Camera.zoom /= PlayerZoomMult
 				ChaseRect.hide()
 			if(!DragMovement):
 				CurrentSpeed += Acc*delta

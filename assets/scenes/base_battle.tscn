@@ -3311,6 +3311,7 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Transition" parent="BattleUi" unique_id=1308687969 instance=ExtResource("24_mqdwj")]
+self_modulate = Color(1, 1, 1, 0)
 
 [node name="ProgressBar" type="ProgressBar" parent="BattleUi" unique_id=1817143108]
 offset_right = 1152.0
@@ -3581,12 +3582,13 @@ libraries/ = SubResource("AnimationLibrary_80l8b")
 [node name="Bullets" type="Node2D" parent="BulletPattern" unique_id=1029054588]
 top_level = true
 
-[node name="Bullet_0" type="Area2D" parent="BulletPattern/Bullets" unique_id=510672906]
+[node name="Bullet_0" type="Area2D" parent="BulletPattern/Bullets" unique_id=1050488376]
+visible = false
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=1340607156]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=117998193]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3597,14 +3599,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=664546329]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=821646807]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=928411877]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=27355206]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=334333161]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_0" unique_id=397218797]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3612,12 +3614,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_1" type="Area2D" parent="BulletPattern/Bullets" unique_id=1495627225]
+[node name="Bullet_1" type="Area2D" parent="BulletPattern/Bullets" unique_id=2014605095]
+visible = false
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=694377492]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=695527909]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3628,14 +3631,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=1628999915]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=608185285]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=796856354]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=1794468607]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=1774359388]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_1" unique_id=479241721]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3643,13 +3646,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_2" type="Area2D" parent="BulletPattern/Bullets" unique_id=336139743]
+[node name="Bullet_2" type="Area2D" parent="BulletPattern/Bullets" unique_id=1493435634]
+visible = false
 position = Vector2(505, -21)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=491988149]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=921425422]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3660,14 +3664,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=1154632618]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=1704634635]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=1763072159]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=867616441]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=1622189482]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_2" unique_id=29054344]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3675,13 +3679,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_3" type="Area2D" parent="BulletPattern/Bullets" unique_id=2093231256]
+[node name="Bullet_3" type="Area2D" parent="BulletPattern/Bullets" unique_id=1718801125]
+visible = false
 position = Vector2(505, -21)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=170269414]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=1509091091]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3692,14 +3697,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=1059540045]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=1699564105]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=489556384]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=33606658]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=936115428]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_3" unique_id=842283195]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3707,12 +3712,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_4" type="Area2D" parent="BulletPattern/Bullets" unique_id=1946919511]
+[node name="Bullet_4" type="Area2D" parent="BulletPattern/Bullets" unique_id=295451963]
+visible = false
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=1704483105]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=344039055]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3723,14 +3729,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=1373522335]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=825808709]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=389537513]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=1430032972]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=408514118]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_4" unique_id=903217967]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3738,12 +3744,13 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_5" type="Area2D" parent="BulletPattern/Bullets" unique_id=256096244]
+[node name="Bullet_5" type="Area2D" parent="BulletPattern/Bullets" unique_id=1528842107]
+visible = false
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=1174175412]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=354892801]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3754,14 +3761,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=754330614]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=714214060]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=1208839285]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=1604669137]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=1338068930]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_5" unique_id=2146357915]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3769,13 +3776,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_6" type="Area2D" parent="BulletPattern/Bullets" unique_id=303851732]
+[node name="Bullet_6" type="Area2D" parent="BulletPattern/Bullets" unique_id=2053013652]
+visible = false
 position = Vector2(192, 288)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=1174532421]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=1779597001]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3786,14 +3794,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=890642534]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=1448230058]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=247055571]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=682232296]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=995979685]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_6" unique_id=2091182809]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3801,13 +3809,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_7" type="Area2D" parent="BulletPattern/Bullets" unique_id=648613613]
+[node name="Bullet_7" type="Area2D" parent="BulletPattern/Bullets" unique_id=1109544615]
+visible = false
 position = Vector2(336, 256)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=1027856322]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=1077075855]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3818,14 +3827,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=629179846]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=1893693090]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=1663650403]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=584694180]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=1760407866]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_7" unique_id=498941419]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3833,13 +3842,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_8" type="Area2D" parent="BulletPattern/Bullets" unique_id=614727815]
+[node name="Bullet_8" type="Area2D" parent="BulletPattern/Bullets" unique_id=255344369]
+visible = false
 position = Vector2(512, 152)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=1505411346]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=2018969183]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3850,14 +3860,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=116194643]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=2057151625]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=1045929066]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=549434583]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=729410371]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_8" unique_id=309963563]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3865,13 +3875,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_9" type="Area2D" parent="BulletPattern/Bullets" unique_id=429979491]
+[node name="Bullet_9" type="Area2D" parent="BulletPattern/Bullets" unique_id=1178645114]
+visible = false
 position = Vector2(505, -21)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=425888964]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=1957522623]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3882,14 +3893,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=359675237]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=951077130]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=538076303]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=1897274856]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=1276165471]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_9" unique_id=1947712669]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3897,13 +3908,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_10" type="Area2D" parent="BulletPattern/Bullets" unique_id=51826965]
+[node name="Bullet_10" type="Area2D" parent="BulletPattern/Bullets" unique_id=983144760]
+visible = false
 position = Vector2(505, -21)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=1377718913]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=18666702]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3914,14 +3926,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=1486317982]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=1409603973]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=1481243780]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=1444497620]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=373157333]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_10" unique_id=1971950047]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3929,13 +3941,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_11" type="Area2D" parent="BulletPattern/Bullets" unique_id=2140895257]
+[node name="Bullet_11" type="Area2D" parent="BulletPattern/Bullets" unique_id=1163428516]
+visible = false
 position = Vector2(264, -40)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=1887204744]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=556741180]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3946,14 +3959,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=873967516]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=757122915]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=228739274]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=244090617]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=1417614342]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_11" unique_id=1526628168]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3961,13 +3974,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_12" type="Area2D" parent="BulletPattern/Bullets" unique_id=1797293509]
+[node name="Bullet_12" type="Area2D" parent="BulletPattern/Bullets" unique_id=1196729896]
+visible = false
 position = Vector2(505, -21)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=69532752]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=489771271]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -3978,14 +3992,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=1941838127]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=486972256]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=838886611]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=119285217]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=1396148452]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_12" unique_id=779159663]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -3993,13 +4007,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_13" type="Area2D" parent="BulletPattern/Bullets" unique_id=1652407107]
+[node name="Bullet_13" type="Area2D" parent="BulletPattern/Bullets" unique_id=414388236]
+visible = false
 position = Vector2(505, -21)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=1553736785]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=1064223306]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4010,14 +4025,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=221051335]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=958356710]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=1510373921]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=703529086]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=2072619784]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_13" unique_id=1506164590]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4025,13 +4040,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_14" type="Area2D" parent="BulletPattern/Bullets" unique_id=117773162]
+[node name="Bullet_14" type="Area2D" parent="BulletPattern/Bullets" unique_id=1931764661]
+visible = false
 position = Vector2(592.365, 0)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=2118283433]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=1448810380]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4042,14 +4058,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=821902708]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=97113181]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=1453722646]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=1681678462]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=1000020723]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_14" unique_id=612213548]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4057,13 +4073,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_15" type="Area2D" parent="BulletPattern/Bullets" unique_id=2140902753]
+[node name="Bullet_15" type="Area2D" parent="BulletPattern/Bullets" unique_id=2024110553]
+visible = false
 position = Vector2(784, -128)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=2009963157]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=1225985993]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4074,14 +4091,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=1429744893]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=1623566568]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=1524589080]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=2007692433]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=1325275621]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_15" unique_id=1864597727]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4089,13 +4106,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_16" type="Area2D" parent="BulletPattern/Bullets" unique_id=1539692131]
+[node name="Bullet_16" type="Area2D" parent="BulletPattern/Bullets" unique_id=1216155599]
+visible = false
 position = Vector2(592.365, 0)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=1597090327]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=1936382283]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4106,14 +4124,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=1208796893]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=1860277001]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=646796981]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=675871446]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=663936839]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_16" unique_id=722489881]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4121,13 +4139,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_17" type="Area2D" parent="BulletPattern/Bullets" unique_id=659635675]
+[node name="Bullet_17" type="Area2D" parent="BulletPattern/Bullets" unique_id=1379903608]
+visible = false
 position = Vector2(480, 176)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=1203311317]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=2013768889]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4138,14 +4157,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=1052546378]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=1166058716]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=845724036]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=1181367481]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=1524830310]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_17" unique_id=1788261283]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4153,13 +4172,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_18" type="Area2D" parent="BulletPattern/Bullets" unique_id=711009631]
+[node name="Bullet_18" type="Area2D" parent="BulletPattern/Bullets" unique_id=1265944442]
+visible = false
 position = Vector2(592.365, 0)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=187522446]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=1149831958]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4170,14 +4190,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=789247066]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=773414487]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=1380252232]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=1765792318]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=1256752752]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_18" unique_id=1276238769]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4185,13 +4205,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_19" type="Area2D" parent="BulletPattern/Bullets" unique_id=440050330]
+[node name="Bullet_19" type="Area2D" parent="BulletPattern/Bullets" unique_id=1866904652]
+visible = false
 position = Vector2(286.46265, -266.38864)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=2017165105]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=1397585617]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4202,14 +4223,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=1262227379]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=1886993385]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=1013327197]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=1249655411]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=679155947]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_19" unique_id=1040131669]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4217,13 +4238,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_20" type="Area2D" parent="BulletPattern/Bullets" unique_id=1484344144]
+[node name="Bullet_20" type="Area2D" parent="BulletPattern/Bullets" unique_id=389719259]
+visible = false
 position = Vector2(156.16336, 12.152267)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=477098457]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=504971772]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4234,14 +4256,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=1685826169]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=1741438043]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=4397625]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=460911827]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=1336507760]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_20" unique_id=77282435]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4249,13 +4271,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_21" type="Area2D" parent="BulletPattern/Bullets" unique_id=1572139192]
+[node name="Bullet_21" type="Area2D" parent="BulletPattern/Bullets" unique_id=1218168653]
+visible = false
 position = Vector2(212.1347, 120.39236)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=1418351759]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=1337479399]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4266,14 +4289,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=1230955967]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=749954794]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=792261054]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=462078091]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=1174390705]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_21" unique_id=304410828]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4281,13 +4304,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_22" type="Area2D" parent="BulletPattern/Bullets" unique_id=1035447920]
+[node name="Bullet_22" type="Area2D" parent="BulletPattern/Bullets" unique_id=758186518]
+visible = false
 position = Vector2(238.11435, -140.65855)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=1660921592]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=105941152]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4298,14 +4322,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=105130273]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=54188622]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=1384231193]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=1377089201]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=1343836565]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_22" unique_id=1513953375]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4313,13 +4337,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_23" type="Area2D" parent="BulletPattern/Bullets" unique_id=1836168853]
+[node name="Bullet_23" type="Area2D" parent="BulletPattern/Bullets" unique_id=241597164]
+visible = false
 position = Vector2(172.4544, 279.91162)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=1321973099]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=2106463203]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4330,14 +4355,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=1503558262]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=2068429769]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=291728701]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=1538435000]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=759964621]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_23" unique_id=2105193103]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4345,13 +4370,14 @@ lifetime = 0.5
 trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
-[node name="Bullet_24" type="Area2D" parent="BulletPattern/Bullets" unique_id=28540931]
+[node name="Bullet_24" type="Area2D" parent="BulletPattern/Bullets" unique_id=703341824]
+visible = false
 position = Vector2(505, -21)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")
 
-[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=1491859848]
+[node name="DestroyParticles" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=1734058051]
 top_level = true
 z_index = 1
 position = Vector2(-1094.175, 42)
@@ -4362,14 +4388,14 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_p2xam")
 
-[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=785315963]
+[node name="Sprite2D" type="Sprite2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=1896450780]
 modulate = Color(1, 0.56078434, 0.9529412, 1)
 texture = ExtResource("37_ja1y6")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=2074922634]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=628330495]
 shape = SubResource("RectangleShape2D_p2xam")
 
-[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=1186792390]
+[node name="MovingTrailGpu" type="GPUParticles2D" parent="BulletPattern/Bullets/Bullet_24" unique_id=682354884]
 emitting = false
 amount = 16
 texture = SubResource("GradientTexture2D_p2xam")
@@ -4378,6 +4404,7 @@ trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
 [node name="TemplateBullet" type="Area2D" parent="BulletPattern" unique_id=1107853911]
+visible = false
 position = Vector2(505, -21)
 collision_layer = 16
 collision_mask = 2

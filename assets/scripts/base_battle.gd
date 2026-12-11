@@ -39,6 +39,7 @@ func won_batle() -> void:
 	play_transition("fade_in_win")
 
 func ended_dialog_won_battle() -> void:
+	Dialogic.timeline_ended.disconnect(ended_dialog_won_battle)
 	Global.return_to_cache_overworld()
 
 func _physics_process(delta: float) -> void:
@@ -52,6 +53,7 @@ func trigger_death_screen() -> void:
 	EnabledUi = false
 
 func death_screen_end() -> void:
+	Dialogic.timeline_ended.disconnect(death_screen_end)
 	play_transition("fade_white")
 	await get_tree().create_timer(1.5).timeout
 	Global.restart_battle()

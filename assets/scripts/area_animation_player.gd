@@ -8,12 +8,19 @@ var Done : bool = false
 @export var Anim : String = "BodyEntered"
 @export var ShowBody : Node2D
 
+@export var PlayerZoomMult : float = 1.0
+
 func _on_body_entered(body: Node2D) -> void:
 	print("Playing Anim: " + str(Anim))
-	if(ShowBody): ShowBody.show()
+	if(ShowBody):
+		if(ShowBody is TileMapLayer):
+			ShowBody.enabled = true
+		ShowBody.show()
 	if(OnlyOnceAllGame):
 		if(Global.IsAreaDone(id)): return
 		Global.AddDoneArea(id)
 	if(Done): return
 	if(OnlyOnce): Done = true
+	if(PlayerZoomMult != 0.0):
+		body.Camera.zoom *= PlayerZoomMult
 	AnimPlayer.play(Anim)

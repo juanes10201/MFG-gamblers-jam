@@ -13,6 +13,7 @@ extends Node2D
 #	pass
 
 func dialog_ended() -> void:
+	Dialogic.timeline_ended.disconnect(dialog_ended)
 	BattleSystemNode.EnabledUi = true
 	BattleSystemNode.change_fight(false, false)
 

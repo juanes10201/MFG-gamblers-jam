@@ -24,6 +24,7 @@ func _on_body_exited(body: Node2D) -> void:
 	PlayerEntered = false
 
 func dialog_ended() -> void:
+	Dialogic.timeline_ended.disconnect(dialog_ended)
 	if(PauseAnimPlayer): PauseAnimPlayer.play()
 	DoingDialog = false
 	if(Player && !AllowPlayerMove):

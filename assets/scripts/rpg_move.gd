@@ -18,6 +18,10 @@ var direction : Vector2
 @export var WarningText : Node
 @onready var Camera : Camera2D = $Camera2D
 
+@export var CanDoInput : bool = true
+var CutsceneDirection : Vector2 = Vector2(1.0, 0.0)
+var CutscenePlayerRun : bool = true
+
 func _ready() -> void:
 	WarningText.hide()
 	if(PlayAmbiance != ""):
@@ -27,8 +31,8 @@ func _ready() -> void:
 		Global.was_player_cached = false
 
 func _physics_process(delta: float) -> void:
-	var h_direction := Input.get_axis("ui_left", "ui_right")
-	var v_direction := Input.get_axis("ui_up", "ui_down")
+	var h_direction = Input.get_axis("ui_left", "ui_right") if CanDoInput else CutsceneDirection.x
+	var v_direction := Input.get_axis("ui_up", "ui_down") if CanDoInput else CutsceneDirection.y
 	if(PhysicsEnabled):
 		if($Footsteps/FootstepsGpu && !$Footsteps/FootstepsGpu.emitting):
 			$Footsteps/FootstepsGpu.emitting = velocity.x >= 0.0 || velocity.y >= 0.0
