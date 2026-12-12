@@ -11,7 +11,7 @@ var PossibleEnemyEncounters : Dictionary[String, Dictionary] = {
 	},
 	"Multiple": {
 		"Path" : "res://assets/scenes/EnemyEncounters/enemies_multiple_encounter.tscn",
-		"Patterns" : ["attack_circle0"]
+		"Patterns" : ["attack_circle0", "attack_circle1", "attack_circle2"]
 	}
 }
 

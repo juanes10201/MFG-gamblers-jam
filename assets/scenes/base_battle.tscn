@@ -3370,7 +3370,7 @@ tracks/19/keys = {
 
 [sub_resource type="Animation" id="Animation_mqdwj"]
 resource_name = "attack_vertical0"
-length = 4.685
+length = 5.34
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -3427,7 +3427,7 @@ tracks/4/path = NodePath("BulletPattern/Bullets/Bullet_4:position")
 tracks/4/interp = 2
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.033333335, 0.7750057, 2.37, 4.2083397),
+"times": PackedFloat32Array(0.033333335, 2.4, 3.9949942, 5.833334),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(505, -65.125), Vector2(505, -65.125), Vector2(128.94, 265.085), Vector2(-225.35, -65.125)]
@@ -3439,7 +3439,7 @@ tracks/5/path = NodePath("BulletPattern/Bullets/Bullet_5:position")
 tracks/5/interp = 2
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0.03333334, 0.7750057, 2.37, 4.2083397),
+"times": PackedFloat32Array(0.03333334, 2.4, 3.9949942, 5.833334),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(505, 80.005), Vector2(505, 80.005), Vector2(131.45, -150.905), Vector2(-225.35, 80.005)]
@@ -3451,7 +3451,7 @@ tracks/6/path = NodePath("BulletPattern/Bullets/Bullet_6:position")
 tracks/6/interp = 2
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.033333335, 0.7750057, 2.37, 4.2083397),
+"times": PackedFloat32Array(0.033333335, 2.4, 3.9949942, 5.833334),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(505, -200.905), Vector2(505, -200.905), Vector2(131.45, 130.005), Vector2(-225.35, -200.905)]
@@ -3463,7 +3463,7 @@ tracks/7/path = NodePath("BulletPattern/Bullets/Bullet_7:position")
 tracks/7/interp = 2
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.74167234, 2.37, 4.175006),
+"times": PackedFloat32Array(0, 2.3666668, 3.9949942, 5.8),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(505, 215.085), Vector2(505, 215.085), Vector2(131.45, -15.125), Vector2(-225.35, 215.085)]
@@ -3475,10 +3475,10 @@ tracks/8/path = NodePath("BulletPattern/Bullets/Bullet_8:position")
 tracks/8/interp = 2
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.033333335, 2.4295053, 4.0295053, 5.862839),
+"times": PackedFloat32Array(0.033333335, 1.1666666, 2.673943, 4.6000004),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(505, -65.125), Vector2(505, -65.125), Vector2(131.45, -15.125), Vector2(-225.35, -65.125)]
+"values": [Vector2(505, -65.125), Vector2(505, -65.125), Vector2(131.45, 130.005), Vector2(-225.35, -65.125)]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -3487,40 +3487,40 @@ tracks/9/path = NodePath("BulletPattern/Bullets/Bullet_9:position")
 tracks/9/interp = 2
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.03333334, 2.4295053, 3.9628386, 5.862839),
+"times": PackedFloat32Array(0.03333334, 1.1666666, 2.673943, 4.6000004),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(505, 80.005), Vector2(505, 80.005), Vector2(131.45, 130.005), Vector2(-225.35, 80.005)]
+"values": [Vector2(505, 80.005), Vector2(505, 80.005), Vector2(131.45, -15.125), Vector2(-225.35, 80.005)]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
 tracks/10/path = NodePath("BulletPattern/Bullets/Bullet_10:position")
-tracks/10/interp = 1
+tracks/10/interp = 2
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0.033333335, 2.4295053, 4.0628386, 5.862839),
+"times": PackedFloat32Array(0.033333335, 1.1666666, 2.673943, 4.6000004),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(505, -200.905), Vector2(505, -200.905), Vector2(131.45, -150.905), Vector2(-225.35, -200.905)]
+"values": [Vector2(505, -200.905), Vector2(505, -200.905), Vector2(128.94, 265.085), Vector2(-225.35, -200.905)]
 }
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
 tracks/11/path = NodePath("BulletPattern/Bullets/Bullet_11:position")
-tracks/11/interp = 1
+tracks/11/interp = 2
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0, 2.396172, 3.996172, 5.8295054),
+"times": PackedFloat32Array(0, 1.1333333, 2.673943, 4.5666666),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(505, 215.085), Vector2(505, 215.085), Vector2(128.94, 265.085), Vector2(-225.35, 215.085)]
+"values": [Vector2(505, 215.085), Vector2(505, 215.085), Vector2(131.45, -150.905), Vector2(-225.35, 215.085)]
 }
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
 tracks/12/path = NodePath("BulletPattern/Bullets/Bullet_12:position")
-tracks/12/interp = 1
+tracks/12/interp = 2
 tracks/12/loop_wrap = true
 tracks/12/keys = {
 "times": PackedFloat32Array(0.033333335, 3.2282295, 4.8282294, 6.6615634),
@@ -3532,7 +3532,7 @@ tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
 tracks/13/path = NodePath("BulletPattern/Bullets/Bullet_13:position")
-tracks/13/interp = 1
+tracks/13/interp = 2
 tracks/13/loop_wrap = true
 tracks/13/keys = {
 "times": PackedFloat32Array(0.03333334, 3.2282295, 4.761563, 6.6615634),
@@ -3544,7 +3544,7 @@ tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
 tracks/14/path = NodePath("BulletPattern/Bullets/Bullet_14:position")
-tracks/14/interp = 1
+tracks/14/interp = 2
 tracks/14/loop_wrap = true
 tracks/14/keys = {
 "times": PackedFloat32Array(0.033333335, 3.2282295, 4.8615627, 6.6615634),
@@ -3556,7 +3556,7 @@ tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
 tracks/15/path = NodePath("BulletPattern/Bullets/Bullet_15:position")
-tracks/15/interp = 1
+tracks/15/interp = 2
 tracks/15/loop_wrap = true
 tracks/15/keys = {
 "times": PackedFloat32Array(0, 3.1948962, 4.794896, 6.6282296),
@@ -3568,7 +3568,7 @@ tracks/16/type = "value"
 tracks/16/imported = false
 tracks/16/enabled = true
 tracks/16/path = NodePath("BulletPattern/Bullets/Bullet_16:position")
-tracks/16/interp = 1
+tracks/16/interp = 2
 tracks/16/loop_wrap = true
 tracks/16/keys = {
 "times": PackedFloat32Array(0.033333335, 4.0554795, 5.6554794, 7.4888134),
@@ -3580,7 +3580,7 @@ tracks/17/type = "value"
 tracks/17/imported = false
 tracks/17/enabled = true
 tracks/17/path = NodePath("BulletPattern/Bullets/Bullet_17:position")
-tracks/17/interp = 1
+tracks/17/interp = 2
 tracks/17/loop_wrap = true
 tracks/17/keys = {
 "times": PackedFloat32Array(0.03333334, 4.0554795, 5.588813, 7.4888134),
@@ -3592,7 +3592,7 @@ tracks/18/type = "value"
 tracks/18/imported = false
 tracks/18/enabled = true
 tracks/18/path = NodePath("BulletPattern/Bullets/Bullet_18:position")
-tracks/18/interp = 1
+tracks/18/interp = 2
 tracks/18/loop_wrap = true
 tracks/18/keys = {
 "times": PackedFloat32Array(0.033333335, 4.0554795, 5.6888127, 7.4888134),
@@ -3604,7 +3604,7 @@ tracks/19/type = "value"
 tracks/19/imported = false
 tracks/19/enabled = true
 tracks/19/path = NodePath("BulletPattern/Bullets/Bullet_19:position")
-tracks/19/interp = 1
+tracks/19/interp = 2
 tracks/19/loop_wrap = true
 tracks/19/keys = {
 "times": PackedFloat32Array(0, 4.022146, 5.622146, 7.4554796),
@@ -5288,7 +5288,7 @@ layout_mode = 0
 offset_left = 348.0
 offset_top = 271.0
 offset_right = 763.99994
-offset_bottom = 346.0
+offset_bottom = 496.0
 mouse_filter = 2
 theme = ExtResource("10_a0man")
 theme_override_fonts/normal_font = ExtResource("27_jx8jv")
@@ -5403,7 +5403,6 @@ script = ExtResource("20_rp12l")
 modulate = Color(1, 1, 1, 3e-45)
 position = Vector2(589.175, -21)
 script = ExtResource("7_n4jxq")
-DEBUGForceAttackString = "attack_tutorial"
 Bullets = NodePath("Bullets")
 AmountBullets = 25
 TemplateBullet = NodePath("TemplateBullet")
@@ -5830,7 +5829,7 @@ trail_enabled = true
 process_material = SubResource("ParticleProcessMaterial_2lwlh")
 
 [node name="Bullet_13" type="Area2D" parent="BulletPattern/Bullets" unique_id=1223030117]
-position = Vector2(566.9424, 45.38612)
+position = Vector2(496.50488, 81.77521)
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("21_1moir")

@@ -29,7 +29,7 @@ func destroy_bullets_visual() -> void:
 	for Bullet in Bullets.get_children():
 		Bullet.destroy_bullet()
 
-@onready var UnplayedBulletPatterns = BulletPatterns.duplicate() 
+@onready var UnplayedBulletPatterns
 
 func play_random_bullet_pattern() -> void:
 	if(DEBUGForceAttackString != ""):
@@ -80,6 +80,7 @@ func _set_owner_recursive(node: Node, new_owner: Node) -> void:
 func _ready() -> void:
 	if(!GlobalBattleSystem.CurrentAttackPattern.is_empty()):
 		BulletPatterns = GlobalBattleSystem.CurrentAttackPattern.duplicate()
+	UnplayedBulletPatterns = BulletPatterns.duplicate()
 	setup_bullets()
 	if(!Engine.is_editor_hint()):
 		TemplateBullet.queue_free()

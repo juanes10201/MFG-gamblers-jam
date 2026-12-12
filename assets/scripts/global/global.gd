@@ -45,6 +45,7 @@ func load_json(path : String):
 	return parsed
 
 func start_fight(encounter_id : int) -> void:
+	GlobalPlayer.CurrentArmor = 0
 	LastKilledEnemiesNames.append(encounter_id)
 	cache_overworld_scene_path()
 	change_to_scene(BattleScene)

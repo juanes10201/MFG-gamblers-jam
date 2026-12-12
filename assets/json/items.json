@@ -1,14 +1,14 @@
 {
 	"neuron": {
 		"name": "Neuron",
-		"description": "Eat your cognitive decline, recover +20 hp",
+		"description": "Eat your cognitive decline, recover +40 hp",
 		"description-short": "edible",
-		"heal": 20
+		"heal": 40
 	},
 	"therapy": {
-		"name": "Therapy",
-		"description": "Armor",
-		"description-short": "Armor",
-		"armor": -5
+		"name": "Muscle",
+		"description": "protect yourself through your flesh and muscle. Get +10 protection per attack. Beware dragons 'cause it's a one battle use",
+		"description-short": "armor",
+		"armor": -10
 	}
 }
