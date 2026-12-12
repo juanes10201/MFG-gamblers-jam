@@ -33,11 +33,13 @@ var EnabledUi : bool = true
 @export var PlayAmbiance : String = "regular_fight"
 
 @export var UiEnemies : Control
-@export var DebugCurrentEnemieEncounter : Array[String] = []
+@export var DebugCurrentEnemieEncounter : Array = []
 
 @export var WaveText : RichTextLabel
 
-var CurrentEnemieWave : int = 0
+var AmountKilledEnemies : int = 0
+
+@onready var CurrentEnemieWave : int = GlobalBattleSystem.LastWavePlayer
 var EnemieWaveAmount : int = 1
 
 func load_enemie(path : String) -> void:
@@ -49,22 +51,27 @@ func load_enemie(path : String) -> void:
 	for Enemie in Enemies:
 		Enemie.BattleSystemNode = self
 
-func load_enemie_wave(arr : Array[String], id : int) -> void:
+func load_enemie_wave(arr : Array, id : int) -> void:
 	print("Changing to enemie wave: " + str(id))
 	if(arr.size() <= id): return
 	load_enemie(arr[id])
+	AmountKilledEnemies = 0
+	if(GlobalBattleSystem.HasMultiplePatterns):
+		BulletPattern.BulletPatterns = GlobalBattleSystem.CurrentAttackPattern[id].duplicate()
 
 func setup_enemies_wave() -> void:
-	var _initial_encounter_path : Array[String] = DebugCurrentEnemieEncounter if !DebugCurrentEnemieEncounter.is_empty() else GlobalBattleSystem.CurrentEnemyEncounterPath
+	var _initial_encounter_path : Array = DebugCurrentEnemieEncounter if !DebugCurrentEnemieEncounter.is_empty() else GlobalBattleSystem.CurrentEnemyEncounterPath
 	EnemieWaveAmount = _initial_encounter_path.size()
-	load_enemie_wave(_initial_encounter_path, CurrentBattleStatus)
+	load_enemie_wave(_initial_encounter_path, CurrentEnemieWave)
 	EnemiesNode.modulate.a = 0.0
 	WaveText.visible = EnemieWaveAmount > 1
-	WaveText.text = "Wave " + str(CurrentEnemieWave)+"/"+str(EnemieWaveAmount)
+	WaveText.text = "Wave " + str(CurrentEnemieWave+1)+"/"+str(EnemieWaveAmount)
 
 func go_next_enemie_wave() -> void:
 	if(CurrentEnemieWave+1 < EnemieWaveAmount):
 		CurrentEnemieWave += 1
+		GlobalBattleSystem.LastWavePlayer = CurrentEnemieWave
+		GlobalPlayer.PlayerInitialItems = GlobalPlayer.PlayerItems.duplicate()
 	setup_enemies_wave()
 	change_select()
 

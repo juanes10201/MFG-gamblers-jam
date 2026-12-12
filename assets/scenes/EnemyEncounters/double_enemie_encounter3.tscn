@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://4w5bsarhkkv8"]
+
+[ext_resource type="PackedScene" uid="uid://bcab100mc5x1t" path="res://assets/nodes/Enemy/default_enemy.tscn" id="1_63lop"]
+[ext_resource type="PackedScene" uid="uid://vx32nplcp7bi" path="res://assets/nodes/Enemy/enemy_balsack.tscn" id="2_8t386"]
+
+[node name="Enemies" type="Node2D" unique_id=1133065927]
+
+[node name="Enemy3" parent="." unique_id=1512092004 node_paths=PackedStringArray("MoveAttackReference") instance=ExtResource("2_8t386")]
+modulate = Color(0.88259906, 0.8641778, 0.9524382, 1)
+position = Vector2(418.00003, -130)
+scale = Vector2(0.725, 0.725)
+Name = "idk"
+MoveAttackReference = NodePath("MoveAttackReference2")
+
+[node name="MoveAttackReference2" type="Marker2D" parent="Enemy3" unique_id=1537856457]
+top_level = true
+position = Vector2(507, -168)
+
+[node name="Enemy" parent="." unique_id=1759107052 instance=ExtResource("1_63lop")]
+position = Vector2(313, -100)
+scale = Vector2(0.795, 0.795)
+Life = 50
+
+[node name="Enemy2" parent="." unique_id=16169875 instance=ExtResource("2_8t386")]
+position = Vector2(461, -49)
+Name = "idk"

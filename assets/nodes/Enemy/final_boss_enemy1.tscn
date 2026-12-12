@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cfswec7o0nbad"]
+
+[ext_resource type="PackedScene" uid="uid://bcab100mc5x1t" path="res://assets/nodes/Enemy/default_enemy.tscn" id="1_y3nux"]
+[ext_resource type="Texture2D" uid="uid://dcdqh4yfgx868" path="res://assets/sprites/enemies/enemy-final-boss1.png" id="2_d8r5w"]
+[ext_resource type="Shader" uid="uid://bp21wcs6vl868" path="res://assets/shaders/squiggle.gdshader" id="3_d8r5w"]
+
+[sub_resource type="Gradient" id="Gradient_d8r5w"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ers0p"]
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_g1826"]
+noise = SubResource("FastNoiseLite_ers0p")
+color_ramp = SubResource("Gradient_d8r5w")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aau3e"]
+shader = ExtResource("3_d8r5w")
+shader_parameter/outline_width = 0.010000000475
+shader_parameter/outline_tint = Color(0.5558169, 0.1997019, 0.48476362, 0.7490196)
+shader_parameter/atlas_region_pos = Vector2(0, 0)
+shader_parameter/atlas_region_size = Vector2(1, 1)
+shader_parameter/draw_size = Vector2(1, 1)
+shader_parameter/scale = Vector2(35.73, 0.545)
+shader_parameter/strength = 0.74
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_g1826")
+
+[node name="Enemy" unique_id=1512092004 instance=ExtResource("1_y3nux")]
+
+[node name="EnemySpriteShadow" parent="." index="3" unique_id=1010306304]
+material = SubResource("ShaderMaterial_aau3e")
+position = Vector2(-88, -166)
+scale = Vector2(0.283, 0.283)
+texture = ExtResource("2_d8r5w")
+
+[node name="EnemySprite" parent="." index="4" unique_id=1914747924]
+self_modulate = Color(1, 1, 1, 0.95686275)
+material = SubResource("ShaderMaterial_aau3e")
+scale = Vector2(0.283, 0.283)
+texture = ExtResource("2_d8r5w")
+
+[node name="LifeText" parent="EnemySprite" index="1" unique_id=656732687]
+offset_left = -236.8421
+offset_top = -127.19301
+offset_right = 1074.7571
+offset_bottom = 147.61827

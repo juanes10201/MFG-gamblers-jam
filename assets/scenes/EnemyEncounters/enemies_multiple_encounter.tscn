@@ -9,7 +9,7 @@ position = Vector2(334, 10)
 Life = 40
 MoveAttackReference = NodePath("MoveAttackReference2")
 IdleAnim = "Idle_Fly"
-DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 1)
+DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 0.42352942)
 
 [node name="MoveAttackReference2" type="Marker2D" parent="Enemy" unique_id=1339062548]
 top_level = true
@@ -20,7 +20,7 @@ position = Vector2(247, -90)
 Life = 40
 MoveAttackReference = NodePath("MoveAttackReference2")
 IdleAnim = "Idle_Fly"
-DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 1)
+DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 0.42352942)
 
 [node name="MoveAttackReference2" type="Marker2D" parent="Enemy2" unique_id=69319561]
 top_level = true
@@ -31,7 +31,7 @@ position = Vector2(388, -114)
 Life = 40
 MoveAttackReference = NodePath("MoveAttackReference2")
 IdleAnim = "Idle_Fly"
-DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 1)
+DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 0.42352942)
 
 [node name="MoveAttackReference2" type="Marker2D" parent="Enemy3" unique_id=439097537]
 top_level = true
@@ -42,7 +42,7 @@ position = Vector2(454, -62)
 Life = 40
 MoveAttackReference = NodePath("MoveAttackReference2")
 IdleAnim = "Idle_Fly"
-DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 1)
+DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 0.42352942)
 
 [node name="MoveAttackReference2" type="Marker2D" parent="Enemy4" unique_id=2010489789]
 top_level = true

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://fk2qht2k4plq"]
+
+[ext_resource type="PackedScene" uid="uid://cko8nf0m6hyc8" path="res://assets/nodes/Enemy/final_boss_enemy.tscn" id="1_4e8y5"]
+
+[node name="Enemies" type="Node2D" unique_id=1133065927]
+
+[node name="Enemy3" parent="." unique_id=1512092004 instance=ExtResource("1_4e8y5")]
+position = Vector2(373, -80)

@@ -20,9 +20,6 @@
 [ext_resource type="PackedScene" uid="uid://l0rug11cilis" path="res://assets/nodes/enemy_battle.tscn" id="18_2kgv7"]
 [ext_resource type="PackedScene" uid="uid://6ylhdadmwh2a" path="res://assets/nodes/transition.tscn" id="19_o4l2l"]
 [ext_resource type="Script" uid="uid://c2by472nx735a" path="res://assets/nodes/overflow_area.gd" id="21_m5gki"]
-[ext_resource type="Script" uid="uid://b0ty45wpr2buf" path="res://assets/scripts/door_action.gd" id="22_g67f7"]
-[ext_resource type="Texture2D" uid="uid://wbnl0otu65by" path="res://assets/resources/ourple_door.tres" id="23_vj7x2"]
-[ext_resource type="AudioStream" uid="uid://dr7n7dkunsotp" path="res://assets/sounds/open_door.wav" id="24_8m2w8"]
 
 [sub_resource type="Gradient" id="Gradient_4vy3y"]
 colors = PackedColorArray(0.34822565, 4.65665e-06, 0.24054417, 1, 0.071945585, 0.1374276, 0.4055546, 1)
@@ -575,7 +572,8 @@ color = Color(0.24571776, 0.17197892, 0.3915035, 1)
 
 [node name="EnemyBattle" parent="." unique_id=30977985 node_paths=PackedStringArray("ChaseRect") instance=ExtResource("18_2kgv7")]
 z_index = 1
-position = Vector2(-296, 112)
+position = Vector2(29, 19)
+EnemyEncounter = "FinalBoss"
 MaxSpeed = 570.0
 Acc = 800.0
 InitialSpeed = 0.0
@@ -660,30 +658,6 @@ debug_color = Color(0.9411765, 0, 0.60784316, 0.1882353)
 [node name="TpMarker" type="Marker2D" parent="OverflowArea2" unique_id=2077968774]
 position = Vector2(-780, 493)
 
-[node name="DialogArea3" parent="." unique_id=1363165864 instance=ExtResource("8_0j8oc")]
-y_sort_enabled = true
-position = Vector2(-132, 134)
-collision_layer = 2
-collision_mask = 2
-
-[node name="PlayerOrdering" type="Node2D" parent="DialogArea3" unique_id=1389132159]
-y_sort_enabled = true
-position = Vector2(0, -2)
-script = ExtResource("10_ib0ow")
-
-[node name="DoorAction" type="Node2D" parent="DialogArea3" unique_id=18816017]
-script = ExtResource("22_g67f7")
-NextSceneString = "res://assets/scenes/base_exploration1.tscn"
-
-[node name="Sprite2D" type="Sprite2D" parent="DialogArea3" unique_id=1097128000]
-position = Vector2(0, -4)
-scale = Vector2(2, 2)
-texture = ExtResource("23_vj7x2")
-
-[node name="AudioInteract" type="AudioStreamPlayer" parent="DialogArea3" unique_id=7814427]
-stream = ExtResource("24_8m2w8")
-volume_db = 7.0
-
 [node name="BlockDown" type="TileMapLayer" parent="." unique_id=406082862 groups=["navigation"]]
 material = SubResource("ShaderMaterial_8jfd5")
 scale = Vector2(2, 2)
@@ -699,6 +673,3 @@ tile_set = ExtResource("6_pqhk3")
 [connection signal="body_entered" from="OverflowArea3" to="OverflowArea3" method="_on_body_entered"]
 [connection signal="body_entered" from="OverflowArea4" to="OverflowArea4" method="_on_body_entered"]
 [connection signal="body_entered" from="OverflowArea2" to="OverflowArea2" method="_on_body_entered"]
-[connection signal="OnInteracted" from="DialogArea3" to="DialogArea3/DoorAction" method="_on_dialog_area_on_interacted"]
-[connection signal="body_entered" from="DialogArea3" to="DialogArea3" method="_on_body_entered"]
-[connection signal="body_exited" from="DialogArea3" to="DialogArea3" method="_on_body_exited"]

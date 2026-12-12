@@ -79,7 +79,10 @@ func _set_owner_recursive(node: Node, new_owner: Node) -> void:
 
 func _ready() -> void:
 	if(!GlobalBattleSystem.CurrentAttackPattern.is_empty()):
-		BulletPatterns = GlobalBattleSystem.CurrentAttackPattern.duplicate()
+		if(GlobalBattleSystem.HasMultiplePatterns):
+			BulletPatterns = GlobalBattleSystem.CurrentAttackPattern[0].duplicate()
+		else:
+			BulletPatterns = GlobalBattleSystem.CurrentAttackPattern.duplicate()
 	UnplayedBulletPatterns = BulletPatterns.duplicate()
 	setup_bullets()
 	if(!Engine.is_editor_hint()):

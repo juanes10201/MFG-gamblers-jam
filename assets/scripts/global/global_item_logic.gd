@@ -7,6 +7,7 @@ const ItemsJsonPath : String = "res://assets/json/items.json"
 var LastPrayItem : String = ""
 
 var PlayerItems : Array[String] = ["neuron", "neuron", "therapy"]
+var PlayerInitialItems : Array[String] = []
 
 func use_destroy_item_id(id : int) -> void:
 	use_destroy_item_key(PlayerItems[id])

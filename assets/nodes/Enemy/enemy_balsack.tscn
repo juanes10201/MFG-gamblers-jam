@@ -32,7 +32,7 @@ IdleAnim = "Idle_Fly"
 [node name="MoveAttackReference" parent="." index="1" unique_id=1693934285]
 position = Vector2(480, 56)
 
-[node name="EnemySprite2" parent="." index="3" unique_id=1010306304]
+[node name="EnemySpriteShadow" parent="." index="3" unique_id=1010306304]
 position = Vector2(-107, -131.49066)
 scale = Vector2(0.23453239, 0.23453237)
 texture = ExtResource("2_pvkb1")
@@ -42,3 +42,9 @@ self_modulate = Color(0.9970148, 0.96986777, 0.9813033, 0.8784314)
 material = SubResource("ShaderMaterial_sccf4")
 scale = Vector2(0.2546763, 0.25467634)
 texture = ExtResource("2_pvkb1")
+
+[node name="LifeText" parent="EnemySprite" index="1" unique_id=656732687]
+offset_left = -239.51971
+offset_top = -51.045204
+offset_right = 1072.0796
+offset_bottom = 223.76608

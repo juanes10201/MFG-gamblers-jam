@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bodfrde7usqin"]
+
+[ext_resource type="PackedScene" uid="uid://dgpst6v2up2j5" path="res://assets/nodes/Enemy/enemy_mouth.tscn" id="1_cbsuk"]
+[ext_resource type="PackedScene" uid="uid://cfswec7o0nbad" path="res://assets/nodes/Enemy/final_boss_enemy1.tscn" id="2_vtgjh"]
+
+[node name="Enemies" type="Node2D" unique_id=1133065927]
+
+[node name="Enemy" parent="." unique_id=1892742459 instance=ExtResource("2_vtgjh")]
+z_index = 1
+position = Vector2(449, -28)
+MainEnemie = true
+
+[node name="Enemy2" parent="." unique_id=1512092004 node_paths=PackedStringArray("MoveAttackReference") instance=ExtResource("1_cbsuk")]
+position = Vector2(432, -175)
+Life = 40
+MoveAttackReference = NodePath("MoveAttackReference2")
+IdleAnim = "Idle_Fly"
+DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 1)
+
+[node name="MoveAttackReference2" type="Marker2D" parent="Enemy2" unique_id=1590245565]
+top_level = true
+position = Vector2(479, 125)
+
+[node name="Enemy3" parent="." unique_id=744946955 node_paths=PackedStringArray("MoveAttackReference") instance=ExtResource("1_cbsuk")]
+position = Vector2(510, 126)
+Life = 40
+MoveAttackReference = NodePath("MoveAttackReference2")
+IdleAnim = "Idle_Fly"
+DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 1)
+
+[node name="MoveAttackReference2" type="Marker2D" parent="Enemy3" unique_id=124781828]
+top_level = true
+position = Vector2(453, -189)
+
+[node name="Enemy6" parent="." unique_id=445054884 node_paths=PackedStringArray("MoveAttackReference") instance=ExtResource("1_cbsuk")]
+position = Vector2(574, -20)
+Life = 40
+MoveAttackReference = NodePath("MoveAttackReference2")
+IdleAnim = "Idle_Fly"
+DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 1)
+
+[node name="MoveAttackReference2" type="Marker2D" parent="Enemy6" unique_id=516463607]
+top_level = true
+position = Vector2(420, -11)

@@ -145,7 +145,7 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 		var amountdead : int = 0
 		for Enemy in BattleSystem.EnemiesNode.get_children():
 			if(Enemy.Dead): amountdead += 1
-		print(amountdead)
+		BattleSystem.AmountKilledEnemies += 1
 		if(amountdead >= BattleSystem.EnemiesNode.get_child_count() ):
 			if(BattleSystem.CurrentEnemieWave+1 < BattleSystem.EnemieWaveAmount):
 				BattleSystem.go_next_enemie_wave()
@@ -170,4 +170,6 @@ func on_death() -> void:
 	BulletPattern.death_screen_bullets()
 	await get_tree().create_timer(.3).timeout
 	BattleSystem.trigger_death_screen()
+	
+	GlobalPlayer.PlayerItems = GlobalPlayer.PlayerInitialItems.duplicate()
 	GlobalPlayer.reset_life()
