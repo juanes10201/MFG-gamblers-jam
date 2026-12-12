@@ -49,6 +49,7 @@ directories/dtl_directory={
 "in_battle_win_text": "res://assets/dialogic/timeline/InBattle/in_battle_win_text.dtl",
 "interact_broken_door": "res://assets/dialogic/timeline/Interact/interact_broken_door.dtl",
 "interact_first_sign": "res://assets/dialogic/timeline/Interact/interact_first_sign.dtl",
+"interact_level_open": "res://assets/dialogic/timeline/Interact/interact_level_open.dtl",
 "intermission": "res://assets/dialogic/timeline/Cutscene/intermission.dtl",
 "test_timeline": "res://assets/dialogic/timeline/test_timeline.dtl"
 }
@@ -118,6 +119,7 @@ DialogArea="Used for general Dialogs"
 Ui="A Ui Node"
 navigation=""
 UiTransition="plays transitions. WOW"
+OverworldEnemy=""
 
 [input]
 
@@ -206,6 +208,7 @@ ui_click={
 2d_physics/layer_4="Hittable Enemies"
 2d_physics/layer_5="Bullets"
 2d_physics/layer_6="Regular Overworld Enemies"
+2d_physics/layer_7="Rpg Enemy Collisions"
 
 [physics]
 

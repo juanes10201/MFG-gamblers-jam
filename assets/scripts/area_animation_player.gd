@@ -15,7 +15,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if(ShowBody):
 		if(ShowBody is TileMapLayer):
 			ShowBody.enabled = true
-		ShowBody.show()
+		if(ShowBody.is_in_group("OverworldEnemy")):
+			ShowBody.player_entered()
 	if(OnlyOnceAllGame):
 		if(Global.IsAreaDone(id)): return
 		Global.AddDoneArea(id)

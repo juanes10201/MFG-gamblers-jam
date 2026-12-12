@@ -9,7 +9,9 @@ uniform sampler2D overlay_texture: filter_nearest;
 * Optional color overlay for your base texture. The final base sprite will be multiplied with this. Keep as white if you want your original colors.
 **/
 uniform vec4 base_color: source_color = vec4(1.0);
+uniform float Velocity = 0.0;
 /**
+
 
 * Optional color overlay for the overlay texture. The final overlay will be multiplied with this color. Keep white if you want the original colors.
 **/
@@ -29,10 +31,9 @@ uniform vec2 offset = vec2(0.0, 0.0);
 // Store the vertex position during the vertex call so we can use during fragment
 varying vec2 vert;
 
-
 void vertex() {
 	// Determine position accounting for scale and offset
-	vert = (VERTEX / float(scale) + (vec2(offset)));
+	vert = (VERTEX / float(scale) + (vec2(offset)+vec2(Velocity*TIME, Velocity*TIME) ));
 }
 
 void fragment() {

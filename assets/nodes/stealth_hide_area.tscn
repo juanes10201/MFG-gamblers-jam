@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cosrkm6lbmuow"]
+
+[ext_resource type="Script" uid="uid://gi5u3yochck7" path="res://assets/scenes/stealth_hide_area.gd" id="1_u6ed3"]
+[ext_resource type="Shader" uid="uid://cwx423wvhvuev" path="res://assets/shaders/squiggle2.gdshader" id="2_t4570"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p2xam"]
+size = Vector2(154, 120.5)
+
+[sub_resource type="Gradient" id="Gradient_y3bai"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pb0qo"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4g43y"]
+noise = SubResource("FastNoiseLite_pb0qo")
+color_ramp = SubResource("Gradient_y3bai")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pai8t"]
+shader = ExtResource("2_t4570")
+shader_parameter/scale = Vector2(1.215, 0.525)
+shader_parameter/strength = 3.89
+shader_parameter/fps = 3.0
+shader_parameter/noise = SubResource("NoiseTexture2D_4g43y")
+shader_parameter/hue_shift = 0.0
+shader_parameter/pixelate = true
+shader_parameter/pixel_size = 2.4250000676875
+
+[sub_resource type="Gradient" id="Gradient_hfjg8"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.064705886, 0.13529412, 0.22647059, 0.30588236, 0.3852941, 0.46764705, 0.5617647, 0.63235295, 0.7, 0.7911765, 0.84705883, 0.9235294, 0.9588235, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.19317989, 1, 1, 1, 0.40392157, 0.9386778, 0.9386778, 0.9386778, 0.46309215, 0.8852681, 0.8852681, 0.8852681, 0.5146278, 0.8318584, 0.8318584, 0.8318584, 0.5661635, 0.7764706, 0.7764706, 0.7764706, 0.61960787, 0.7424981, 0.7424981, 0.7424981, 0.62723434, 0.7170187, 0.7170187, 0.7170187, 0.6329542, 0.692601, 0.692601, 0.692601, 0.6384357, 0.65969014, 0.65969014, 0.65969014, 0.6458239, 0.639519, 0.639519, 0.639519, 0.6503521, 0.61191636, 0.61191636, 0.61191636, 0.6565486, 0.5991767, 0.5991767, 0.5991767, 0.65940857, 0.58431375, 0.58431375, 0.58431375, 0.6627451)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rvrhe"]
+gradient = SubResource("Gradient_hfjg8")
+
+[node name="StealthHideArea" type="Area2D" unique_id=1666853645]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_u6ed3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=158334381]
+shape = SubResource("RectangleShape2D_p2xam")
+debug_color = Color(0.81361604, 0.40938494, 3.85046e-07, 0.41960785)
+
+[node name="TimerEnemyGoBack" type="Timer" parent="." unique_id=808052142]
+wait_time = 0.3
+one_shot = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=834637323]
+collision_layer = 64
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=677388950]
+shape = SubResource("RectangleShape2D_p2xam")
+debug_color = Color(0.6666667, 0.4117647, 0.47843137, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=898732795]
+modulate = Color(0.7306927, 0.4798252, 0.86214167, 1)
+material = SubResource("ShaderMaterial_pai8t")
+rotation = 1.5707964
+scale = Vector2(1.9840393, 2.4578352)
+texture = SubResource("GradientTexture2D_rvrhe")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="timeout" from="TimerEnemyGoBack" to="." method="_on_timer_enemy_go_back_timeout"]

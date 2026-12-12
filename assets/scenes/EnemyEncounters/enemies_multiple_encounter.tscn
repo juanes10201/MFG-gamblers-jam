@@ -24,26 +24,4 @@ DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 1)
 
 [node name="MoveAttackReference2" type="Marker2D" parent="Enemy2" unique_id=69319561]
 top_level = true
-position = Vector2(642, -82)
-
-[node name="Enemy3" parent="." unique_id=1111516020 node_paths=PackedStringArray("MoveAttackReference") instance=ExtResource("1_e7qhr")]
-position = Vector2(388, -114)
-Life = 40
-MoveAttackReference = NodePath("MoveAttackReference2")
-IdleAnim = "Idle_Fly"
-DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 1)
-
-[node name="MoveAttackReference2" type="Marker2D" parent="Enemy3" unique_id=439097537]
-top_level = true
-position = Vector2(569, -173)
-
-[node name="Enemy4" parent="." unique_id=192869289 node_paths=PackedStringArray("MoveAttackReference") instance=ExtResource("1_e7qhr")]
-position = Vector2(454, -62)
-Life = 40
-MoveAttackReference = NodePath("MoveAttackReference2")
-IdleAnim = "Idle_Fly"
-DamagedModulate = Color(0.7411765, 0.69803923, 0.77254903, 1)
-
-[node name="MoveAttackReference2" type="Marker2D" parent="Enemy4" unique_id=2010489789]
-top_level = true
-position = Vector2(466, -230)
+position = Vector2(556, -205)

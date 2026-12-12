@@ -10,12 +10,16 @@ var TimesDone : int = 0
 @onready var CooldownDialog : Timer = $CooldownDialog
 @export var PauseAnimPlayer : AnimationPlayer
 @export var InteractAudio : AudioStreamPlayer
+@export var PlayAnim : AnimationPlayer
 
 func _ready() -> void:
 	if(!InteractAudio &&  $AudioInteract):
 		InteractAudio = $AudioInteract
 
 func _process(delta: float) -> void:
+	#if(PlayAnim && DoingDialog):
+	#	PlayAnim = null
+	#	start_dialogic_dialog()
 	if(!DoingDialog && PlayerEntered && Input.is_action_just_pressed("ui_accept")) && (!CooldownDialog || CooldownDialog.is_stopped()):
 		start_dialog()
 
@@ -48,6 +52,11 @@ func start_dialog(Dialog : DialogicTimeline = DialogicAction) -> void:
 			Player.PhysicsEnabled = false
 	DoingDialog = true
 	TimesDone += 1
-	if(Dialog):
-		Dialogic.start(Dialog)
-		Dialogic.timeline_ended.connect(dialog_ended)
+	if(PlayAnim): PlayAnim.play("Interact")
+	elif(Dialog):
+		start_dialogic_dialog()
+
+func start_dialogic_dialog(Dialog : DialogicTimeline = DialogicAction) -> void:
+	if(!Dialog): Dialog = DialogicAction
+	Dialogic.start(Dialog)
+	Dialogic.timeline_ended.connect(dialog_ended)

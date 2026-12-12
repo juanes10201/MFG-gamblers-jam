@@ -22,6 +22,8 @@ var direction : Vector2
 var CutsceneDirection : Vector2 = Vector2(1.0, 0.0)
 var CutscenePlayerRun : bool = true
 
+var DistractedEnemy : bool = false
+
 func _ready() -> void:
 	WarningText.hide()
 	if(PlayAmbiance != ""):

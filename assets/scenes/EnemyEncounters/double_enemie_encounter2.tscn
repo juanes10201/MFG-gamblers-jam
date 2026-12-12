@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bflv0hl0lr1dd"]
+
+[ext_resource type="PackedScene" uid="uid://vx32nplcp7bi" path="res://assets/nodes/Enemy/enemy_balsack.tscn" id="2_3ogp8"]
+
+[node name="Enemies" type="Node2D" unique_id=1133065927]
+
+[node name="Enemy3" parent="." unique_id=1512092004 node_paths=PackedStringArray("MoveAttackReference") instance=ExtResource("2_3ogp8")]
+position = Vector2(352, -80)
+Name = "idk"
+MoveAttackReference = NodePath("MoveAttackReference2")
+
+[node name="MoveAttackReference2" type="Marker2D" parent="Enemy3" unique_id=1259342822]
+top_level = true
+position = Vector2(504, -168)
+
+[node name="Enemy2" parent="." unique_id=16169875 instance=ExtResource("2_3ogp8")]
+position = Vector2(405, 16)
+Name = "idk"

@@ -10,7 +10,9 @@
 [ext_resource type="Shader" uid="uid://cwx423wvhvuev" path="res://assets/shaders/squiggle2.gdshader" id="6_tu8ia"]
 [ext_resource type="SpriteFrames" uid="uid://ve8xra76uo5" path="res://assets/resources/overworld_enemy_move_sprite2.tres" id="7_tu8ia"]
 [ext_resource type="Script" uid="uid://c0sqc74k461y4" path="res://assets/scripts/trail_2d.gd" id="10_874l1"]
+[ext_resource type="Shader" uid="uid://br6adnk8xdr4s" path="res://assets/shaders/hue_control.gdshader" id="10_cwlb4"]
 [ext_resource type="Shader" uid="uid://bnjelkjn0e8xc" path="res://assets/shaders/colorize.gdshader" id="11_cwlb4"]
+[ext_resource type="SpriteFrames" uid="uid://dr30crcyu1ctd" path="res://assets/resources/enemy_eyeball.tres" id="11_lgg78"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
 size = Vector2(159.23438, 162.23438)
@@ -81,6 +83,11 @@ shader_parameter/scale = Vector2(1, 1)
 shader_parameter/strength = 1.0
 shader_parameter/fps = 6.0
 shader_parameter/noise = SubResource("NoiseTexture2D_o0ndx")
+shader_parameter/hue_shift = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lylnh"]
+shader = ExtResource("10_cwlb4")
+shader_parameter/hue_shift = 1.235
 
 [sub_resource type="Gradient" id="Gradient_jvxrm"]
 offsets = PackedFloat32Array(0, 0.64117646, 1)
@@ -90,8 +97,9 @@ colors = PackedColorArray(0.353075, 0.543013, 0.52927047, 0, 0.45882353, 0.48235
 shader = ExtResource("11_cwlb4")
 shader_parameter/color = Color(0, 0, 0, 0.8)
 
-[node name="EnemyBattle" type="CharacterBody2D" unique_id=30977985 node_paths=PackedStringArray("NavigationAgent", "EnemyTypesNodes", "TrailNode", "TrailSprite")]
+[node name="EnemyBattle" type="CharacterBody2D" unique_id=30977985 node_paths=PackedStringArray("NavigationAgent", "EnemyTypesNodes", "TrailNode", "TrailSprite") groups=["OverworldEnemy"]]
 collision_layer = 0
+collision_mask = 65
 script = ExtResource("1_6e6db")
 NavigationAgent = NodePath("NavigationAgent2D")
 InitialSpeed = 250.0
@@ -101,7 +109,6 @@ EnemyTypesNodes = NodePath("Types")
 WaitTimeAttack = 0.5
 TrailNode = NodePath("Trail2D")
 TrailSprite = NodePath("Trail2D/SpriteTrail")
-PlayerZoomMult = null
 
 [node name="FindPlayerArea" type="Area2D" parent="." unique_id=66547803]
 collision_layer = 0
@@ -137,8 +144,10 @@ wait_time = 0.5
 one_shot = true
 
 [node name="Types" type="Node2D" parent="." unique_id=405943216]
+use_parent_material = true
 
 [node name="Type0" type="Node2D" parent="Types" unique_id=259589821]
+visible = false
 
 [node name="SpriteShadow" type="AnimatedSprite2D" parent="Types/Type0" unique_id=1510299915 node_paths=PackedStringArray("ReplicatedSprite")]
 material = SubResource("ShaderMaterial_ekifh")
@@ -205,6 +214,57 @@ autoplay = &"Idle"
 material = SubResource("ShaderMaterial_gv2wg")
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("7_tu8ia")
+animation = &"idle_down"
+script = ExtResource("4_x3sop")
+Character = NodePath("../../..")
+
+[node name="Type3" type="Node2D" parent="Types" unique_id=890801204]
+visible = false
+material = SubResource("ShaderMaterial_lylnh")
+
+[node name="SpriteShadow3" type="AnimatedSprite2D" parent="Types/Type3" unique_id=95421153 node_paths=PackedStringArray("ReplicatedSprite")]
+visible = false
+use_parent_material = true
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("7_tu8ia")
+animation = &"idle_down"
+script = ExtResource("5_fhiy2")
+ReplicatedSprite = NodePath("../MoveSprite")
+
+[node name="AnimShadow" type="AnimationPlayer" parent="Types/Type3/SpriteShadow3" unique_id=885876560]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_trm5c")
+autoplay = &"Idle"
+
+[node name="MoveSprite" type="AnimatedSprite2D" parent="Types/Type3" unique_id=1427587422 node_paths=PackedStringArray("Character")]
+material = SubResource("ShaderMaterial_gv2wg")
+use_parent_material = true
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("7_tu8ia")
+animation = &"idle_down"
+script = ExtResource("4_x3sop")
+Character = NodePath("../../..")
+
+[node name="Type4" type="Node2D" parent="Types" unique_id=1570441216]
+
+[node name="SpriteShadow3" type="AnimatedSprite2D" parent="Types/Type4" unique_id=1346803025 node_paths=PackedStringArray("ReplicatedSprite")]
+visible = false
+use_parent_material = true
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("11_lgg78")
+animation = &"idle_down"
+script = ExtResource("5_fhiy2")
+ReplicatedSprite = NodePath("../MoveSprite")
+
+[node name="AnimShadow" type="AnimationPlayer" parent="Types/Type4/SpriteShadow3" unique_id=1304211825]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_trm5c")
+autoplay = &"Idle"
+
+[node name="MoveSprite" type="AnimatedSprite2D" parent="Types/Type4" unique_id=1232932540 node_paths=PackedStringArray("Character")]
+material = SubResource("ShaderMaterial_gv2wg")
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("11_lgg78")
 animation = &"idle_down"
 script = ExtResource("4_x3sop")
 Character = NodePath("../../..")
