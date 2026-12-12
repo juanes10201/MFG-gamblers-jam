@@ -33,17 +33,40 @@ var EnabledUi : bool = true
 @export var PlayAmbiance : String = "regular_fight"
 
 @export var UiEnemies : Control
-@export var DebugCurrentEnemieEncounter : String = ""
+@export var DebugCurrentEnemieEncounter : Array[String] = []
 
-func setup_enemies() -> void:
-	var _encounter_path = DebugCurrentEnemieEncounter if DebugCurrentEnemieEncounter != "" else GlobalBattleSystem.CurrentEnemyEncounterPath
-	EnemiesNode = load(_encounter_path).instantiate()
+@export var WaveText : RichTextLabel
+
+var CurrentEnemieWave : int = 0
+var EnemieWaveAmount : int = 1
+
+func load_enemie(path : String) -> void:
+	EnemiesNode = load(path).instantiate()
 	add_child(EnemiesNode)
 	Enemies = EnemiesNode.get_children()
 	UiEnemies.Enemies = EnemiesNode.get_children()
 	print("SELF: " + str(self))
 	for Enemie in Enemies:
 		Enemie.BattleSystemNode = self
+
+func load_enemie_wave(arr : Array[String], id : int) -> void:
+	print("Changing to enemie wave: " + str(id))
+	if(arr.size() <= id): return
+	load_enemie(arr[id])
+
+func setup_enemies_wave() -> void:
+	var _initial_encounter_path : Array[String] = DebugCurrentEnemieEncounter if !DebugCurrentEnemieEncounter.is_empty() else GlobalBattleSystem.CurrentEnemyEncounterPath
+	EnemieWaveAmount = _initial_encounter_path.size()
+	load_enemie_wave(_initial_encounter_path, CurrentBattleStatus)
+	EnemiesNode.modulate.a = 0.0
+	WaveText.visible = EnemieWaveAmount > 1
+	WaveText.text = "Wave " + str(CurrentEnemieWave)+"/"+str(EnemieWaveAmount)
+
+func go_next_enemie_wave() -> void:
+	if(CurrentEnemieWave+1 < EnemieWaveAmount):
+		CurrentEnemieWave += 1
+	setup_enemies_wave()
+	change_select()
 
 func won_batle() -> void:
 	EnabledUi = false
@@ -129,7 +152,7 @@ func change_select(force : bool = false) -> void:
 
 func _ready() -> void:
 	if($TutorialText): $TutorialText.hide()
-	setup_enemies()
+	setup_enemies_wave()
 	if(PlayAmbiance != ""):
 		MusicPlayer.change_music_type(PlayAmbiance)
 	HitFrameShader.hide()
@@ -138,6 +161,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	BattleTimeProgressBar.value = BattleTimer.time_left/BattleTimer.wait_time*100
+	EnemiesNode.modulate.a = lerpf(EnemiesNode.modulate.a, 1.0, 2*delta)
 
 func _button_attack_pressed_up() -> void:
 	change_fight(false, true)

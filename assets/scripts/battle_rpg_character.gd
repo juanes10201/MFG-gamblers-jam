@@ -147,10 +147,13 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 			if(Enemy.Dead): amountdead += 1
 		print(amountdead)
 		if(amountdead >= BattleSystem.EnemiesNode.get_child_count() ):
-			BattleSystem.won_batle()
-			SwordUseTimer.stop()
-			SwordArea.visible = false
-			EndedBattle = true
+			if(BattleSystem.CurrentEnemieWave+1 < BattleSystem.EnemieWaveAmount):
+				BattleSystem.go_next_enemie_wave()
+			else:
+				BattleSystem.won_batle()
+				SwordUseTimer.stop()
+				SwordArea.visible = false
+				EndedBattle = true
 		else:
 			BattleSystem.change_select()
 	BattleSystem.hide_hitframe()

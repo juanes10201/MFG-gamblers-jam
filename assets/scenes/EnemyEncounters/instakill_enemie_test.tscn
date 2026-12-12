@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://csvyoq0k0bln3"]
+
+[ext_resource type="PackedScene" uid="uid://vx32nplcp7bi" path="res://assets/nodes/Enemy/enemy_balsack.tscn" id="1_o5rks"]
+
+[node name="Enemies" type="Node2D" unique_id=1133065927]
+
+[node name="Enemy3" parent="." unique_id=1512092004 instance=ExtResource("1_o5rks")]
+position = Vector2(352, -80)
+Name = "idk"
+Life = 1

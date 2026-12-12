@@ -513,7 +513,7 @@ tile_set = ExtResource("6_pqhk3")
 [node name="DialogArea" parent="." unique_id=1589335171 instance=ExtResource("8_0j8oc")]
 z_index = 1
 y_sort_enabled = true
-position = Vector2(403, -1358)
+position = Vector2(144, -4)
 collision_layer = 2
 collision_mask = 2
 DialogicAction = ExtResource("9_2cjkj")
@@ -535,7 +535,7 @@ volume_db = 6.0
 
 [node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("14_i83yx")]
 y_sort_enabled = true
-position = Vector2(403, -1328)
+position = Vector2(144, 38)
 collision_layer = 2
 PlayAmbiance = "memory_ambiance"
 
@@ -549,7 +549,7 @@ script = ExtResource("15_vlbio")
 
 [node name="DialogArea2" parent="." unique_id=1193405274 instance=ExtResource("8_0j8oc")]
 y_sort_enabled = true
-position = Vector2(660, -1453)
+position = Vector2(-156, 0)
 collision_layer = 2
 collision_mask = 2
 DialogicAction = ExtResource("16_2lwky")
@@ -575,7 +575,7 @@ color = Color(0.24571776, 0.17197892, 0.3915035, 1)
 
 [node name="EnemyBattle" parent="." unique_id=30977985 node_paths=PackedStringArray("ChaseRect") instance=ExtResource("18_2kgv7")]
 z_index = 1
-position = Vector2(37, -1060)
+position = Vector2(-296, 112)
 MaxSpeed = 570.0
 Acc = 800.0
 InitialSpeed = 0.0
@@ -596,13 +596,11 @@ AutoPlayAnim = "fade_out_overworld"
 visible = false
 navigation_polygon = SubResource("NavigationPolygon_md8ho")
 
-[node name="OverflowArea" type="Area2D" parent="." unique_id=857426628 node_paths=PackedStringArray("TpMarker", "AllEntrances", "HideEntrance")]
+[node name="OverflowArea" type="Area2D" parent="." unique_id=857426628 node_paths=PackedStringArray("TpMarker")]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("21_m5gki")
 TpMarker = NodePath("TpMarker")
-AllEntrances = NodePath("")
-HideEntrance = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OverflowArea" unique_id=1883946988]
 position = Vector2(-900, -4)
@@ -612,12 +610,11 @@ debug_color = Color(0.9411765, 0, 0.60784316, 0.1882353)
 [node name="TpMarker" type="Marker2D" parent="OverflowArea" unique_id=618330551]
 position = Vector2(3345, -4)
 
-[node name="OverflowArea3" type="Area2D" parent="." unique_id=1693770618 node_paths=PackedStringArray("TpMarker", "AllEntrances", "HideEntrance")]
+[node name="OverflowArea3" type="Area2D" parent="." unique_id=1693770618 node_paths=PackedStringArray("TpMarker", "HideEntrance")]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("21_m5gki")
 TpMarker = NodePath("TpMarker")
-AllEntrances = NodePath("")
 HideEntrance = NodePath("../BlockDown")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OverflowArea3" unique_id=440829272]
@@ -628,14 +625,12 @@ debug_color = Color(0.9411765, 0, 0.60784316, 0.1882353)
 [node name="TpMarker" type="Marker2D" parent="OverflowArea3" unique_id=808230515]
 position = Vector2(381, 2086)
 
-[node name="OverflowArea4" type="Area2D" parent="." unique_id=578237089 node_paths=PackedStringArray("TpMarker", "AllEntrances", "HideEntrance")]
+[node name="OverflowArea4" type="Area2D" parent="." unique_id=578237089 node_paths=PackedStringArray("TpMarker")]
 position = Vector2(37, 3894)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("21_m5gki")
 TpMarker = NodePath("TpMarker")
-AllEntrances = NodePath("")
-HideEntrance = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OverflowArea4" unique_id=1603963706]
 position = Vector2(1160, -1570)
@@ -645,14 +640,12 @@ debug_color = Color(0.9411765, 0, 0.60784316, 0.1882353)
 [node name="TpMarker" type="Marker2D" parent="OverflowArea4" unique_id=1370811497]
 position = Vector2(366, -5634)
 
-[node name="OverflowArea2" type="Area2D" parent="." unique_id=1762008233 node_paths=PackedStringArray("TpMarker", "AllEntrances", "HideEntrance")]
+[node name="OverflowArea2" type="Area2D" parent="." unique_id=1762008233 node_paths=PackedStringArray("TpMarker")]
 position = Vector2(37, 0)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("21_m5gki")
 TpMarker = NodePath("TpMarker")
-AllEntrances = NodePath("")
-HideEntrance = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OverflowArea2" unique_id=686904118]
 position = Vector2(3576, 112)
@@ -669,7 +662,7 @@ position = Vector2(-780, 493)
 
 [node name="DialogArea3" parent="." unique_id=1363165864 instance=ExtResource("8_0j8oc")]
 y_sort_enabled = true
-position = Vector2(284, -1217)
+position = Vector2(-132, 134)
 collision_layer = 2
 collision_mask = 2
 

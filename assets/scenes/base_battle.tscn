@@ -38,6 +38,7 @@
 [ext_resource type="Resource" uid="uid://iix12b7m8dbq" path="res://assets/dialogic/timeline/InBattle/in_battle_pray.dtl" id="31_51yi8"]
 [ext_resource type="Shader" uid="uid://d1y83jtqo6uwd" path="res://assets/shaders/hit_frame.gdshader" id="32_05lx2"]
 [ext_resource type="Script" uid="uid://b3ej38loxtmxp" path="res://assets/scripts/ui/control_pray.gd" id="32_ie7fx"]
+[ext_resource type="Script" uid="uid://b8dddjriq7uaq" path="res://assets/scripts/ui/crt_shader.gd" id="33_i8o1f"]
 [ext_resource type="Resource" uid="uid://d3hdsooxw0gvj" path="res://assets/dialogic/timeline/InBattle/in_battle_failed_escape.dtl" id="35_mqdwj"]
 [ext_resource type="Texture2D" uid="uid://gcg4sloamepb" path="res://assets/sprites/battle_sprites/bullets/eye.png" id="37_ja1y6"]
 [ext_resource type="Shader" uid="uid://dafk0hruij5ku" path="res://assets/shaders/CrtShader.gdshader" id="41_ie7fx"]
@@ -203,6 +204,43 @@ bg_color = Color(0.21639025, 0.08424132, 0.36678994, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0man"]
 bg_color = Color(0.21568628, 0.09803922, 0.45882353, 1)
+
+[sub_resource type="Animation" id="Animation_xs32o"]
+resource_name = "AnimTutorial"
+length = 8.015
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BattleUi/Control/WaveText:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.6333333, 5.633333, 7.6000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.66734695), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.40392157)]
+}
+
+[sub_resource type="Animation" id="Animation_erxk3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BattleUi/Control/WaveText:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jx8jv"]
+_data = {
+&"AnimTutorial": SubResource("Animation_xs32o"),
+&"RESET": SubResource("Animation_erxk3")
+}
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_md8ho"]
 bg_color = Color(0.05882353, 0.05882353, 0.05882353, 0.07058824)
@@ -4332,6 +4370,18 @@ tracks/7/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("BattleUi/Control/WaveText:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.06666666, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_cdc5g"]
 resource_name = "ChangeSelect"
@@ -4427,6 +4477,18 @@ tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0.06666667, 0.6666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("BattleUi/Control/WaveText:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.23333332, 0.79999995),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
@@ -4542,6 +4604,18 @@ tracks/8/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("BattleUi/Control/WaveText:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jjawt"]
 _data = {
@@ -4618,28 +4692,18 @@ shader_parameter/radial_repeat = 10.0
 shader_parameter/radial_min = 1.0
 shader_parameter/radial_max = 1.0
 
-[sub_resource type="Animation" id="Animation_xs32o"]
-resource_name = "AnimTutorial"
-length = 8.015
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("TutorialText:modulate")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.6333333, 1.6333333, 5.633333, 7.6000004),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.66734695), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.40392157)]
-}
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
+size = Vector2(34, 779)
 
-[sub_resource type="Animation" id="Animation_erxk3"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ie7fx"]
+size = Vector2(1384, 24.5)
+
+[sub_resource type="Animation" id="Animation_3ob8q"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("TutorialText:modulate")
+tracks/0/path = NodePath("Enemies:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -4648,20 +4712,53 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_jx8jv"]
-_data = {
-&"AnimTutorial": SubResource("Animation_xs32o"),
-&"RESET": SubResource("Animation_erxk3")
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Enemies:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
-size = Vector2(34, 779)
+[sub_resource type="Animation" id="Animation_h6apt"]
+resource_name = "Start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Enemies:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.16666667, 0.8333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Enemies:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.10000001, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(119.575, -39.245), Vector2(31.000923, -10.174627), Vector2(0, 0)]
+}
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ie7fx"]
-size = Vector2(1384, 24.5)
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bd8pg"]
+_data = {
+&"RESET": SubResource("Animation_3ob8q"),
+&"Start": SubResource("Animation_h6apt")
+}
 
-[node name="BattleSystem" type="Node2D" unique_id=924898087 node_paths=PackedStringArray("BattleAnim", "Player", "BulletPattern", "EnemiesTextUi", "PlayerCamera", "TooltipText", "TransitionAnimPlayer", "BattleTimeProgressBar", "BattleTimer", "UiEnemies", "TinyHitFrameShader", "HitFrameShader")]
+[node name="BattleSystem" type="Node2D" unique_id=924898087 node_paths=PackedStringArray("BattleAnim", "Player", "BulletPattern", "EnemiesTextUi", "PlayerCamera", "TooltipText", "TransitionAnimPlayer", "BattleTimeProgressBar", "BattleTimer", "UiEnemies", "WaveText", "TinyHitFrameShader", "HitFrameShader")]
 script = ExtResource("1_od2an")
 BattleAnim = NodePath("BattleAnim")
 Player = NodePath("RpgCharacter")
@@ -4677,6 +4774,8 @@ death_dialog = ExtResource("2_seukn")
 won_dialog = ExtResource("3_mqdwj")
 SurviveTime = 5.0
 UiEnemies = NodePath("BattleUi/Control/UiEnemies")
+DebugCurrentEnemieEncounter = Array[String](["res://assets/scenes/EnemyEncounters/instakill_enemie_test.tscn", "res://assets/scenes/EnemyEncounters/double_enemie_encounter2.tscn"])
+WaveText = NodePath("BattleUi/Control/WaveText")
 TinyHitFrameShader = NodePath("CanvasLayer/BgShaderTinyHitFrame")
 HitFrameShader = NodePath("CanvasLayer/BgShaderHitFrame")
 
@@ -4753,7 +4852,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_top = 305.76
 offset_right = 40.0
-offset_bottom = 345.76068
+offset_bottom = 345.76062
 
 [node name="TooltipText" type="RichTextLabel" parent="BattleUi/Control" unique_id=394045413 node_paths=PackedStringArray("TextDelay", "PeriodDelay", "VoiceDelay")]
 z_index = 1
@@ -5047,6 +5146,22 @@ offset_right = 208.0
 offset_bottom = 77.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="WaveText" type="RichTextLabel" parent="BattleUi/Control" unique_id=1631290794]
+z_index = 1
+layout_mode = 0
+offset_top = 371.0
+offset_right = 191.0
+offset_bottom = 431.0
+mouse_filter = 2
+theme = ExtResource("10_a0man")
+theme_override_fonts/normal_font = ExtResource("27_jx8jv")
+theme_override_font_sizes/normal_font_size = 30
+text = "Wave 1/1"
+
+[node name="AnimTutorial" type="AnimationPlayer" parent="BattleUi/Control/WaveText" unique_id=623111698]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_jx8jv")
 
 [node name="Transition" parent="BattleUi" unique_id=1308687969 instance=ExtResource("24_mqdwj")]
 self_modulate = Color(1, 1, 1, 0)
@@ -5361,7 +5476,26 @@ theme_override_fonts/normal_font = ExtResource("27_jx8jv")
 theme_override_font_sizes/normal_font_size = 29
 text = "Save for later"
 
+[node name="TutorialText" type="RichTextLabel" parent="BattleUi" unique_id=481534263]
+z_index = 1
+offset_left = -140.0
+offset_top = -145.0
+offset_right = 276.0
+offset_bottom = -24.0
+mouse_filter = 2
+theme = ExtResource("10_a0man")
+theme_override_fonts/normal_font = ExtResource("27_jx8jv")
+theme_override_font_sizes/normal_font_size = 21
+text = "Right Click or SPACE to Attack!       Shift to run!
+ATTACK NOW the ENEMY"
+
+[node name="AnimTutorial" type="AnimationPlayer" parent="BattleUi/TutorialText" unique_id=1855652847]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_jx8jv")
+
 [node name="CrtShader" type="CanvasLayer" parent="." unique_id=773585429]
+visible = false
+script = ExtResource("33_i8o1f")
 
 [node name="ColorRect" type="ColorRect" parent="CrtShader" unique_id=206331914]
 z_index = 7
@@ -5389,7 +5523,7 @@ BulletPattern = NodePath("../BulletPattern")
 PlayerCanFight = true
 
 [node name="BattleCamera" type="Camera2D" parent="RpgCharacter" unique_id=111484343]
-position = Vector2(69.445, 0)
+position = Vector2(-60.925, 0)
 offset = Vector2(69.445, 0)
 zoom = Vector2(1.47, 1.47)
 limit_left = -245
@@ -6281,23 +6415,6 @@ offset_right = 1163.0
 offset_bottom = 658.0
 mouse_filter = 2
 
-[node name="TutorialText" type="RichTextLabel" parent="." unique_id=1631290794]
-z_index = 1
-offset_left = -140.0
-offset_top = -145.0
-offset_right = 276.0
-offset_bottom = -24.0
-mouse_filter = 2
-theme = ExtResource("10_a0man")
-theme_override_fonts/normal_font = ExtResource("27_jx8jv")
-theme_override_font_sizes/normal_font_size = 21
-text = "Right Click or SPACE to Attack!       Shift to run!
-ATTACK NOW the ENEMY"
-
-[node name="AnimTutorial" type="AnimationPlayer" parent="TutorialText" unique_id=623111698]
-root_node = NodePath("../..")
-libraries/ = SubResource("AnimationLibrary_jx8jv")
-
 [node name="BattleCollisions" type="StaticBody2D" parent="." unique_id=804458827]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BattleCollisions" unique_id=187439448]
@@ -6315,6 +6432,9 @@ shape = SubResource("RectangleShape2D_ie7fx")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="BattleCollisions" unique_id=801998025]
 position = Vector2(500, 255)
 shape = SubResource("RectangleShape2D_ie7fx")
+
+[node name="StartAnimEnemie" type="AnimationPlayer" parent="." unique_id=720261929]
+libraries/ = SubResource("AnimationLibrary_bd8pg")
 
 [connection signal="button_up" from="BattleUi/Control/Buttons/Row1/ButtonAttack" to="." method="_button_attack_pressed_up"]
 [connection signal="mouse_entered" from="BattleUi/Control/Buttons/Row1/ButtonAttack" to="BattleUi/Control/Buttons/Row1/ButtonAttack" method="_on_mouse_entered"]
