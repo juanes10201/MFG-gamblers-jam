@@ -14,11 +14,11 @@ var PossibleEnemyEncounters : Dictionary[String, Dictionary] = {
 		"Patterns" : ["attack_circle0", "attack_circle1", "attack_circle2"]
 	},
 	"Double2": {
-		"Path" : "res://assets/sceneas/EnemyEncounters/double_enemie_encounter2.tscn",
+		"Path" : "res://assets/scenes/EnemyEncounters/double_enemie_encounter2.tscn",
 		"Patterns" : ["attack_vertical1", "attack_vertical2", "attack_vertical0"]
 	},
 	"Multiple-Half": {
-		"Path" : "res://assets/scenes/EnemyEncounters/enemies_multiple_less_encounter.tscn",
+		"Path" : "res://assets/scenes/EnemyEncounters/enemies_multiple_less_encounter.tscn.tscn",
 		"Patterns" : ["attack_circle0", "attack_circle1"]
 	}
 }

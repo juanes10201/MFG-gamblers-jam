@@ -17,6 +17,7 @@ func _on_body_entered(body: Node2D) -> void:
 			ShowBody.enabled = true
 		if(ShowBody.is_in_group("OverworldEnemy")):
 			ShowBody.player_entered()
+		ShowBody.show()
 	if(OnlyOnceAllGame):
 		if(Global.IsAreaDone(id)): return
 		Global.AddDoneArea(id)

@@ -17,3 +17,6 @@ shader_parameter/scale = Vector2(64.245, 1)
 shader_parameter/strength = 1.0
 shader_parameter/fps = 1.0
 shader_parameter/noise = SubResource("NoiseTexture2D_lt3wg")
+shader_parameter/hue_shift = 0.0
+shader_parameter/pixelate = false
+shader_parameter/pixel_size = 4.0

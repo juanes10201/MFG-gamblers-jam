@@ -124,12 +124,14 @@ func _physics_process(delta: float) -> void:
 				await get_tree().create_timer(.3).timeout
 				GlobalBattleSystem.start_fight(EnemyEncounterId, EnemyEncounter)
 				MusicPlayer.go_to_previous_music_type()
+				Player.WarningText.hide()
 				FoundPlayer = false
 				if(PlayerZoomMult != 0.0):
 					Player.Camera.zoom /= PlayerZoomMult
 				ChaseRect.hide()
 			if(!Distracted && Player.global_position.distance_to(global_position) >= MaxDistancePlayer) || (DistractedPosMarker && Distracted && DistractedDistanceEnd != -1.0 && global_position.distance_to(DistractedPosMarker.global_position) <= DistractedDistanceEnd):
 				MusicPlayer.go_to_previous_music_type()
+				Player.WarningText.hide()
 				FoundPlayer = false
 				Player.Camera.zoom /= PlayerZoomMult
 				ChaseRect.hide()
@@ -179,7 +181,7 @@ func make_path(_Player : CharacterBody2D = Player) -> void:
 		direction = to_local(NavigationAgent.get_next_path_position() ).normalized()
 
 func _on_find_player_area_body_entered(body: Node2D) -> void:
-	if(!Engine.is_editor_hint()):
+	if(!Player.DistractedEnemy && !Engine.is_editor_hint()):
 		PlayerIn = true
 		Distracted = false
 		Player = body

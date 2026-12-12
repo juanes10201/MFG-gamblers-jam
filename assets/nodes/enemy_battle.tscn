@@ -84,6 +84,8 @@ shader_parameter/strength = 1.0
 shader_parameter/fps = 6.0
 shader_parameter/noise = SubResource("NoiseTexture2D_o0ndx")
 shader_parameter/hue_shift = 0.0
+shader_parameter/pixelate = false
+shader_parameter/pixel_size = 4.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lylnh"]
 shader = ExtResource("10_cwlb4")

@@ -54,6 +54,7 @@
 [ext_resource type="AudioStream" uid="uid://dwh1n0jx66wjw" path="res://assets/sounds/locked_door.wav" id="44_686kn"]
 [ext_resource type="Script" uid="uid://dyqq4sxfbby0p" path="res://assets/scripts/area_cut_anim.gd" id="44_o7sih"]
 [ext_resource type="Script" uid="uid://nr3po5vpveo3" path="res://assets/scripts/activate_enemy_area.gd" id="46_iwl3p"]
+[ext_resource type="Script" uid="uid://c38qbjassqfy1" path="res://assets/scripts/show_enemies.gd" id="51_h5u1k"]
 [ext_resource type="Script" uid="uid://b0ty45wpr2buf" path="res://assets/scripts/door_action.gd" id="54_qw82u"]
 [ext_resource type="Texture2D" uid="uid://wbnl0otu65by" path="res://assets/resources/ourple_door.tres" id="55_686kn"]
 
@@ -71,6 +72,9 @@ shader_parameter/scale = Vector2(100, 100)
 shader_parameter/strength = 4.86
 shader_parameter/fps = 1.0
 shader_parameter/noise = SubResource("NoiseTexture2D_we0by")
+shader_parameter/hue_shift = 0.0
+shader_parameter/pixelate = false
+shader_parameter/pixel_size = 4.0
 
 [sub_resource type="Gradient" id="Gradient_m0if6"]
 offsets = PackedFloat32Array(0, 0.64411765)
@@ -233,6 +237,9 @@ shader_parameter/scale = Vector2(13.91, 1)
 shader_parameter/strength = 1.735
 shader_parameter/fps = 6.0
 shader_parameter/noise = SubResource("NoiseTexture2D_bq6od")
+shader_parameter/hue_shift = 0.0
+shader_parameter/pixelate = false
+shader_parameter/pixel_size = 4.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sw3el"]
 animations = [{
@@ -428,6 +435,7 @@ animations = [{
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m0if6"]
 shader = ExtResource("40_ks4mp")
 shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/Velocity = 0.0
 shader_parameter/overlay_color = Color(1, 1, 1, 1)
 shader_parameter/scale = 1
 shader_parameter/offset = Vector2(0, 0)
@@ -444,6 +452,9 @@ shader_parameter/scale = Vector2(1, 1)
 shader_parameter/strength = 1.0
 shader_parameter/fps = 6.0
 shader_parameter/noise = SubResource("NoiseTexture2D_cgmos")
+shader_parameter/hue_shift = 0.0
+shader_parameter/pixelate = false
+shader_parameter/pixel_size = 4.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1wy5h"]
 texture = ExtResource("30_we0by")
@@ -2266,6 +2277,7 @@ shape = SubResource("RectangleShape2D_md8ho")
 [node name="ShowEnemies" type="Node2D" parent="." unique_id=1211475804]
 visible = false
 position = Vector2(4432, 1336)
+script = ExtResource("51_h5u1k")
 
 [node name="EnemyBattle" parent="ShowEnemies" unique_id=1303902748 node_paths=PackedStringArray("ChaseRect") instance=ExtResource("16_ng61y")]
 z_index = 1
@@ -2282,14 +2294,13 @@ DetectDirection = 3
 DragMovement = true
 WaitTimeAttack = 0.0
 ChaseRect = NodePath("../../CanvasLayerChase/ChaseRect")
-PlayerZoomMult = 1.0
 
 [node name="EnemyBattle2" parent="ShowEnemies" unique_id=30977985 node_paths=PackedStringArray("ChaseRect") instance=ExtResource("16_ng61y")]
 z_index = 1
 position = Vector2(876, 88)
 EnemyEncounterId = 1
 EnemyEncounter = "Double"
-MaxSpeed = 700.0
+MaxSpeed = 600.0
 Acc = 800.0
 InitialSpeed = 0.0
 MaxDistancePlayer = 1000.0
@@ -2306,6 +2317,12 @@ rotation = 1.5707964
 [node name="CollisionShape2D2" parent="ShowEnemies/EnemyBattle2/FindPlayerArea" index="1" unique_id=1861681307]
 position = Vector2(-6.75, 52)
 shape = SubResource("RectangleShape2D_1wy5h")
+
+[node name="Type0" parent="ShowEnemies/EnemyBattle2/Types" parent_id_path=PackedInt32Array(30977985, 405943216) index="0" unique_id=259589821]
+visible = true
+
+[node name="Type4" parent="ShowEnemies/EnemyBattle2/Types" parent_id_path=PackedInt32Array(30977985, 405943216) index="4" unique_id=1570441216]
+visible = false
 
 [node name="ActivateEnemyArea" type="Area2D" parent="ShowEnemies" unique_id=1590846163 node_paths=PackedStringArray("ShowTileMap", "ShowEnemy")]
 position = Vector2(528, 40)
@@ -2326,7 +2343,7 @@ navigation_polygon = SubResource("NavigationPolygon_md8ho")
 
 [node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("11_s4nn4")]
 y_sort_enabled = true
-position = Vector2(384, -120)
+position = Vector2(4120, 1344)
 collision_layer = 2
 PlayAmbiance = "memory_ambiance"
 
@@ -2361,7 +2378,7 @@ script = ExtResource("10_la750")
 
 [node name="DoorAction" type="Node2D" parent="DialogArea3" unique_id=1838908290]
 script = ExtResource("54_qw82u")
-NextSceneString = "res://assets/scenes/intermission.tscn"
+NextSceneString = "res://assets/scenes/base_exploration2.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="DialogArea3" unique_id=1799968726]
 position = Vector2(0, -4)

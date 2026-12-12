@@ -9,6 +9,10 @@ extends Area2D
 @export var StartCutscene : DialogicTimeline
 @export var CutscenePlayerCanMove : bool = false
 @export var CutsceneDirectionPlayer : Vector2 = Vector2(1.0, 0.0)
+@export var TpPosX : bool = true
+@export var TpPosY : bool = true
+@export var MoveDelta : bool = false
+
 var Player : CharacterBody2D
 
 func tp_player(body : Node2D) -> void:
@@ -17,7 +21,16 @@ func tp_player(body : Node2D) -> void:
 			_tilemap.enabled = true
 	if(HideEntrance):
 		HideEntrance.enabled = false
-	body.global_position = TpMarker.global_position
+	if(!MoveDelta):
+		if(TpPosX):
+			body.global_position.x = TpMarker.global_position.x
+		if(TpPosY):
+			body.global_position.y = TpMarker.global_position.y
+	else:
+		if(TpPosX):
+			body.global_position.x += TpMarker.global_position.x-global_position.x
+		if(TpPosY):
+			body.global_position.y += TpMarker.global_position.y-global_position.y
 
 func ended_cutscene() -> void:
 	AmountTimesWork = 0
