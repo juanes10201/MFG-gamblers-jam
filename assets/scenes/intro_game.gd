@@ -7,7 +7,7 @@ var CurrentDialogue : int = 0
 @export var Dialogue : DialogicTimeline
 
 @export var CharacterDialogue : DialogicTimeline
-
+@export var DialogueNextScenePath : String = ""
 
 func _ready() -> void:
 	$AudioFrutiger.play()
@@ -20,7 +20,7 @@ func _ready() -> void:
 #	render_dialogue()
 
 func ended_dialog() -> void:
-	pass
+	if($TimerWaitEnd): $TimerWaitEnd.start()
 
 func do_character_dialogue() -> void:
 	Dialogic.start(CharacterDialogue)
@@ -42,3 +42,7 @@ func end_character_dialogue() -> void:
 #	$AnimationPlayer.stop()
 #	$AnimationPlayer.play("IntroDialog")
 #	$CooldownNextText.start()
+
+
+func _on_timer_wait_end_timeout() -> void:
+	Global.change_to_scene(DialogueNextScenePath)

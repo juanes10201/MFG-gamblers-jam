@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Eleven-dimensional-supergravity"
-run/main_scene="uid://cn5e3rukf87rx"
+run/main_scene="uid://cl1dnt12uvc64"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -39,6 +39,7 @@ directories/dtl_directory={
 "IntroCharactertimeline": "res://assets/dialogic/timeline/Intro/IntroCharactertimeline.dtl",
 "IntroDialogue": "res://assets/dialogic/timeline/Intro/IntroDialogue.dtl",
 "cutscene1": "res://assets/dialogic/timeline/Cutscene/cutscene1.dtl",
+"cutscene1_english": "res://assets/dialogic/timeline/Cutscene/cutscene1_english.dtl",
 "cutscene_player_monologue": "res://assets/dialogic/timeline/Cutscene/cutscene_player_monologue.dtl",
 "in_battle_death": "res://assets/dialogic/timeline/InBattle/in_battle_death.dtl",
 "in_battle_failed_escape": "res://assets/dialogic/timeline/InBattle/in_battle_failed_escape.dtl",

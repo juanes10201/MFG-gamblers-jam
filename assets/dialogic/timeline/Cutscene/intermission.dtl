@@ -1,36 +1,34 @@
-IntroSequence: INTERMISSION
-IntroSequence: En sus minutos finales,\
+IntroSequence: [speed=1.5]INTERMISSION
+IntroSequence: [speed=1.5]En sus minutos finales,[pause=.1]\
 15 minutos para ser exactos
-IntroSequence: Como ultimo intento de\
+IntroSequence: [speed=1.5]Como ultimo intento de\
 preservar la consciencia
-IntroSequence: El cerebro comienza la\
+IntroSequence: [speed=1.5]El cerebro comienza la\
 inyeccion de\
 Dymethiltryplamine\
 al organismo
-IntroSequence: Un Halucinogeno encargado\
+IntroSequence: [speed=1.5]Un Halucinogeno encargado\
 de la relantizacion del tiempo
 IntroSequence: .........
-IntroSequence: Los sueños suelen poseer una sensacion\
+IntroSequence: [speed=1.5]Los sueños suelen poseer una sensacion\
 temporial incongruente por la\
 utilizacion de dicho compuesto
-IntroSequence: Con la excepcion,\
+IntroSequence: [speed=1.5]Con la excepcion,[pause=.1]\
 de que la dosis en cuestion
-IntroSequence: Corresponde a x20 la atribuida\
+IntroSequence: [speed=1.5]Corresponde a x20 la atribuida\
 al sueño mas largo alguna vez registrado
-IntroSequence: Esto junto a la activacion\
+IntroSequence: [speed=1.5]Esto junto a la activacion\
 del Hipocampus
-IntroSequence: Señala.. La existencia de un\
-ultimo sueño para atrapa\
+IntroSequence: [speed=1.5]Señala...[pause=.1] La existencia de un\
+ultimo sueño para atrapar\
 a la consciencia
-IntroSequence: Cuanto podria durar? Semanas?\
+IntroSequence: [speed=1.5]La mente humana empujada a su\
+maximo extremo por ultima vez....
+IntroSequence: [speed=1.5]Cuanto podria durar?[pause=.1] Semanas?[pause=.1]\
 Años?
-IntroSequence: No hay forma de\
+IntroSequence: [speed=1.5]No hay forma de\
 saber a ciencia cierta
-IntroSequence: Pero la comunidad cientifica\
+IntroSequence: [speed=1.5]Pero la comunidad cientifica\
 general, esta de acuerdo en que...
-IntroSequence: Podria ser la peor\
+IntroSequence: [speed=1.5]Podria ser la peor\
 pesadilla jamas creada
-IntroSequence: Tal vez, y solo tal vez
-IntroSequence: El infierno descrito desde\
-hace milenos estaba todo este\
-tiempo detras de nuestros parpados

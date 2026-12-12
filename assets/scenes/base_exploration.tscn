@@ -18,9 +18,11 @@
 [ext_resource type="Script" uid="uid://byydjff0uanvs" path="res://assets/scripts/camera.gd" id="12_o0ndx"]
 [ext_resource type="Texture2D" uid="uid://cwwtt0cmra3dx" path="res://assets/resources/red_door.tres" id="13_8jfd5"]
 [ext_resource type="Material" uid="uid://b5c3nv8hut3o0" path="res://assets/resources/material_broken_door.tres" id="13_lt3wg"]
+[ext_resource type="AudioStream" uid="uid://dwh1n0jx66wjw" path="res://assets/sounds/locked_door.wav" id="13_qe8p2"]
 [ext_resource type="Script" uid="uid://cecnmn76q2chq" path="res://assets/scripts/area_animation_player.gd" id="17_00uy2"]
 [ext_resource type="Script" uid="uid://c2by472nx735a" path="res://assets/nodes/overflow_area.gd" id="18_gv2wg"]
 [ext_resource type="Script" uid="uid://b0ty45wpr2buf" path="res://assets/scripts/door_action.gd" id="20_fdivo"]
+[ext_resource type="AudioStream" uid="uid://dr7n7dkunsotp" path="res://assets/sounds/open_door.wav" id="23_8jfd5"]
 [ext_resource type="Texture2D" uid="uid://wbnl0otu65by" path="res://assets/resources/ourple_door.tres" id="24_qe8p2"]
 
 [sub_resource type="Gradient" id="Gradient_4vy3y"]
@@ -593,9 +595,13 @@ position = Vector2(0, -4)
 scale = Vector2(2, 2)
 texture = ExtResource("13_8jfd5")
 
+[node name="AudioInteract" type="AudioStreamPlayer" parent="DialogArea" unique_id=256822843]
+stream = ExtResource("13_qe8p2")
+volume_db = 6.0
+
 [node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("1_ut45x")]
 y_sort_enabled = true
-position = Vector2(403, -1302)
+position = Vector2(1272, 1093)
 collision_layer = 2
 PlayAmbiance = "memory_ambiance"
 
@@ -756,6 +762,10 @@ NextSceneString = "res://assets/scenes/base_exploration1.tscn"
 position = Vector2(0, -4)
 scale = Vector2(2, 2)
 texture = ExtResource("24_qe8p2")
+
+[node name="AudioInteract" type="AudioStreamPlayer" parent="DialogArea3" unique_id=7814427]
+stream = ExtResource("23_8jfd5")
+volume_db = 7.0
 
 [node name="BlockDown" type="TileMapLayer" parent="." unique_id=406082862 groups=["navigation"]]
 material = SubResource("ShaderMaterial_8jfd5")

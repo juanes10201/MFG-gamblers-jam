@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cn5e3rukf87rx"]
+
+[ext_resource type="Script" uid="uid://8khlowpbtrgp" path="res://assets/scenes/intro_game.gd" id="1_7x6by"]
+[ext_resource type="Resource" uid="uid://dc0xyfwp52s78" path="res://assets/dialogic/timeline/Cutscene/intermission.dtl" id="2_55ngq"]
+[ext_resource type="AudioStream" uid="uid://btpyaegqbbh6e" path="res://assets/music/11_frutiger_sample-reverse.wav" id="3_y6onb"]
+
+[node name="IntroGame" type="Node2D" unique_id=57869928]
+script = ExtResource("1_7x6by")
+DialogueTexts = Array[String](["La muerte", "Que pasa despues?", "Es imposible saber", "Pero a lo que SI nos podemos acercar....", "... es que pasa minutos antes", "......compuestos naturales como Dimethyltryptamine", "suben mas de 200 veces a donde deberia de estar normalmente", "....ondas gama del hipocampus....", ".....", "", "Un esquema similar a cuando uno intenta alcanzar un recuerdo profundo", "O peor aun.... el de un sueño, no, 1000 sueños"])
+Dialogue = ExtResource("2_55ngq")
+DialogueNextScenePath = "res://assets/scenes/base_exploration2.tscn"
+
+[node name="AudioFrutiger" type="AudioStreamPlayer" parent="." unique_id=1798100937]
+stream = ExtResource("3_y6onb")
+volume_db = 6.0
+
+[node name="TimerWaitEnd" type="Timer" parent="." unique_id=891821857]
+one_shot = true
+
+[connection signal="timeout" from="TimerWaitEnd" to="." method="_on_timer_wait_end_timeout"]

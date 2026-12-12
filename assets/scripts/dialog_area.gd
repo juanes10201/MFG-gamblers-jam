@@ -9,9 +9,11 @@ var TimesDone : int = 0
 @onready var Player : CharacterBody2D = Global.get_player()
 @onready var CooldownDialog : Timer = $CooldownDialog
 @export var PauseAnimPlayer : AnimationPlayer
+@export var InteractAudio : AudioStreamPlayer
 
 func _ready() -> void:
-	pass
+	if(!InteractAudio &&  $AudioInteract):
+		InteractAudio = $AudioInteract
 
 func _process(delta: float) -> void:
 	if(!DoingDialog && PlayerEntered && Input.is_action_just_pressed("ui_accept")) && (!CooldownDialog || CooldownDialog.is_stopped()):
@@ -35,6 +37,8 @@ func dialog_ended() -> void:
 
 func start_dialog(Dialog : DialogicTimeline = DialogicAction) -> void:
 	if(!Dialog): Dialog = DialogicAction
+	if(InteractAudio):
+		InteractAudio.play()
 	if(PauseAnimPlayer):
 		PauseAnimPlayer.pause()
 	emit_signal("OnInteracted")

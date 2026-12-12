@@ -1,16 +1,16 @@
-[gd_scene format=3 uid="uid://cn5e3rukf87rx"]
+[gd_scene format=3 uid="uid://b8tro8qkyvumd"]
 
-[ext_resource type="Script" uid="uid://8khlowpbtrgp" path="res://assets/scenes/intro_game.gd" id="1_ftl5e"]
-[ext_resource type="Resource" uid="uid://nlnqo0qomq2d" path="res://assets/dialogic/timeline/Intro/IntroCharactertimeline.dtl" id="2_xyumt"]
-[ext_resource type="FontFile" uid="uid://b6jcngdqyhx5c" path="res://assets/fonts/free-comercial/chrysanthemum/Chrysanthemum-Bold.ttf" id="3_g0ua5"]
-[ext_resource type="Texture2D" uid="uid://gwvbadi5uj2s" path="res://assets/sprites/bg/neurons.png" id="4_7joql"]
-[ext_resource type="PackedScene" uid="uid://dg2xdjrbv5iha" path="res://assets/nodes/rpg_move.tscn" id="4_ybmpj"]
-[ext_resource type="PackedScene" uid="uid://cmdtthufrqcvv" path="res://assets/nodes/dialog_area.tscn" id="7_44okx"]
-[ext_resource type="Script" uid="uid://djw3re1y6kk7e" path="res://assets/scripts/player_ordering.gd" id="7_ls0en"]
-[ext_resource type="Script" uid="uid://b0ty45wpr2buf" path="res://assets/scripts/door_action.gd" id="9_44okx"]
-[ext_resource type="PackedScene" uid="uid://6ylhdadmwh2a" path="res://assets/nodes/transition.tscn" id="10_d35ke"]
-[ext_resource type="Texture2D" uid="uid://cwwtt0cmra3dx" path="res://assets/resources/red_door.tres" id="11_8err3"]
-[ext_resource type="AudioStream" uid="uid://ci6e18vdhghes" path="res://assets/music/11_frutiger_sample.wav" id="11_k6lr3"]
+[ext_resource type="Script" uid="uid://8khlowpbtrgp" path="res://assets/scenes/intro_game.gd" id="1_7x6by"]
+[ext_resource type="Resource" uid="uid://nlnqo0qomq2d" path="res://assets/dialogic/timeline/Intro/IntroCharactertimeline.dtl" id="2_jout5"]
+[ext_resource type="FontFile" uid="uid://b6jcngdqyhx5c" path="res://assets/fonts/free-comercial/chrysanthemum/Chrysanthemum-Bold.ttf" id="3_88rqn"]
+[ext_resource type="PackedScene" uid="uid://6ylhdadmwh2a" path="res://assets/nodes/transition.tscn" id="4_hoa3j"]
+[ext_resource type="Texture2D" uid="uid://gwvbadi5uj2s" path="res://assets/sprites/bg/neurons.png" id="5_r5xro"]
+[ext_resource type="PackedScene" uid="uid://dg2xdjrbv5iha" path="res://assets/nodes/rpg_move.tscn" id="6_pxgly"]
+[ext_resource type="PackedScene" uid="uid://cmdtthufrqcvv" path="res://assets/nodes/dialog_area.tscn" id="7_2rw06"]
+[ext_resource type="Script" uid="uid://djw3re1y6kk7e" path="res://assets/scripts/player_ordering.gd" id="8_40fr4"]
+[ext_resource type="Script" uid="uid://b0ty45wpr2buf" path="res://assets/scripts/door_action.gd" id="9_twpem"]
+[ext_resource type="Texture2D" uid="uid://cwwtt0cmra3dx" path="res://assets/resources/red_door.tres" id="10_is6gt"]
+[ext_resource type="AudioStream" uid="uid://ci6e18vdhghes" path="res://assets/music/11_frutiger_sample.wav" id="11_65xh6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
 size = Vector2(146.5, 1999.5)
@@ -313,123 +313,123 @@ _data = {
 }
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7joql"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(0, 0, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ybmpj"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(300, 0, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xyumt"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(600, 0, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ls0en"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(900, 0, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kb8ul"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(1200, 0, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_44okx"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(1500, 0, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d35ke"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(0, 300, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k6lr3"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(300, 300, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8err3"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(600, 300, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lhji4"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(900, 300, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_owjku"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(1200, 300, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ifrc2"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(1500, 300, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_firua"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(0, 600, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_txibv"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(300, 600, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u88tf"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(600, 600, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pdjh3"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(900, 600, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0s4m7"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(1200, 600, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e8hxi"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(1500, 600, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8pmvn"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(0, 900, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7qodk"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(300, 900, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_chsxs"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(600, 900, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_te148"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(900, 900, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_njtc4"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(1200, 900, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dwrxx"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(1500, 900, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_76bf7"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(0, 1200, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1xj8e"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(300, 1200, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_injnp"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(600, 1200, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8wyk7"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(900, 1200, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_27356"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(1200, 1200, 300, 300)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2kb31"]
-atlas = ExtResource("4_7joql")
+atlas = ExtResource("5_r5xro")
 region = Rect2(1500, 1200, 300, 300)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_md8ho"]
@@ -542,9 +542,9 @@ height = 1080
 fill_from = Vector2(0, 0.2948295)
 
 [node name="IntroGame" type="Node2D" unique_id=57869928]
-script = ExtResource("1_ftl5e")
+script = ExtResource("1_7x6by")
 DialogueTexts = Array[String](["La muerte", "Que pasa despues?", "Es imposible saber", "Pero a lo que SI nos podemos acercar....", "... es que pasa minutos antes", "......compuestos naturales como Dimethyltryptamine", "suben mas de 200 veces a donde deberia de estar normalmente", "....ondas gama del hipocampus....", ".....", "", "Un esquema similar a cuando uno intenta alcanzar un recuerdo profundo", "O peor aun.... el de un sueño, no, 1000 sueños"])
-CharacterDialogue = ExtResource("2_xyumt")
+CharacterDialogue = ExtResource("2_jout5")
 
 [node name="TrapCollisions" type="Node2D" parent="." unique_id=33957587]
 visible = false
@@ -610,7 +610,7 @@ shape = SubResource("RectangleShape2D_xyumt")
 modulate = Color(1, 1, 1, 0)
 offset_right = 1152.0
 offset_bottom = 652.0
-theme_override_fonts/normal_font = ExtResource("3_g0ua5")
+theme_override_fonts/normal_font = ExtResource("3_88rqn")
 theme_override_font_sizes/normal_font_size = 54
 text = "Prev"
 horizontal_alignment = 1
@@ -620,7 +620,7 @@ vertical_alignment = 1
 modulate = Color(1, 1, 1, 0)
 offset_right = 1152.0
 offset_bottom = 652.0
-theme_override_fonts/normal_font = ExtResource("3_g0ua5")
+theme_override_fonts/normal_font = ExtResource("3_88rqn")
 theme_override_font_sizes/normal_font_size = 54
 text = "Next"
 horizontal_alignment = 1
@@ -638,7 +638,7 @@ one_shot = true
 libraries/ = SubResource("AnimationLibrary_ls0en")
 autoplay = &"IntroAnim"
 
-[node name="Transition" parent="CanvasLayer" unique_id=1678382752 instance=ExtResource("10_d35ke")]
+[node name="Transition" parent="CanvasLayer" unique_id=1678382752 instance=ExtResource("4_hoa3j")]
 self_modulate = Color(1, 1, 1, 0)
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=126044289]
@@ -658,7 +658,7 @@ position = Vector2(1270, 206)
 scale = Vector2(1.6255087, 1.3494788)
 texture = SubResource("GradientTexture2D_onrcy")
 
-[node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("4_ybmpj")]
+[node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("6_pxgly")]
 visible = false
 y_sort_enabled = true
 position = Vector2(1, 1)
@@ -668,7 +668,7 @@ PhysicsEnabled = false
 [node name="Camera2D" type="Camera2D" parent="RpgMove" unique_id=603545550]
 zoom = Vector2(1.47, 1.47)
 
-[node name="DialogArea" parent="." unique_id=1589335171 instance=ExtResource("7_44okx")]
+[node name="DialogArea" parent="." unique_id=1589335171 instance=ExtResource("7_2rw06")]
 y_sort_enabled = true
 position = Vector2(0, -295)
 collision_layer = 2
@@ -677,19 +677,19 @@ collision_mask = 2
 [node name="PlayerOrdering" type="Node2D" parent="DialogArea" unique_id=1506968144]
 y_sort_enabled = true
 position = Vector2(0, -2)
-script = ExtResource("7_ls0en")
+script = ExtResource("8_40fr4")
 
 [node name="DoorAction" type="Node2D" parent="DialogArea" unique_id=1418072428]
-script = ExtResource("9_44okx")
+script = ExtResource("9_twpem")
 NextSceneString = "res://assets/scenes/base_exploration.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="DialogArea" unique_id=137479131]
 position = Vector2(0, -4)
 scale = Vector2(2, 2)
-texture = ExtResource("11_8err3")
+texture = ExtResource("10_is6gt")
 
 [node name="AudioFrutiger" type="AudioStreamPlayer" parent="." unique_id=1798100937]
-stream = ExtResource("11_k6lr3")
+stream = ExtResource("11_65xh6")
 volume_db = 6.0
 
 [connection signal="OnInteracted" from="DialogArea" to="DialogArea/DoorAction" method="_on_dialog_area_on_interacted"]

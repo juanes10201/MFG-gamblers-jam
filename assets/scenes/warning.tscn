@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cl1dnt12uvc64"]
+
+[ext_resource type="Script" uid="uid://ce3qlh0ro2eei" path="res://assets/scripts/warning.gd" id="1_d0yan"]
+[ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/fonts/speedtickers-fonts/pixelart/Coder's Crux.otf" id="1_kpsem"]
+
+[node name="IntroGame" type="Node2D" unique_id=57869928]
+script = ExtResource("1_d0yan")
+NextScenePath = "res://assets/scenes/intro.tscn"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=850878729]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1781069201]
+offset_left = 352.0
+offset_top = 88.0
+offset_right = 840.0
+offset_bottom = 544.0
+theme_override_fonts/normal_font = ExtResource("1_kpsem")
+theme_override_font_sizes/normal_font_size = 38
+text = "WARNING:
+- This game contains FLASHING LIGHTS
+
+- Treats very sensible subjects like: DEATH, DEPRESSION, CANCER, Terminal Disseases
+
+- This is a very personal game, it was not made as a way to judge, or make fun/satire of people with terminal disseases. 
+
+- Everything in this game is Fiction.
+
+Thanks, i hope you enjoy has much as we did making it!
+
+Press enter to continue"
