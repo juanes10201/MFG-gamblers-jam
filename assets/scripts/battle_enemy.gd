@@ -15,6 +15,13 @@ var Dead : bool = false
 @export var MinAnimSpeed : float = .5
 @export var MaxAnimSpeed : float = 1.0
 
+@onready var EnemieSprite : Sprite2D = $EnemySprite
+@onready var InitialFpsAnim : float = EnemieSprite.material.get_shader_parameter("fps")
+@export var DamagedMaxFsp : float = 9.0
+
+@export var DamagedModulate : Color
+@onready var InitialModulate : Color = EnemieSprite.modulate
+
 func _ready() -> void:
 	play_idle_anim()
 	reload_life_text()
@@ -22,6 +29,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if(BattleSystemNode):
+		var _ratio : float = 1.0-(Life/Initiallife)
+		if(EnemieSprite):
+			EnemieSprite.modulate.r = InitialModulate.r+(DamagedModulate.r-InitialModulate.r)*_ratio
+			EnemieSprite.modulate.b = InitialModulate.b+(DamagedModulate.b-InitialModulate.b)*_ratio
+			EnemieSprite.modulate.g = InitialModulate.g+(DamagedModulate.g-InitialModulate.g)*_ratio
+			
+			EnemieSprite.material.set_shader_parameter("fps", InitialFpsAnim+(DamagedMaxFsp-InitialFpsAnim)*_ratio)
+		
 		if(BattleSystemNode.CurrentBattleStatus == BattleSystemNode.BattleStatus.SELECTING):
 			global_position.x = lerpf(global_position.x, SelectPosition.x, 10*delta)
 			global_position.y = lerpf(global_position.y, SelectPosition.y, 10*delta)

@@ -639,6 +639,7 @@ libraries/ = SubResource("AnimationLibrary_ls0en")
 autoplay = &"IntroAnim"
 
 [node name="Transition" parent="CanvasLayer" unique_id=1678382752 instance=ExtResource("10_d35ke")]
+self_modulate = Color(1, 1, 1, 0)
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=126044289]
 z_index = -5
@@ -657,13 +658,12 @@ position = Vector2(1270, 206)
 scale = Vector2(1.6255087, 1.3494788)
 texture = SubResource("GradientTexture2D_onrcy")
 
-[node name="RpgMove" parent="." unique_id=1851684641 node_paths=PackedStringArray("WarningText") instance=ExtResource("4_ybmpj")]
+[node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("4_ybmpj")]
 visible = false
 y_sort_enabled = true
 position = Vector2(1, 1)
 collision_layer = 2
 PhysicsEnabled = false
-WarningText = NodePath("WarningText")
 
 [node name="Camera2D" type="Camera2D" parent="RpgMove" unique_id=603545550]
 zoom = Vector2(1.47, 1.47)

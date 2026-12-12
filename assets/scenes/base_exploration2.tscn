@@ -1,0 +1,757 @@
+[gd_scene format=4 uid="uid://bkpki2ubn3l5j"]
+
+[ext_resource type="Script" uid="uid://boihkmpchxsgs" path="res://assets/scripts/editor_only.gd" id="1_p45lk"]
+[ext_resource type="Shader" uid="uid://bwicrj6dfsdtt" path="res://assets/shaders/earthbound_shader.gdshader" id="2_e8u62"]
+[ext_resource type="Texture2D" uid="uid://bauggj2sdxspw" path="res://assets/sprites/bg/medusas.png" id="3_ivvir"]
+[ext_resource type="Script" uid="uid://cv5s6xdt4eoob" path="res://assets/scripts/bg_anim.gd" id="4_w26cg"]
+[ext_resource type="Shader" uid="uid://bwmxgjhwtdoux" path="res://assets/shaders/easy_effects.gdshader" id="5_fikm1"]
+[ext_resource type="TileSet" uid="uid://bjnw7d6wi2oj3" path="res://assets/resources/red_tileset.tres" id="6_lylnh"]
+[ext_resource type="Shader" uid="uid://1fp75bqyij1t" path="res://assets/shaders/local_overlay.gdshader" id="7_hjtpj"]
+[ext_resource type="PackedScene" uid="uid://cmdtthufrqcvv" path="res://assets/nodes/dialog_area.tscn" id="8_ux47b"]
+[ext_resource type="Resource" uid="uid://y6ovalefxt4b" path="res://assets/dialogic/timeline/Interact/interact_broken_door.dtl" id="9_hfjg8"]
+[ext_resource type="Script" uid="uid://djw3re1y6kk7e" path="res://assets/scripts/player_ordering.gd" id="10_hb4m6"]
+[ext_resource type="Material" uid="uid://b5c3nv8hut3o0" path="res://assets/resources/material_broken_door.tres" id="11_aesxh"]
+[ext_resource type="Texture2D" uid="uid://cwwtt0cmra3dx" path="res://assets/resources/red_door.tres" id="12_axod6"]
+[ext_resource type="PackedScene" uid="uid://dg2xdjrbv5iha" path="res://assets/nodes/rpg_move.tscn" id="13_1xpdk"]
+[ext_resource type="Script" uid="uid://byydjff0uanvs" path="res://assets/scripts/camera.gd" id="14_vcde8"]
+[ext_resource type="PackedScene" uid="uid://mxbjxsfr7b7u" path="res://assets/nodes/in_game_ui.tscn" id="16_nra8j"]
+[ext_resource type="PackedScene" uid="uid://l0rug11cilis" path="res://assets/nodes/enemy_battle.tscn" id="17_6qq4f"]
+[ext_resource type="PackedScene" uid="uid://6ylhdadmwh2a" path="res://assets/nodes/transition.tscn" id="18_j0mw6"]
+[ext_resource type="Script" uid="uid://cecnmn76q2chq" path="res://assets/scripts/area_animation_player.gd" id="19_pywye"]
+[ext_resource type="Script" uid="uid://c2by472nx735a" path="res://assets/nodes/overflow_area.gd" id="20_w8uo6"]
+[ext_resource type="Script" uid="uid://b0ty45wpr2buf" path="res://assets/scripts/door_action.gd" id="21_gonrt"]
+[ext_resource type="Texture2D" uid="uid://wbnl0otu65by" path="res://assets/resources/ourple_door.tres" id="22_2frgw"]
+
+[sub_resource type="Gradient" id="Gradient_4vy3y"]
+colors = PackedColorArray(0.34822565, 4.65665e-06, 0.24054417, 1, 0.071945585, 0.1374276, 0.4055546, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gj0p3"]
+gradient = SubResource("Gradient_4vy3y")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sw3el"]
+shader = ExtResource("2_e8u62")
+shader_parameter/horizontal_oscillation = 0.002000000095
+shader_parameter/vertical_oscillation = 0.0
+shader_parameter/scanline_wave_frequency = 1.0
+shader_parameter/scanline_wave_speed = 1.0000000149012
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1920, 1080)
+shader_parameter/hue_shift_speed = 0.1499999966472
+shader_parameter/hue_strength = 0.00999999977648
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tljrj"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekifh"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(320, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gj0p3"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(640, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gc8dr"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(960, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7xp1"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(1280, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00uy2"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(1600, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gv2wg"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(1920, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0ndx"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(2240, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdivo"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(2560, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygp2c"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(2880, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2f43"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(3200, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jfd5"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(3520, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qe8p2"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(3840, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lt3wg"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(4160, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmt11"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(4480, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iclj5"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(4800, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11fat"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(5120, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdd1v"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(5440, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wg8a5"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(5760, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfj4a"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(6080, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86pye"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(6400, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ig04"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(6720, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3awk"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(7040, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1r01"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(7360, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3pad3"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(7680, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_njicv"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(8000, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mbqe"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(8320, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itbud"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(8640, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_who5c"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(8960, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krxup"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(9280, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcneb"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(9600, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdtr8"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(9920, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttqq8"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(10240, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4oloa"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(10560, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfepg"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(10880, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx5lk"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(11200, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7740"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(11520, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bugpl"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(11840, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhe7m"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(12160, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_syry5"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(12480, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovj76"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(12800, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lup34"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(13120, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd8sq"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(13440, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqhrn"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(13760, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1vfu"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(14080, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uf5kc"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(14400, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihjlg"]
+atlas = ExtResource("3_ivvir")
+region = Rect2(14720, 0, 320, 180)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_md8ho"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tljrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekifh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gj0p3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gc8dr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7xp1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00uy2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gv2wg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0ndx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdivo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ygp2c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2f43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jfd5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qe8p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lt3wg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmt11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iclj5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11fat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdd1v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wg8a5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pfj4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86pye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ig04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3awk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1r01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3pad3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_njicv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5mbqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itbud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_who5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krxup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcneb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdtr8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ttqq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4oloa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfepg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx5lk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7740")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bugpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhe7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_syry5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ovj76")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lup34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd8sq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqhrn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1vfu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uf5kc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihjlg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="Animation" id="Animation_o0ndx"]
+resource_name = "Initial"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasLayer2/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.3, 2.7666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0.5294118)]
+}
+
+[sub_resource type="Animation" id="Animation_fdivo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../CanvasLayer2/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0.5294118)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ygp2c"]
+_data = {
+&"Initial": SubResource("Animation_o0ndx"),
+&"RESET": SubResource("Animation_fdivo")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dbdgl"]
+shader = ExtResource("5_fikm1")
+shader_parameter/blend_mode = 23
+shader_parameter/base_source = 1
+shader_parameter/layer_source = 0
+shader_parameter/blend_color = Color(1, 1, 1, 1)
+shader_parameter/blend_uv_scale = Vector2(1, 1)
+shader_parameter/blend_uv_offset = Vector2(0, 0)
+shader_parameter/opacity = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8jfd5"]
+shader = ExtResource("7_hjtpj")
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/overlay_color = Color(1, 1, 1, 1)
+shader_parameter/scale = 1
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_md8ho"]
+vertices = PackedVector2Array(1110, 1206, 886, 1206, 362, 1130, 438, 1130, -469.9375, -451.03906, -233.99219, -452.14844, -235.79688, -450.35156, -394, 522, -376.14844, 522, -395.79688, 541.64844, -390.6797, 554, -376.14844, 554, -395.79688, 573.64844, -390.6797, 586, -376.14844, 586, -395.79688, 605.64844, -390.6797, 618, -376.14844, 618, -395.79688, 637.64844, -390.6797, 650, -376.14844, 650, -395.79688, 669.64844, -390.6797, 682, -376.14844, 682, -395.79688, 701.64844, -390.6797, 714, -376.14844, 714, -395.79688, 733.64844, -390.6797, 746, -376.14844, 746, -395.79688, 765.64844, -390.6797, 778, -376.14844, 778, -395.79688, 797.64844, -390.6797, 810, -376.14844, 810, -395.79688, 829.64844, -390.6797, 842, -376.14844, 842, -395.79688, 861.64844, -390.6797, 874, -376.14844, 874, -395.79688, 893.64844, -390.6797, 906, -376.14844, 906, -395.79688, 925.64844, -390.6797, 938, -376.14844, 938, -395.79688, 957.64844, -390.6797, 970, -376.14844, 970, -395.79688, 989.64844, -390.6797, 1002, -376.14844, 1002, -395.79688, 1021.64844, -390.6797, 1034, -376.14844, 1034, -395.79688, 1053.6484, -390.6797, 1066, -376.14844, 1066, -395.79688, 1085.6484, -230.67969, -438, -216.14844, -438, -235.79688, -418.35156, -230.67969, -406, -216.14844, -406, -246, -376.14844, -246, -390.6797, -258.35156, -395.79688, -278, -376.14844, -278, -390.6797, -290.35156, -395.79688, -310, -376.14844, -310, -390.6797, -322.35156, -395.79688, -342, -376.14844, -342, -390.6797, -390.6797, -342, -376.14844, -342, -395.79688, -322.35156, -390.6797, -310, -376.14844, -310, -395.79688, -290.35156, -390.6797, -278, -376.14844, -278, -395.79688, -258.35156, -390.6797, -246, -376.14844, -246, -395.79688, -226.35156, -390.6797, -214, -376.14844, -214, -395.79688, -194.35156, -390.6797, -182, -376.14844, -182, -395.79688, -162.35156, -390.6797, -150, -376.14844, -150, -395.79688, -130.35156, -390.6797, -118, -376.14844, -118, -395.79688, -98.35156, -390.6797, -86, -376.14844, -86, -395.79688, -66.35156, -390.6797, -54, -376.14844, -54, -395.79688, -34.351563, -390.6797, -22, -376.14844, -22, -395.79688, -2.3515625, -390.6797, 10, -376.14844, 10, -395.79688, 29.648438, -390.6797, 42, -376.14844, 42, -395.79688, 61.648438, -390.6797, 74, -376.14844, 74, -395.79688, 93.64844, -390.6797, 106, -376.14844, 106, -395.79688, 125.64844, -390.6797, 138, -376.14844, 138, -395.79688, 157.64844, -390.6797, 170, -376.14844, 170, -395.79688, 189.64844, -390.6797, 202, -376.14844, 202, -395.79688, 221.64844, -390.6797, 234, -376.14844, 234, -395.79688, 253.64844, -390.6797, 266, -376.14844, 266, -395.79688, 285.64844, -390.6797, 298, -376.14844, 298, -395.79688, 317.64844, -390.6797, 330, -376.14844, 330, -395.79688, 349.64844, -390.6797, 362, -376.14844, 362, -395.79688, 381.64844, 2100.1797, -54, 2115.4531, 118, 2102, 118, 854, 1238, 854, 1352, -461.03906, 1309.3203, 310, 1130, 361.9922, -454.95313, 438, -455.3125, 438, 426, 362.0078, -438, 470, 426, 470, 458, 438, 534, 502, 458, 502, 490, 1194, 458, 1194, 426, 1354, 426, 1494, 502, 1354, 266, 1494, 266, 1494, 426, 1563.8594, 458, 1654, 458, 1654, 630, 1622, 630, 1578, 534, 1622, 682, 1654, 682, 1654, 714, 1578, 758, 1930, 714, 1930, 682, 1962, 682, 2026, 138, 2026, -54, 2102, 310, 2070, 310, 2070, 1206, 1930, 1206, 1930, 790, 1578, 790, 1546, 758, 1546, 618, 1578, 618, 1546, 534, 1546, 502, 1494, 534, 868.1406, 490, 490, 1130, 490, 1098, 1046, 1098, 1046, 1130, 1110, 1130, 310, 438, 310, 470, -394, 470, -390.6797, 394, -390.6797, 1098, 310, 1098, 886, 1238, 362, 394, 362, -438, 1962, 164.14063, 1988.1406, 138, 1531.8594, 426, 676.1406, 490, 708.1406, 458, 795.8594, 458, 827.8594, 490, 900.1406, 458, -354.35156, -395.79688, -395.79688, -354.35156, 362, 438)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6), PackedInt32Array(7, 8, 9), PackedInt32Array(10, 11, 12), PackedInt32Array(13, 14, 15), PackedInt32Array(16, 17, 18), PackedInt32Array(19, 20, 21), PackedInt32Array(22, 23, 24), PackedInt32Array(25, 26, 27), PackedInt32Array(28, 29, 30), PackedInt32Array(31, 32, 33), PackedInt32Array(34, 35, 36), PackedInt32Array(37, 38, 39), PackedInt32Array(40, 41, 42), PackedInt32Array(43, 44, 45), PackedInt32Array(46, 47, 48), PackedInt32Array(49, 50, 51), PackedInt32Array(52, 53, 54), PackedInt32Array(55, 56, 57), PackedInt32Array(58, 59, 60), PackedInt32Array(61, 62, 63), PackedInt32Array(64, 65, 66, 67), PackedInt32Array(68, 69, 70), PackedInt32Array(71, 72, 73), PackedInt32Array(74, 75, 76), PackedInt32Array(77, 78, 79), PackedInt32Array(80, 81, 82), PackedInt32Array(83, 84, 85), PackedInt32Array(86, 87, 88), PackedInt32Array(89, 90, 91), PackedInt32Array(92, 93, 94), PackedInt32Array(95, 96, 97), PackedInt32Array(98, 99, 100), PackedInt32Array(101, 102, 103), PackedInt32Array(104, 105, 106), PackedInt32Array(107, 108, 109), PackedInt32Array(110, 111, 112), PackedInt32Array(113, 114, 115), PackedInt32Array(116, 117, 118), PackedInt32Array(119, 120, 121), PackedInt32Array(122, 123, 124), PackedInt32Array(125, 126, 127), PackedInt32Array(128, 129, 130), PackedInt32Array(131, 132, 133), PackedInt32Array(134, 135, 136), PackedInt32Array(137, 138, 139), PackedInt32Array(140, 141, 142), PackedInt32Array(143, 144, 145), PackedInt32Array(146, 147, 148), PackedInt32Array(2, 149, 150, 151, 152), PackedInt32Array(153, 154, 155, 156), PackedInt32Array(155, 157, 158, 159), PackedInt32Array(158, 160, 161, 159), PackedInt32Array(162, 163, 164, 165), PackedInt32Array(164, 166, 167, 168), PackedInt32Array(169, 170, 171, 172, 173), PackedInt32Array(174, 175, 176, 177), PackedInt32Array(178, 179, 180), PackedInt32Array(181, 182, 146, 148, 183, 184), PackedInt32Array(184, 185, 186, 180), PackedInt32Array(178, 187, 188, 177, 176), PackedInt32Array(174, 177, 189, 190, 191, 172), PackedInt32Array(173, 192, 193, 169), PackedInt32Array(162, 165, 194, 159, 195), PackedInt32Array(196, 197, 198, 199), PackedInt32Array(199, 200, 0), PackedInt32Array(201, 202, 203, 204), PackedInt32Array(205, 206, 152, 151), PackedInt32Array(1, 207, 149, 2), PackedInt32Array(208, 209, 156, 155, 159), PackedInt32Array(210, 211, 181, 184, 180), PackedInt32Array(180, 186, 187), PackedInt32Array(178, 180, 187), PackedInt32Array(172, 191, 173), PackedInt32Array(212, 169, 193, 165, 168), PackedInt32Array(164, 168, 165), PackedInt32Array(63, 64, 67, 68), PackedInt32Array(4, 6, 61, 63, 68, 71), PackedInt32Array(196, 199, 0), PackedInt32Array(213, 214, 215, 216), PackedInt32Array(195, 217, 162), PackedInt32Array(60, 205, 151), PackedInt32Array(60, 151, 4, 57), PackedInt32Array(216, 195, 159), PackedInt32Array(213, 216, 159), PackedInt32Array(161, 213, 159), PackedInt32Array(9, 10, 12), PackedInt32Array(12, 13, 15), PackedInt32Array(15, 16, 18), PackedInt32Array(18, 19, 21), PackedInt32Array(21, 22, 24), PackedInt32Array(24, 25, 27), PackedInt32Array(27, 28, 30), PackedInt32Array(30, 31, 33), PackedInt32Array(33, 34, 36), PackedInt32Array(36, 37, 39), PackedInt32Array(39, 40, 42), PackedInt32Array(42, 43, 45), PackedInt32Array(45, 46, 48), PackedInt32Array(48, 49, 51), PackedInt32Array(51, 52, 54), PackedInt32Array(54, 55, 57), PackedInt32Array(57, 58, 60), PackedInt32Array(54, 57, 4), PackedInt32Array(51, 54, 4), PackedInt32Array(48, 51, 4), PackedInt32Array(45, 48, 4), PackedInt32Array(42, 45, 4), PackedInt32Array(39, 42, 4), PackedInt32Array(36, 39, 4), PackedInt32Array(33, 36, 4), PackedInt32Array(30, 33, 4), PackedInt32Array(27, 30, 4), PackedInt32Array(24, 27, 4), PackedInt32Array(21, 24, 4), PackedInt32Array(18, 21, 4), PackedInt32Array(15, 18, 4), PackedInt32Array(12, 15, 4), PackedInt32Array(9, 12, 4), PackedInt32Array(203, 7, 9, 4, 145), PackedInt32Array(68, 70, 71), PackedInt32Array(71, 73, 74), PackedInt32Array(4, 71, 74), PackedInt32Array(4, 74, 76, 218), PackedInt32Array(4, 218, 219), PackedInt32Array(219, 77, 79, 4), PackedInt32Array(79, 80, 82, 4), PackedInt32Array(82, 83, 85, 4), PackedInt32Array(85, 86, 88), PackedInt32Array(88, 89, 91), PackedInt32Array(91, 92, 94), PackedInt32Array(94, 95, 97), PackedInt32Array(97, 98, 100), PackedInt32Array(100, 101, 103), PackedInt32Array(103, 104, 106), PackedInt32Array(106, 107, 109), PackedInt32Array(109, 110, 112), PackedInt32Array(112, 113, 115), PackedInt32Array(115, 116, 118), PackedInt32Array(118, 119, 121), PackedInt32Array(121, 122, 124), PackedInt32Array(124, 125, 127), PackedInt32Array(127, 128, 130), PackedInt32Array(130, 131, 133), PackedInt32Array(133, 134, 136), PackedInt32Array(136, 137, 139), PackedInt32Array(139, 140, 142), PackedInt32Array(142, 143, 145), PackedInt32Array(208, 159, 3, 220), PackedInt32Array(4, 85, 88), PackedInt32Array(4, 88, 91), PackedInt32Array(4, 91, 94), PackedInt32Array(4, 94, 97), PackedInt32Array(4, 97, 100), PackedInt32Array(4, 100, 103), PackedInt32Array(4, 103, 106), PackedInt32Array(4, 106, 109), PackedInt32Array(4, 109, 112), PackedInt32Array(4, 112, 115), PackedInt32Array(4, 115, 118), PackedInt32Array(4, 118, 121), PackedInt32Array(4, 121, 124), PackedInt32Array(3, 196, 0), PackedInt32Array(3, 2, 220), PackedInt32Array(208, 220, 201, 204), PackedInt32Array(145, 204, 203), PackedInt32Array(142, 145, 4), PackedInt32Array(139, 142, 4), PackedInt32Array(136, 139, 4), PackedInt32Array(133, 136, 4), PackedInt32Array(130, 133, 4), PackedInt32Array(127, 130, 4), PackedInt32Array(127, 4, 124)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-480, -461, -471, 1319, 2240, 1407, 2073, -473)])
+parsed_collision_mask = 4294967025
+source_geometry_mode = 1
+source_geometry_group_name = &"navigation"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md8ho"]
+size = Vector2(56, 139)
+
+[sub_resource type="Animation" id="Animation_4in3m"]
+resource_name = "BodyEntered"
+length = 9.95
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../RpgMove:PhysicsEnabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 6.9333334, 7.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../RpgMove/Camera2D:offset")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 2.8, 7.074413, 9.464972),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 445.65), Vector2(0, 445.65), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_o44qr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../RpgMove:PhysicsEnabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../RpgMove/Camera2D:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gv2wg"]
+_data = {
+&"BodyEntered": SubResource("Animation_4in3m"),
+&"RESET": SubResource("Animation_o44qr")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
+size = Vector2(214.5, 5046)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gv2wg"]
+size = Vector2(5010.25, 207)
+
+[node name="BaseExploration" type="Node2D" unique_id=1339665971]
+
+[node name="EditorBg" type="Sprite2D" parent="." unique_id=1606340021]
+visible = false
+top_level = true
+z_index = -5
+position = Vector2(1503.0791, 1524.2603)
+scale = Vector2(181.43503, 181.27312)
+texture = SubResource("GradientTexture2D_gj0p3")
+script = ExtResource("1_p45lk")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=993504817]
+layer = -1
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="CanvasLayer2" unique_id=409419490]
+material = SubResource("ShaderMaterial_sw3el")
+position = Vector2(573, 302)
+scale = Vector2(3.9020832, 3.9020836)
+sprite_frames = SubResource("SpriteFrames_md8ho")
+autoplay = "default"
+frame_progress = 0.0037875571
+script = ExtResource("4_w26cg")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=963829042]
+offset_left = -500.0
+offset_top = -613.0
+offset_right = 2370.0
+offset_bottom = 1312.0
+color = Color(0, 0, 0, 0.5294118)
+metadata/_edit_use_anchors_ = true
+
+[node name="IntroBgAnim" type="AnimationPlayer" parent="CanvasLayer2" unique_id=2119509932]
+root_node = NodePath("../../TileMapLayer")
+libraries/ = SubResource("AnimationLibrary_ygp2c")
+autoplay = &"Initial"
+
+[node name="ChaseRect" type="ColorRect" parent="CanvasLayer2" unique_id=1018089537]
+visible = false
+offset_left = -295.99994
+offset_top = -124.00003
+offset_right = 1640.0
+offset_bottom = 715.0
+color = Color(0.47088563, 0, 0.2133795, 0.4392157)
+
+[node name="Sprite2D2" type="AnimatedSprite2D" parent="CanvasLayer2" unique_id=1036723709]
+material = SubResource("ShaderMaterial_dbdgl")
+position = Vector2(440, 447.99997)
+scale = Vector2(3.5378468, 2.5704863)
+sprite_frames = SubResource("SpriteFrames_md8ho")
+autoplay = "default"
+frame_progress = 0.0037875571
+script = ExtResource("4_w26cg")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1839883761 groups=["navigation"]]
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAHAMv/AgAAAAAAAAAHAMz/AgAAAAEAAAAIAMv/AgABAAAAAAAIAMz/AgABAAEAAAAJAMv/AgACAAAAAAAJAMz/AgACAAEAAAAPAMv/AgAAAAAAAAAPAMz/AgAAAAEAAAAQAMv/AgABAAAAAAAQAMz/AgABAAEAAAARAMv/AgACAAAAAAARAMz/AgACAAEAAAAHANP/AgAAAAEAAAAIANP/AgABAAEAAAAJANP/AgACAAEAAAAHANL/AgAAAAEAAAAIANL/AgABAAEAAAAJANL/AgACAAEAAAAHANH/AgAAAAEAAAAIANH/AgABAAEAAAAJANH/AgACAAEAAAAHAND/AgAAAAEAAAAIAND/AgABAAEAAAAJAND/AgACAAEAAAAHAM//AgAAAAEAAAAIAM//AgABAAEAAAAJAM//AgACAAEAAAAHAM7/AgAAAAEAAAAIAM7/AgABAAEAAAAJAM7/AgACAAEAAAAHAM3/AgAAAAEAAAAIAM3/AgABAAEAAAAJAM3/AgACAAEAAAAPANP/AgAAAAEAAAAQANP/AgABAAEAAAARANP/AgACAAEAAAAPANL/AgAAAAEAAAAQANL/AgABAAEAAAARANL/AgACAAEAAAAPANH/AgAAAAEAAAAQANH/AgABAAEAAAARANH/AgACAAEAAAAPAND/AgAAAAEAAAAQAND/AgABAAEAAAARAND/AgACAAEAAAAPAM//AgAAAAEAAAAQAM//AgABAAEAAAARAM//AgACAAEAAAAPAM7/AgAAAAEAAAAQAM7/AgABAAEAAAARAM7/AgACAAEAAAAPAM3/AgAAAAEAAAAQAM3/AgABAAEAAAARAM3/AgACAAEAAAAKAMv/AgAAAAAAAAAKAMz/AgAAAAEAAAAKAM3/AgAAAAIAAAALAMv/AgABAAAAAAALAMz/AgABAAEAAAALAM3/AgABAAIAAAAMAMv/AgABAAAAAAAMAMz/AgABAAEAAAAMAM3/AgABAAIAAAANAMv/AgABAAAAAAANAMz/AgABAAEAAAANAM3/AgABAAIAAAAOAMv/AgACAAAAAAAOAMz/AgACAAEAAAAOAM3/AgACAAIAAAAHANX/AgAAAAEAAAAHANb/AgAAAAEAAAAIANX/AgABAAEAAAAIANb/AgABAAEAAAAJANX/AgACAAEAAAAJANb/AgACAAEAAAAPANX/AgAAAAEAAAAPANb/AgAAAAEAAAAQANX/AgABAAEAAAAQANb/AgABAAEAAAARANX/AgACAAEAAAARANb/AgACAAEAAAAHANf/AgAAAAIAAAAIANf/AgABAAIAAAAJANf/AgACAAIAAAAPANf/AgAAAAIAAAAQANf/AgABAAIAAAARANf/AgACAAIAAAAHANT/AgAAAAEAAAAIANT/AgABAAEAAAAJANT/AgACAAEAAAAPANT/AgAAAAEAAAAQANT/AgABAAEAAAARANT/AgACAAEAAAA=")
+tile_set = ExtResource("6_lylnh")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="TileMapLayer" unique_id=2017440942 groups=["navigation"]]
+material = SubResource("ShaderMaterial_8jfd5")
+tile_set = ExtResource("6_lylnh")
+
+[node name="DialogArea" parent="." unique_id=1589335171 instance=ExtResource("8_ux47b")]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(403, -1358)
+collision_layer = 2
+collision_mask = 2
+DialogicAction = ExtResource("9_hfjg8")
+
+[node name="PlayerOrdering" type="Node2D" parent="DialogArea" unique_id=128871605]
+y_sort_enabled = true
+position = Vector2(0, 11)
+script = ExtResource("10_hb4m6")
+
+[node name="Sprite2D" type="Sprite2D" parent="DialogArea" unique_id=1681744025]
+material = ExtResource("11_aesxh")
+position = Vector2(0, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("12_axod6")
+
+[node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("13_1xpdk")]
+y_sort_enabled = true
+position = Vector2(400, -1312)
+collision_layer = 2
+PlayAmbiance = "memory_ambiance"
+
+[node name="Camera2D" type="Camera2D" parent="RpgMove" unique_id=2107735432]
+zoom = Vector2(1.47, 1.47)
+limit_left = -4528
+limit_top = -2805
+limit_right = 5646
+limit_bottom = 3584
+script = ExtResource("14_vcde8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=65450901]
+visible = false
+z_index = -10
+offset_left = -51.0
+offset_top = -302.0
+offset_right = 1299.0
+offset_bottom = 993.0
+color = Color(0.24571776, 0.17197892, 0.3915035, 1)
+
+[node name="InGameUi" parent="." unique_id=389918137 instance=ExtResource("16_nra8j")]
+
+[node name="EnemyBattle" parent="." unique_id=30977985 node_paths=PackedStringArray("ChaseRect") instance=ExtResource("17_6qq4f")]
+z_index = 1
+position = Vector2(1997, 1095)
+MaxSpeed = 570.0
+Acc = 800.0
+InitialSpeed = 0.0
+MaxDistancePlayer = 1000.0
+ReloadPathTime = 0.3
+DetectDirection = 2
+DragMovement = true
+ChaseRect = NodePath("../CanvasLayer2/ChaseRect")
+PlayerZoomMult = 1.0
+TimeShowAttackSign = 2.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1182703649]
+
+[node name="Transition" parent="CanvasLayer" unique_id=1308687969 instance=ExtResource("18_j0mw6")]
+self_modulate = Color(1, 1, 1, 0)
+AutoPlayAnim = "fade_out_overworld"
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1711575113]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_md8ho")
+
+[node name="AreaAnimationPlayer" type="Area2D" parent="." unique_id=586929959 node_paths=PackedStringArray("AnimPlayer")]
+position = Vector2(1272, 493)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_pywye")
+AnimPlayer = NodePath("AnimPlayer")
+OnlyOnce = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaAnimationPlayer" unique_id=1243885876]
+shape = SubResource("RectangleShape2D_md8ho")
+
+[node name="AnimPlayer" type="AnimationPlayer" parent="AreaAnimationPlayer" unique_id=1003427041]
+libraries/ = SubResource("AnimationLibrary_gv2wg")
+
+[node name="OverflowArea" type="Area2D" parent="." unique_id=857426628 node_paths=PackedStringArray("TpMarker", "AllEntrances")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("20_w8uo6")
+TpMarker = NodePath("TpMarker")
+AllEntrances = NodePath("../EntrancesTileset")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OverflowArea" unique_id=1883946988]
+position = Vector2(-900, -4)
+shape = SubResource("RectangleShape2D_sw3el")
+debug_color = Color(0.9411765, 0, 0.60784316, 0.1882353)
+
+[node name="TpMarker" type="Marker2D" parent="OverflowArea" unique_id=618330551]
+position = Vector2(3345, -4)
+
+[node name="OverflowArea3" type="Area2D" parent="." unique_id=1693770618 node_paths=PackedStringArray("TpMarker", "AllEntrances", "HideEntrance")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("20_w8uo6")
+TpMarker = NodePath("TpMarker")
+AllEntrances = NodePath("../EntrancesTileset")
+HideEntrance = NodePath("../BlockDown")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OverflowArea3" unique_id=440829272]
+position = Vector2(1197, -1877)
+shape = SubResource("RectangleShape2D_gv2wg")
+debug_color = Color(0.9411765, 0, 0.60784316, 0.1882353)
+
+[node name="TpMarker" type="Marker2D" parent="OverflowArea3" unique_id=808230515]
+position = Vector2(-51, 1752)
+
+[node name="OverflowArea4" type="Area2D" parent="." unique_id=578237089 node_paths=PackedStringArray("TpMarker", "AllEntrances")]
+position = Vector2(37, 3894)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("20_w8uo6")
+TpMarker = NodePath("TpMarker")
+AllEntrances = NodePath("../EntrancesTileset")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OverflowArea4" unique_id=1603963706]
+position = Vector2(1184, -1798)
+shape = SubResource("RectangleShape2D_gv2wg")
+debug_color = Color(0.9411765, 0, 0.60784316, 0.1882353)
+
+[node name="TpMarker" type="Marker2D" parent="OverflowArea4" unique_id=1370811497]
+position = Vector2(366, -5634)
+
+[node name="OverflowArea2" type="Area2D" parent="." unique_id=1762008233 node_paths=PackedStringArray("TpMarker", "AllEntrances")]
+position = Vector2(37, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("20_w8uo6")
+TpMarker = NodePath("TpMarker")
+AllEntrances = NodePath("../EntrancesTileset")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OverflowArea2" unique_id=686904118]
+position = Vector2(3576, 112)
+shape = SubResource("RectangleShape2D_sw3el")
+debug_color = Color(0.9411765, 0, 0.60784316, 0.1882353)
+
+[node name="TpMarker" type="Marker2D" parent="OverflowArea2" unique_id=2077968774]
+position = Vector2(-1120, 450)
+
+[node name="DialogArea3" parent="." unique_id=1363165864 instance=ExtResource("8_ux47b")]
+y_sort_enabled = true
+position = Vector2(1197, 1004)
+collision_layer = 2
+collision_mask = 2
+
+[node name="PlayerOrdering" type="Node2D" parent="DialogArea3" unique_id=1389132159]
+y_sort_enabled = true
+position = Vector2(0, -2)
+script = ExtResource("10_hb4m6")
+
+[node name="DoorAction" type="Node2D" parent="DialogArea3" unique_id=18816017]
+script = ExtResource("21_gonrt")
+NextSceneString = "res://assets/scenes/base_exploration1.tscn"
+
+[node name="Sprite2D" type="Sprite2D" parent="DialogArea3" unique_id=1097128000]
+position = Vector2(0, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("22_2frgw")
+
+[node name="BlockDown" type="TileMapLayer" parent="." unique_id=406082862 groups=["navigation"]]
+material = SubResource("ShaderMaterial_8jfd5")
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAALABkAAgABAAAAAAALABoAAgABAAEAAAALABsAAgABAAEAAAALABwAAgABAAEAAAALAB0AAgABAAEAAAALAB4AAgAIAAEAAAALAB8AAgAIAAEAAAALACAAAgAIAAEAAAALACEAAgAIAAEAAAALACIAAgABAAEAAAALACMAAgABAAEAAAALACQAAgABAAEAAAALACUAAgABAAEAAAALACYAAgABAAEAAAALACcAAgABAAEAAAALACgAAgABAAEAAAALACkAAgABAAEAAAALACoAAgABAAEAAAALACsAAgABAAEAAAALACwAAgABAAEAAAALAC0AAgABAAEAAAALAC4AAgABAAEAAAALAC8AAgABAAEAAAALADAAAgABAAEAAAAMABkAAgABAAAAAAAMABoAAgABAAEAAAAMABsAAgABAAEAAAAMABwAAgABAAEAAAAMAB0AAgABAAEAAAAMAB4AAgAIAAEAAAAMAB8AAgAIAAEAAAAMACAAAgAIAAEAAAAMACEAAgAIAAEAAAAMACIAAgABAAEAAAAMACMAAgABAAEAAAAMACQAAgABAAEAAAAMACUAAgABAAEAAAAMACYAAgABAAEAAAAMACcAAgABAAEAAAAMACgAAgABAAEAAAAMACkAAgABAAEAAAAMACoAAgABAAEAAAAMACsAAgABAAEAAAAMACwAAgABAAEAAAAMAC0AAgABAAEAAAAMAC4AAgABAAEAAAAMAC8AAgABAAEAAAAMADAAAgABAAEAAAANABkAAgABAAAAAAANABoAAgABAAEAAAANABsAAgABAAEAAAANABwAAgABAAEAAAANAB0AAgABAAEAAAANAB4AAgAIAAEAAAANAB8AAgAIAAEAAAANACAAAgAIAAEAAAANACEAAgAIAAEAAAANACIAAgABAAEAAAANACMAAgABAAEAAAANACQAAgABAAEAAAANACUAAgABAAEAAAANACYAAgABAAEAAAANACcAAgABAAEAAAANACgAAgABAAEAAAANACkAAgABAAEAAAANACoAAgABAAEAAAANACsAAgABAAEAAAANACwAAgABAAEAAAANAC0AAgABAAEAAAANAC4AAgABAAEAAAANAC8AAgABAAEAAAANADAAAgABAAEAAAAIABgAAgABAAEAAAAIABkAAgABAAEAAAAIABoAAgABAAEAAAAIACEAAgABAAEAAAAIACIAAgABAAEAAAAIACMAAgABAAEAAAAIACQAAgABAAEAAAAIACUAAgABAAEAAAAIACYAAgABAAEAAAAIACcAAgABAAEAAAAIACgAAgABAAEAAAAIACkAAgABAAEAAAAIACoAAgABAAEAAAAIACsAAgABAAEAAAAIACwAAgABAAEAAAAIAC0AAgABAAEAAAAIAC4AAgABAAEAAAAIAC8AAgABAAEAAAAIADAAAgABAAEAAAAJABkAAgABAAEAAAAJABoAAgABAAEAAAAJABsAAgABAAEAAAAJABwAAgABAAEAAAAJAB0AAgABAAEAAAAJAB4AAgABAAEAAAAJAB8AAgABAAEAAAAJACAAAgABAAEAAAAJACEAAgABAAEAAAAJACIAAgABAAEAAAAJACMAAgABAAEAAAAJACQAAgABAAEAAAAJACUAAgABAAEAAAAJACYAAgABAAEAAAAJACcAAgABAAEAAAAJACgAAgABAAEAAAAJACkAAgABAAEAAAAJACoAAgABAAEAAAAJACsAAgABAAEAAAAJACwAAgABAAEAAAAJAC0AAgABAAEAAAAJAC4AAgABAAEAAAAJAC8AAgABAAEAAAAJADAAAgABAAEAAAAKABkAAgABAAEAAAAKABoAAgABAAEAAAAKABsAAgABAAEAAAAKABwAAgABAAEAAAAKAB0AAgABAAEAAAAKAB4AAgABAAEAAAAKAB8AAgABAAEAAAAKACAAAgABAAEAAAAKACEAAgABAAEAAAAKACIAAgABAAEAAAAKACMAAgABAAEAAAAKACQAAgABAAEAAAAKACUAAgABAAEAAAAKACYAAgABAAEAAAAKACcAAgABAAEAAAAKACgAAgABAAEAAAAKACkAAgABAAEAAAAKACoAAgABAAEAAAAKACsAAgABAAEAAAAKACwAAgABAAEAAAAKAC0AAgABAAEAAAAKAC4AAgABAAEAAAAKAC8AAgABAAEAAAAKADAAAgABAAEAAAAJABgAAgABAAEAAAAKABgAAgABAAEAAAAOABkAAgABAAEAAAAOABoAAgABAAEAAAAOABsAAgABAAEAAAAOABwAAgABAAEAAAAOAB0AAgABAAEAAAAOAB4AAgABAAEAAAAOAB8AAgABAAEAAAAOACAAAgABAAEAAAAOACEAAgABAAEAAAAOACIAAgABAAEAAAAOACMAAgABAAEAAAAOACQAAgABAAEAAAAOACUAAgABAAEAAAAOACYAAgABAAEAAAAOACcAAgABAAEAAAAOACgAAgABAAEAAAAOACkAAgABAAEAAAAOACoAAgABAAEAAAAOACsAAgABAAEAAAAOACwAAgABAAEAAAAOAC0AAgABAAEAAAAOAC4AAgABAAEAAAAOAC8AAgABAAEAAAAOADAAAgABAAEAAAAPABgAAgABAAEAAAAPABkAAgABAAEAAAAPABoAAgABAAEAAAAPABsAAgABAAEAAAAPABwAAgABAAEAAAAPAB0AAgABAAEAAAAPAB4AAgABAAEAAAAPAB8AAgABAAEAAAAPACAAAgABAAEAAAAPACEAAgABAAEAAAAPACIAAgABAAEAAAAPACMAAgABAAEAAAAPACQAAgABAAEAAAAPACUAAgABAAEAAAAPACYAAgABAAEAAAAPACcAAgABAAEAAAAPACgAAgABAAEAAAAPACkAAgABAAEAAAAPACoAAgABAAEAAAAPACsAAgABAAEAAAAPACwAAgABAAEAAAAPAC0AAgABAAEAAAAPAC4AAgABAAEAAAAPAC8AAgABAAEAAAAPADAAAgABAAEAAAAQABgAAgABAAEAAAAQABkAAgABAAEAAAAQACEAAgABAAEAAAAQACIAAgABAAEAAAAQACMAAgABAAEAAAAQACQAAgABAAEAAAAQACUAAgABAAEAAAAQACYAAgABAAEAAAAQACcAAgABAAEAAAAQACgAAgABAAEAAAAQACkAAgABAAEAAAAQACoAAgABAAEAAAAQACsAAgABAAEAAAAQACwAAgABAAEAAAAQAC0AAgABAAEAAAAQAC4AAgABAAEAAAAQAC8AAgABAAEAAAAQADAAAgABAAEAAAARABgAAgABAAEAAAARABkAAgABAAEAAAARACEAAgABAAEAAAARACIAAgABAAEAAAARACMAAgABAAEAAAARACQAAgABAAEAAAARACUAAgABAAEAAAARACYAAgABAAEAAAARACcAAgABAAEAAAARACgAAgABAAEAAAARACkAAgABAAEAAAARACoAAgABAAEAAAARACsAAgABAAEAAAARACwAAgABAAEAAAARAC0AAgABAAEAAAARAC4AAgABAAEAAAARAC8AAgABAAEAAAARADAAAgABAAEAAAASACEAAgABAAEAAAASACIAAgABAAEAAAASACMAAgABAAEAAAASACQAAgABAAEAAAASACUAAgABAAEAAAASACYAAgABAAEAAAASACcAAgABAAEAAAASACgAAgABAAEAAAASACkAAgABAAEAAAASACoAAgABAAEAAAASACsAAgABAAEAAAASACwAAgABAAEAAAASAC0AAgABAAEAAAASAC4AAgABAAEAAAASAC8AAgABAAEAAAASADAAAgABAAEAAAATACEAAgABAAEAAAATACIAAgABAAEAAAATACMAAgABAAEAAAATACQAAgABAAEAAAATACUAAgABAAEAAAATACYAAgABAAEAAAATACcAAgABAAEAAAATACgAAgABAAEAAAATACkAAgABAAEAAAATACoAAgABAAEAAAATACsAAgABAAEAAAATACwAAgABAAEAAAATAC0AAgABAAEAAAATAC4AAgABAAEAAAATAC8AAgABAAEAAAATADAAAgABAAEAAAAOABgAAgABAAEAAAAQABoAAgAIAAEAAAAQABsAAgAIAAEAAAARABoAAgAIAAEAAAARABsAAgAIAAEAAAA=")
+enabled = false
+tile_set = ExtResource("6_lylnh")
+
+[node name="EntrancesTileset" type="Node2D" parent="." unique_id=570798376]
+scale = Vector2(2, 2)
+
+[connection signal="body_entered" from="DialogArea" to="DialogArea" method="_on_body_entered"]
+[connection signal="body_exited" from="DialogArea" to="DialogArea" method="_on_body_exited"]
+[connection signal="body_entered" from="AreaAnimationPlayer" to="AreaAnimationPlayer" method="_on_body_entered"]
+[connection signal="body_entered" from="OverflowArea" to="OverflowArea" method="_on_body_entered"]
+[connection signal="body_entered" from="OverflowArea3" to="OverflowArea3" method="_on_body_entered"]
+[connection signal="body_entered" from="OverflowArea4" to="OverflowArea4" method="_on_body_entered"]
+[connection signal="body_entered" from="OverflowArea2" to="OverflowArea2" method="_on_body_entered"]
+[connection signal="OnInteracted" from="DialogArea3" to="DialogArea3/DoorAction" method="_on_dialog_area_on_interacted"]
+[connection signal="body_entered" from="DialogArea3" to="DialogArea3" method="_on_body_entered"]
+[connection signal="body_exited" from="DialogArea3" to="DialogArea3" method="_on_body_exited"]

@@ -167,3 +167,4 @@ func on_death() -> void:
 	BulletPattern.death_screen_bullets()
 	await get_tree().create_timer(.3).timeout
 	BattleSystem.trigger_death_screen()
+	GlobalPlayer.reset_life()

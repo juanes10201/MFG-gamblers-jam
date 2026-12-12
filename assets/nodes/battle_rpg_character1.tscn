@@ -117,7 +117,7 @@ wait_time = 0.5
 one_shot = true
 
 [node name="HitPlayerCooldown" type="Timer" parent="." unique_id=1109179014]
-wait_time = 0.6
+wait_time = 0.8
 one_shot = true
 
 [node name="Trail2D" type="Node2D" parent="." unique_id=1394217941 node_paths=PackedStringArray("InitialTrail", "MainSprite")]

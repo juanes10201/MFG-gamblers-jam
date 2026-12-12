@@ -16,7 +16,11 @@ var PossibleEnemyEncounters : Dictionary[String, Dictionary] = {
 }
 
 var CurrentEnemyEncounterPath : String = "res://assets/scenes/EnemyEncounters/base_enemie_encounter.tscn"
+var CurrentAttackPattern : Array = []
 
 func start_fight(EnemyId : int, Encounter : String) -> void:
 	var _dic_encounter : Dictionary = PossibleEnemyEncounters[Encounter]
-	Global.start_fight(EnemyId, _dic_encounter["Path"])
+	GlobalBattleSystem.CurrentEnemyEncounterPath = _dic_encounter["Path"]
+	print("PATTERNS: " +str(_dic_encounter["Patterns"]))
+	CurrentAttackPattern = _dic_encounter["Patterns"].duplicate()
+	Global.start_fight(EnemyId)

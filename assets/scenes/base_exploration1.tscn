@@ -2319,7 +2319,7 @@ navigation_polygon = SubResource("NavigationPolygon_md8ho")
 
 [node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("11_s4nn4")]
 y_sort_enabled = true
-position = Vector2(384, -120)
+position = Vector2(384, -112)
 collision_layer = 2
 PlayAmbiance = "memory_ambiance"
 

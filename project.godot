@@ -44,6 +44,7 @@ directories/dtl_directory={
 "in_battle_failed_escape": "res://assets/dialogic/timeline/InBattle/in_battle_failed_escape.dtl",
 "in_battle_item_select": "res://assets/dialogic/timeline/InBattle/in_battle_item_select.dtl",
 "in_battle_pray": "res://assets/dialogic/timeline/InBattle/in_battle_pray.dtl",
+"in_battle_pray_works": "res://assets/dialogic/timeline/InBattle/in_battle_pray_works.dtl",
 "in_battle_win_text": "res://assets/dialogic/timeline/InBattle/in_battle_win_text.dtl",
 "interact_broken_door": "res://assets/dialogic/timeline/Interact/interact_broken_door.dtl",
 "interact_first_sign": "res://assets/dialogic/timeline/Interact/interact_first_sign.dtl",

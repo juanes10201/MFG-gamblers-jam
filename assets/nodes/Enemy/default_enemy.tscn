@@ -112,6 +112,7 @@ collision_mask = 0
 script = ExtResource("1_c4grc")
 Name = "BROKEN"
 MoveAttackReference = NodePath("MoveAttackReference")
+DamagedModulate = Color(0.86981285, 0.8459526, 0.8874637, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=566276907]
 shape = SubResource("RectangleShape2D_sw3el")

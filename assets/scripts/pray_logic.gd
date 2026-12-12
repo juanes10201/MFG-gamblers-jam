@@ -6,6 +6,8 @@ extends Node2D
 
 @export var ItemSelectUi : Control
 
+@export var PrayNode : Control
+
 #func _ready() -> void:
 #	do_pray()
 
@@ -18,6 +20,12 @@ func dialog_ended() -> void:
 	BattleSystemNode.change_fight(false, false)
 
 func do_pray() -> void:
+	Global.TryToPray()
+
+func succesful_pray() -> void:
+	PrayNode.show_pray()
+
+func failed_pray() -> void:
 	Dialogic.start(PrayDialog)
 	Dialogic.timeline_ended.connect(dialog_ended)
 	BattleSystemNode.EnabledUi = false
@@ -63,3 +71,13 @@ func _selected_item_5() -> void:
 func _on_button_escape_button_up() -> void:
 	Global.TryToEscape()
 	BattleSystemNode.EnabledUi = false
+
+
+func _use_pray_item() -> void:
+	GlobalItemLogic.use_pray_item()
+	BattleSystemNode.EnabledUi = true
+	BattleSystemNode.change_fight(false, false)
+
+func _save_pray_item() -> void:
+	BattleSystemNode.EnabledUi = true
+	BattleSystemNode.change_fight(false, false)

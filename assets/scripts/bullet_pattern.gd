@@ -5,7 +5,7 @@ extends Node2D
 @export var AmountBullets : int = 20
 @export var TemplateBullet : Node2D 
 
-@export var BulletPatterns : Array[String]
+@export var BulletPatterns : Array
 @export var PatternAnims : AnimationPlayer
 
 var Enabled : bool = false
@@ -78,12 +78,14 @@ func _set_owner_recursive(node: Node, new_owner: Node) -> void:
 		_set_owner_recursive(child, new_owner)
 
 func _ready() -> void:
+	if(!GlobalBattleSystem.CurrentAttackPattern.is_empty()):
+		BulletPatterns = GlobalBattleSystem.CurrentAttackPattern.duplicate()
 	setup_bullets()
 	if(!Engine.is_editor_hint()):
 		TemplateBullet.queue_free()
 	stop_bullet_pattern()
 	for Bullet in Bullets.get_children():
-		Bullet.hide()
+		Bullet.visible = false if !Engine.is_editor_hint() else true
 	TemplateBullet.hide()
 
 func _process(delta: float) -> void:

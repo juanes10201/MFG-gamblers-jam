@@ -44,9 +44,8 @@ func load_json(path : String):
 	var parsed = JSON.parse_string(file.get_as_text())
 	return parsed
 
-func start_fight(encounter_id : int, enemies_path : String) -> void:
+func start_fight(encounter_id : int) -> void:
 	LastKilledEnemiesNames.append(encounter_id)
-	GlobalBattleSystem.CurrentEnemyEncounterPath = enemies_path
 	cache_overworld_scene_path()
 	change_to_scene(BattleScene)
 	
@@ -169,8 +168,7 @@ func restart_battle() -> void:
 
 const EscapeMinChance : int = 11
 const EscapeMaxChance : int = 5
-const EscapeAmountChances : int = 5
-@onready var EscapeChance = -1
+var EscapeChance = -1
 
 func EscapeBattle() -> void:
 	play_transition("fade_in_fight")
@@ -182,38 +180,50 @@ func IncrementEscapeChances() -> void:
 		EscapeChance = EscapeMinChance
 	else:
 		EscapeChance -= 1
-	clamp(EscapeChance, EscapeMinChance, EscapeMaxChance)
+	EscapeChance = clamp(EscapeChance, EscapeMinChance, EscapeMaxChance)
 
 func TryToEscape() -> void:
 	#Aca poner el sonido
 	await get_tree().create_timer(.7).timeout
-	var Chance : int = randf_range(1, EscapeChance)
+	var Chance : int = randi_range(1, EscapeChance)
 	print("Tried to Escape: ")
 	print("Actual Chances: 1/" + str(EscapeChance))
 	print("Your funny numer: " + str(Chance))
 	if(Chance == EscapeChance-1 && EscapeChance != -1):
-		EscapeChance = 0
+		EscapeChance = -1
 		EscapeBattle()
 	else:
 		IncrementEscapeChances()
 		get_group_node("PrayItemLogic").failed_escape()
 		print("Failed, but your chances now are: " + str(EscapeChance))
 
-const PrayMinChance : int = 11
-const PrayMaxChance : int = 5
-const PrayAmountChances : int = 5
+const PrayWorstOdds : int = 6
+const PrayBestOdds : int = 2
+const PrayLowLifeThreshold : int = 40
+const PrayLowLifeMult : float = 0.2
+
+var PrayChance : int = PrayWorstOdds
+
+func IncrementPrayChances() -> void:
+	PrayChance = clampi(PrayChance - 1, PrayBestOdds, PrayWorstOdds)
+
+func SuccesfulPray() -> void:
+	var _pray_node = get_group_node("PrayItemLogic")
+	if(_pray_node):
+		_pray_node.succesful_pray()
 
 func TryToPray() -> void:
-	#Aca poner el sonido
 	await get_tree().create_timer(.7).timeout
-	var Chance : int = randf_range(1, EscapeChance)
-	print("Tried to Escape: ")
-	print("Actual Chances: 1/" + str(EscapeChance))
-	print("Your funny numer: " + str(Chance))
-	if(Chance == EscapeChance-1 && EscapeChance != -1):
-		EscapeChance = 0
-		EscapeBattle()
+	var odds : int = PrayChance
+	if(GlobalPlayer.CurrentLife <= PrayLowLifeThreshold):
+		odds = maxi(1, roundi(odds * PrayLowLifeMult))
+	var roll : int = randi_range(1, odds)
+	print("Chances: 1/", odds, " | salió: ", roll)
+	if(roll == 1):
+		PrayChance = PrayWorstOdds
+		GlobalItemLogic.pray_worked()
+		SuccesfulPray()
 	else:
-		IncrementEscapeChances()
-		get_group_node("PrayItemLogic").failed_escape()
-		print("Failed, but your chances now are: " + str(EscapeChance))
+		IncrementPrayChances()
+		get_group_node("PrayItemLogic").failed_pray()
+		print("Falló, ahora 1/", PrayChance)
