@@ -42,6 +42,16 @@ var AmountKilledEnemies : int = 0
 @onready var CurrentEnemieWave : int = GlobalBattleSystem.LastWavePlayer
 var EnemieWaveAmount : int = 1
 
+var DoingCutscene : bool = false
+
+@export var MultValues : int = 1
+
+var FinalBoss : bool = false
+
+func play_anim_end(key : String) -> void:
+	if($AnimEndCutscene):
+		$AnimEndCutscene.play(key)
+
 func load_enemie(path : String) -> void:
 	EnemiesNode = load(path).instantiate()
 	add_child(EnemiesNode)
@@ -147,7 +157,7 @@ func reload_tooltip_text() -> void:
 
 func change_select(force : bool = false) -> void:
 	if($TutorialText): $TutorialText.hide()
-	EnabledUi = true
+	if(!DoingCutscene): EnabledUi = true
 	Player.HitPlayerCooldown.start()
 	Player.PlayerSprite.flip_h = false
 	BattleTimer.stop()

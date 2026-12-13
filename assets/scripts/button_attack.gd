@@ -20,7 +20,6 @@ const MaxCharMakeSmaller = 25
 func _process(delta: float) -> void:
 	focus_mode = Control.FOCUS_NONE
 	if(InnerText):
-		print(MaxCharMakeSmaller)
 		if(InnerText.text.length() > MaxCharMakeSmaller &&
 		InnerText.get_theme_font_size("normal_font_size") != SmallerTextSize):
 			InnerText.add_theme_font_size_override("normal_font_size", SmallerTextSize)

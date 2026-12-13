@@ -42,6 +42,7 @@
 [ext_resource type="Resource" uid="uid://d3hdsooxw0gvj" path="res://assets/dialogic/timeline/InBattle/in_battle_failed_escape.dtl" id="35_mqdwj"]
 [ext_resource type="Texture2D" uid="uid://gcg4sloamepb" path="res://assets/sprites/battle_sprites/bullets/eye.png" id="37_ja1y6"]
 [ext_resource type="Shader" uid="uid://dafk0hruij5ku" path="res://assets/shaders/CrtShader.gdshader" id="41_ie7fx"]
+[ext_resource type="Gradient" uid="uid://b0nigd740e3ws" path="res://assets/resources/gradient_attack_player.tres" id="43_ljtop"]
 
 [sub_resource type="Gradient" id="Gradient_05lx2"]
 interpolation_mode = 1
@@ -6062,6 +6063,18 @@ tracks/8/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("RpgCharacter/TrailChangeSize:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.8333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 2.16), Vector2(0, 2.16)]
+}
 
 [sub_resource type="Animation" id="Animation_od2an"]
 length = 0.001
@@ -6184,6 +6197,18 @@ tracks/9/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("RpgCharacter/TrailChangeSize:position")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 2.16)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jjawt"]
@@ -6327,7 +6352,248 @@ _data = {
 &"Start": SubResource("Animation_h6apt")
 }
 
-[node name="BattleSystem" type="Node2D" unique_id=924898087 node_paths=PackedStringArray("BattleAnim", "Player", "BulletPattern", "EnemiesTextUi", "PlayerCamera", "TooltipText", "TransitionAnimPlayer", "BattleTimeProgressBar", "BattleTimer", "UiEnemies", "WaveText", "TinyHitFrameShader", "HitFrameShader")]
+[sub_resource type="Gradient" id="Gradient_3ob8q"]
+offsets = PackedFloat32Array(0.47941175, 0.62058824, 0.8235294, 0.89705884, 1)
+colors = PackedColorArray(0.6117647, 0.2627451, 1, 0, 0.5071289, 0.46523595, 0.95429534, 0.25604278, 0.6575675, 0.48338974, 0.9424759, 0.25490198, 0.7994025, 0.29185554, 0.85030574, 0.3372549, 0.9132409, 6.738305e-07, 0.5111129, 0.35686275)
+
+[sub_resource type="Animation" id="Animation_jlhnu"]
+resource_name = "End"
+length = 1.52
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CrtShader/ColorCutscene:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2666667, 1.4000001),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CrtShader/ColorCutscene:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.03333336, 1.2333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0.43137255), Color(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RpgCharacter:ForceTrail2D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 1.2666667, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, true, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RpgCharacter/PlayerSprite:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.76666665),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2.68, 2.68), Vector2(2.189341, 2.189341), Vector2(2, 2)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RpgCharacter/TrailChangeSize:scale")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.5, 0.8, 1.2333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(1.2346497, 1.2346497), Vector2(1.13, 1.13), Vector2(1.275, 1.275), Vector2(1.355, 1.355)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("RpgCharacter/TrailChangeSize:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.8666667, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 2.16), Vector2(0, 2.16)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("RpgCharacter/TrailChangeSize/Trail2D:TrailGradients")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Array[Gradient]([SubResource("Gradient_3ob8q"), ExtResource("43_ljtop")])]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("RpgCharacter:ApplyMultValue")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.16666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_gpjq2"]
+resource_name = "Initial"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CrtShader/ColorCutscene:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CrtShader/ColorCutscene:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.96666664),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.43137255)]
+}
+
+[sub_resource type="Gradient" id="Gradient_15x61"]
+offsets = PackedFloat32Array(0.47941175, 0.62058824, 0.8235294, 0.89705884, 1)
+colors = PackedColorArray(0.6117647, 0.2627451, 1, 0, 0.40269002, 0.5335879, 0.8529827, 0.25604278, 0.54901963, 0.5294118, 0.9647059, 0.25490198, 0.7294118, 0.31764707, 0.9529412, 0.3372549, 0.7764706, 0.18039216, 0.8392157, 0.35686275)
+
+[sub_resource type="Animation" id="Animation_4k64y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CrtShader/ColorCutscene:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CrtShader/ColorCutscene:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0.43137255)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RpgCharacter:ForceTrail2D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RpgCharacter/PlayerSprite:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RpgCharacter/TrailChangeSize:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("RpgCharacter/TrailChangeSize:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("RpgCharacter/TrailChangeSize/Trail2D:TrailGradients")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Array[Gradient]([SubResource("Gradient_15x61"), ExtResource("43_ljtop")])]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("RpgCharacter:ApplyMultValue")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4k64y"]
+_data = {
+&"End": SubResource("Animation_jlhnu"),
+&"Initial": SubResource("Animation_gpjq2"),
+&"RESET": SubResource("Animation_4k64y")
+}
+
+[node name="BattleSystem" type="Node2D" unique_id=924898087 node_paths=PackedStringArray("BattleAnim", "Player", "BulletPattern", "EnemiesTextUi", "PlayerCamera", "TooltipText", "TransitionAnimPlayer", "BattleTimeProgressBar", "BattleTimer", "UiEnemies", "WaveText", "TinyHitFrameShader", "HitFrameShader") groups=["BattleSystemNode"]]
 script = ExtResource("1_od2an")
 BattleAnim = NodePath("BattleAnim")
 Player = NodePath("RpgCharacter")
@@ -6343,6 +6609,7 @@ death_dialog = ExtResource("2_seukn")
 won_dialog = ExtResource("3_mqdwj")
 SurviveTime = 5.0
 UiEnemies = NodePath("BattleUi/Control/UiEnemies")
+DebugCurrentEnemieEncounter = ["res://assets/scenes/EnemyEncounters/enemies_final_boss1.tscn"]
 WaveText = NodePath("BattleUi/Control/WaveText")
 TinyHitFrameShader = NodePath("CanvasLayer/BgShaderTinyHitFrame")
 HitFrameShader = NodePath("CanvasLayer/BgShaderHitFrame")
@@ -7087,8 +7354,15 @@ root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_jx8jv")
 
 [node name="CrtShader" type="CanvasLayer" parent="." unique_id=773585429]
-visible = false
 script = ExtResource("33_i8o1f")
+
+[node name="ColorCutscene" type="ColorRect" parent="CrtShader" unique_id=1976381744]
+visible = false
+z_index = 7
+offset_right = 1166.0
+offset_bottom = 661.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.43137255)
 
 [node name="ColorRect" type="ColorRect" parent="CrtShader" unique_id=206331914]
 z_index = 7
@@ -7101,19 +7375,9 @@ mouse_filter = 2
 modulate = Color(0.99515516, 0.891373, 0.9999997, 1)
 collision_layer = 2
 BattleSystemNode = NodePath("..")
-MaxSpeed = 350.0
-MaxRunSpeed = 500.0
-RunAcc = 250.0
-InitialSpeed = 150.0
-MoveAcc = 200.0
-PhysicsEnabled = false
 BattleSystem = NodePath("..")
-AmountDealDamage = 20
-KickedPlayerTime = 0.5
-KickedPlayerSpeed = -800.0
 Camera = NodePath("BattleCamera")
 BulletPattern = NodePath("../BulletPattern")
-PlayerCanFight = true
 
 [node name="BattleCamera" type="Camera2D" parent="RpgCharacter" unique_id=111484343]
 position = Vector2(-60.925, 0)
@@ -8031,6 +8295,9 @@ shape = SubResource("RectangleShape2D_ie7fx")
 [node name="StartAnimEnemie" type="AnimationPlayer" parent="." unique_id=720261929]
 libraries/ = SubResource("AnimationLibrary_bd8pg")
 
+[node name="AnimEndCutscene" type="AnimationPlayer" parent="." unique_id=390341418]
+libraries/ = SubResource("AnimationLibrary_4k64y")
+
 [connection signal="button_up" from="BattleUi/Control/Buttons/Row1/ButtonAttack" to="." method="_button_attack_pressed_up"]
 [connection signal="mouse_entered" from="BattleUi/Control/Buttons/Row1/ButtonAttack" to="BattleUi/Control/Buttons/Row1/ButtonAttack" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="BattleUi/Control/Buttons/Row1/ButtonAttack" to="BattleUi/Control/Buttons/Row1/ButtonAttack" method="_on_mouse_exited"]
@@ -8093,3 +8360,5 @@ libraries/ = SubResource("AnimationLibrary_bd8pg")
 [connection signal="body_entered" from="BulletPattern/Bullets/Bullet_24" to="BulletPattern/Bullets/Bullet_24" method="_on_body_entered"]
 [connection signal="body_entered" from="BulletPattern/TemplateBullet" to="BulletPattern/TemplateBullet" method="_on_body_entered"]
 [connection signal="timeout" from="BattleTimer" to="." method="_on_battle_timer_timeout"]
+
+[editable path="RpgCharacter"]

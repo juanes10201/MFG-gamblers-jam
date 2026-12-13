@@ -1,3 +1,1 @@
 MainCharacter (placeholder): this is a test dialog!
-do Global.play_function_node_group("Ui", "play_anim", "HideBorder")
-MainCharacter (placeholder): wow! would you look at that!! this a test of the animation system

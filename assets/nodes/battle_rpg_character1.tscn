@@ -36,23 +36,14 @@ colors = PackedColorArray(0.6117647, 0.2627451, 1, 0, 0.40269002, 0.5335879, 0.8
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4jqsb"]
 shader = ExtResource("6_oqipi")
-shader_parameter/color = Color(0, 0, 0, 0.8)
+shader_parameter/color = Color(0.7561035, 0.41662014, 0.46607238, 0.8)
 
-[node name="RpgCharacter" type="CharacterBody2D" unique_id=134272321 node_paths=PackedStringArray("PlayerSprite", "ScoreTextNode") groups=["Player"]]
+[node name="RpgCharacter" type="CharacterBody2D" unique_id=134272321 node_paths=PackedStringArray("PlayerSprite", "Trail2D", "ScoreTextNode") groups=["Player"]]
 collision_layer = 3
 script = ExtResource("1_ymhu2")
-MaxSpeed = null
-MaxRunSpeed = null
-RunAcc = null
-InitialSpeed = null
-MoveAcc = null
-PhysicsEnabled = null
-AmountDealDamage = null
-KickedPlayerTime = null
-KickedPlayerSpeed = null
-PlayerCanFight = null
 PlayerSprite = NodePath("PlayerSprite")
 DefaultAmountHitPlayer = 20
+Trail2D = NodePath("TrailChangeSize/Trail2D")
 ScoreTextNode = NodePath("ScoreTextNode")
 
 [node name="DropShadow" type="Sprite2D" parent="." unique_id=947190310]
@@ -96,15 +87,16 @@ script = ExtResource("4_15x61")
 shape = SubResource("RectangleShape2D_md8ho")
 
 [node name="LifePlayerText" type="RichTextLabel" parent="." unique_id=1171776446]
-offset_left = -32.0
+offset_left = -64.0
 offset_top = -56.0
-offset_right = 96.0
+offset_right = 64.0
 offset_bottom = -12.0
 theme = ExtResource("5_sv1mn")
 theme_override_fonts/normal_font = ExtResource("6_up8n8")
 theme_override_font_sizes/normal_font_size = 19
 text = "100/100"
 scroll_active = false
+horizontal_alignment = 1
 
 [node name="Area2D" type="Area2D" parent="." unique_id=327670533]
 
@@ -120,21 +112,6 @@ one_shot = true
 wait_time = 0.8
 one_shot = true
 
-[node name="Trail2D" type="Node2D" parent="." unique_id=1394217941 node_paths=PackedStringArray("InitialTrail", "MainSprite")]
-z_index = -1
-script = ExtResource("5_ymhu2")
-TrailGradients = Array[Gradient]([SubResource("Gradient_15x61"), ExtResource("7_mhwlm")])
-AmountTrails = 12
-TimeIntervalTrail = 0.03
-TimeRemoveIntervalTrail = 0.03
-InitialTrail = NodePath("SpriteTrail")
-MainSprite = NodePath("../PlayerSprite")
-
-[node name="SpriteTrail" type="AnimatedSprite2D" parent="Trail2D" unique_id=34735813]
-material = SubResource("ShaderMaterial_4jqsb")
-scale = Vector2(2, 2)
-sprite_frames = ExtResource("2_oqipi")
-
 [node name="ScoreTextNode" parent="." unique_id=1628671978 instance=ExtResource("8_j68co")]
 position = Vector2(28, 0)
 
@@ -142,5 +119,22 @@ position = Vector2(28, 0)
 visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("7_api0u")
+
+[node name="TrailChangeSize" type="Node2D" parent="." unique_id=2043524457]
+
+[node name="Trail2D" type="Node2D" parent="TrailChangeSize" unique_id=1394217941 node_paths=PackedStringArray("InitialTrail", "MainSprite")]
+z_index = -1
+script = ExtResource("5_ymhu2")
+TrailGradients = Array[Gradient]([SubResource("Gradient_15x61"), ExtResource("7_mhwlm")])
+AmountTrails = 12
+TimeIntervalTrail = 0.03
+TimeRemoveIntervalTrail = 0.03
+InitialTrail = NodePath("SpriteTrail")
+MainSprite = NodePath("../../PlayerSprite")
+
+[node name="SpriteTrail" type="AnimatedSprite2D" parent="TrailChangeSize/Trail2D" unique_id=34735813]
+material = SubResource("ShaderMaterial_4jqsb")
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("2_oqipi")
 
 [connection signal="area_entered" from="SwordArea" to="." method="_on_sword_area_area_entered"]

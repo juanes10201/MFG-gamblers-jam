@@ -11,7 +11,6 @@ func set_enabled_state(state : bool) -> void:
 
 func format_text(button : Button, properties : Dictionary) -> void:
 	var Text : RichTextLabel = button.get_node("Text")
-	print(Text)
 	if(Text):
 		Text.text = properties["name"] + ": " + properties["description-short"]
 		if("heal" in properties):

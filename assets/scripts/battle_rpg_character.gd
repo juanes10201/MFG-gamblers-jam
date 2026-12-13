@@ -28,6 +28,7 @@ var IsKickedPlayerTime : float = 0.0
 var EndedBattle : bool = false
 
 @export var PlayerSprite : AnimatedSprite2D
+@export var ApplyMultValue : bool = false
 
 func _move_physics(delta : float) -> void:
 	var h_direction := Input.get_axis("ui_left", "ui_right")
@@ -89,7 +90,7 @@ func hitted_player(amount : int = DefaultAmountHitPlayer) -> void:
 		on_death()
 	Camera.Shake(10.0, 10.0)
 
-@onready var Trail2D : Node2D = $Trail2D
+@export var Trail2D : Node2D
 @onready var JuiceStretchLogic : Node2D = $PlayerSprite/JuiceStretchLogic
 
 @onready var LifePlayerTextInitialPos : Vector2 = $LifePlayerText.position
@@ -97,11 +98,16 @@ func hitted_player(amount : int = DefaultAmountHitPlayer) -> void:
 @export var LowLifePlayerCooldown : float = 0.8
 @onready var InitialPlayerCooldowm : float = HitPlayerCooldown.wait_time
 
+@export var ForceTrail2D : bool = false
+
 func _physics_process(delta: float) -> void:
 	HitPlayerCooldown.wait_time = LowLifePlayerCooldown if GlobalPlayer.CurrentLife <= 40 else InitialPlayerCooldowm
-	Trail2D.set_enabled_timed(PhysicsEnabled)
+	Trail2D.set_enabled_timed(ForceTrail2D || PhysicsEnabled)
 	JuiceStretchLogic._stretch_tick(delta)
-	$LifePlayerText.text = str(GlobalPlayer.CurrentLife)+"/"+str(GlobalPlayer.InitialLife)
+	if(!ApplyMultValue || GlobalPlayer.CurrentLife <= 40):
+		$LifePlayerText.text = str(GlobalPlayer.CurrentLife)+"/"+str(GlobalPlayer.InitialLife)
+	else:
+		$LifePlayerText.text = str(GlobalPlayer.CurrentLife*BattleSystemNode.MultValues)+"/"+str(GlobalPlayer.InitialLife*BattleSystemNode.MultValues)
 	$LifePlayerText.position.x = LifePlayerTextInitialPos.x+PlayerSprite.offset.x
 	if(PhysicsEnabled):
 		if(IsKickedPlayerTime >= 0.0):
@@ -147,22 +153,26 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 			area.EnemySpriteHit.hide()
 		BattleSystem.change_select()
 	else:
-		print("Enemy was killed!")
-		await Global.FrameFreeze(.2, .9)
-		var amountdead : int = 0
-		for Enemy in BattleSystem.EnemiesNode.get_children():
-			if(Enemy.Dead): amountdead += 1
-		BattleSystem.AmountKilledEnemies += 1
-		if(amountdead >= BattleSystem.EnemiesNode.get_child_count() ):
-			if(BattleSystem.CurrentEnemieWave+1 < BattleSystem.EnemieWaveAmount):
-				BattleSystem.go_next_enemie_wave()
-			else:
-				BattleSystem.won_batle()
-				SwordUseTimer.stop()
-				SwordArea.visible = false
-				EndedBattle = true
-		else:
+		if(area.LastHits.size() > 0 && area.CurrentLastHit < area.LastHits.size()):
+			await Global.FrameFreeze(.4, .5)
 			BattleSystem.change_select()
+		else:
+			print("Enemy was killed!")
+			await Global.FrameFreeze(.2, .9)
+			var amountdead : int = 0
+			for Enemy in BattleSystem.EnemiesNode.get_children():
+				if(Enemy.Dead): amountdead += 1
+			BattleSystem.AmountKilledEnemies += 1
+			if(amountdead >= BattleSystem.EnemiesNode.get_child_count() ):
+				if(BattleSystem.CurrentEnemieWave+1 < BattleSystem.EnemieWaveAmount):
+					BattleSystem.go_next_enemie_wave()
+				else:
+					BattleSystem.won_batle()
+					SwordUseTimer.stop()
+					SwordArea.visible = false
+					EndedBattle = true
+			else:
+				BattleSystem.change_select()
 	BattleSystem.hide_hitframe()
 	BattleSystem.hide_tiny_hitframe()
 	Camera.stop_close_up()

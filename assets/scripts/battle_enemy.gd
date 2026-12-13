@@ -27,17 +27,24 @@ var Dead : bool = false
 
 @onready var EnemySpriteHit : Sprite2D = $EnemySpriteHit
 
+@export var LastHits : Array[int] = []
+var CurrentLastHit : int = -1
+
+var LoadedSuccesfullyLife : bool = false
+
 func _ready() -> void:
 	play_idle_anim()
 	reload_life_text()
 
 
 func _process(delta: float) -> void:
+	if(!LoadedSuccesfullyLife):
+		reload_life_text()
 	if(BattleSystemNode):
 		if(MainEnemie):
 			monitorable = BattleSystemNode.AmountKilledEnemies >= (AllEnemies.size()-1)
-		var _ratio : float = 1.0-(Life/Initiallife)
-		if(EnemieSprite):
+		var _ratio : float = clampf(1.0 - float(Life) / float(Initiallife), 0.0, 1.0)
+		if(EnemieSprite && CurrentLastHit == -1):
 			EnemieSprite.modulate.r = InitialModulate.r+(DamagedModulate.r-InitialModulate.r)*_ratio
 			EnemieSprite.modulate.b = InitialModulate.b+(DamagedModulate.b-InitialModulate.b)*_ratio
 			EnemieSprite.modulate.g = InitialModulate.g+(DamagedModulate.g-InitialModulate.g)*_ratio
@@ -77,8 +84,12 @@ func play_idle_anim() -> void:
 	AnimEnemy.speed_scale = randf_range(MinAnimSpeed, MaxAnimSpeed)
 
 func reload_life_text() -> void:
-	if(LifeText):
-		LifeText.text = str(Life) + "/" + str(Initiallife)
+	if(LifeText && BattleSystemNode):
+		LoadedSuccesfullyLife = true
+		if(CurrentLastHit >= 0):
+			LifeText.text = str(LastHits[CurrentLastHit]) + "/" + str(Initiallife*BattleSystemNode.MultValues)
+		else:
+			LifeText.text = str(Life*BattleSystemNode.MultValues) + "/" + str(Initiallife*BattleSystemNode.MultValues)
 
 func hit(amount : int) -> void:
 	if(EnemySpriteHit):
@@ -87,6 +98,9 @@ func hit(amount : int) -> void:
 	AnimEnemy.play("Hit")
 	Life -= amount
 	reload_life_text()
+	if(LastHits.size() > 0 && CurrentLastHit+1 < LastHits.size()):
+		Life = LastHits[CurrentLastHit+1]
+		CurrentLastHit += 1
 	if(Life <= 0):
 		on_death()
 		await get_tree().create_timer(1.0).timeout

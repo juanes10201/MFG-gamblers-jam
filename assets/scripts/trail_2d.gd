@@ -99,7 +99,6 @@ func _redraw() -> void:
 @export var VelHideAlpha : float = 3.0
 
 func _process(delta: float) -> void:
-	#print(TrailGradients.find(TrailGradient))
 	if(Hidding):
 		if(abs(modulate.a-MinAlpha) > MarginErrorAlpha):
 			modulate.a = lerpf(modulate.a, MinAlpha, delta*VelHideAlpha)

@@ -8,6 +8,12 @@
 
 config_version=5
 
+[animation]
+
+warnings/check_invalid_skeleton_modifier_node_paths=false
+warnings/check_invalid_track_paths=false
+warnings/check_angle_interpolation_type_conflicting=false
+
 [application]
 
 config/name="Eleven-dimensional-supergravity"
@@ -44,8 +50,10 @@ directories/dtl_directory={
 "IntroDialogue": "res://assets/dialogic/timeline/Intro/IntroDialogue.dtl",
 "cutscene1": "res://assets/dialogic/timeline/Cutscene/cutscene1.dtl",
 "cutscene1_english": "res://assets/dialogic/timeline/Cutscene/cutscene1_english.dtl",
+"cutscene_endgame": "res://assets/dialogic/timeline/Cutscene/cutscene_endgame.dtl",
 "cutscene_player_monologue": "res://assets/dialogic/timeline/Cutscene/cutscene_player_monologue.dtl",
 "cutscene_pre_boss": "res://assets/dialogic/timeline/Cutscene/cutscene_pre_boss.dtl",
+"in_battle_cutscene_end_gain_damage": "res://assets/dialogic/timeline/InBattle/in_battle_cutscene_end_gain_damage.dtl",
 "in_battle_death": "res://assets/dialogic/timeline/InBattle/in_battle_death.dtl",
 "in_battle_failed_escape": "res://assets/dialogic/timeline/InBattle/in_battle_failed_escape.dtl",
 "in_battle_item_select": "res://assets/dialogic/timeline/InBattle/in_battle_item_select.dtl",

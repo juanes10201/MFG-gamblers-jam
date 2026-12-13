@@ -1,8 +1,31 @@
 [gd_scene format=3 uid="uid://fk2qht2k4plq"]
 
 [ext_resource type="PackedScene" uid="uid://cko8nf0m6hyc8" path="res://assets/nodes/Enemy/final_boss_enemy.tscn" id="1_4e8y5"]
+[ext_resource type="Script" uid="uid://ckma28p3sua0h" path="res://assets/scripts/final_boss_logic.gd" id="2_eo3jm"]
+[ext_resource type="Resource" uid="uid://b2g7cu2ep5o74" path="res://assets/dialogic/timeline/test_timeline.dtl" id="3_6g7pu"]
+[ext_resource type="Resource" uid="uid://cxh2j6hmo58xk" path="res://assets/dialogic/timeline/InBattle/in_battle_cutscene_end_gain_damage.dtl" id="4_6g7pu"]
 
 [node name="Enemies" type="Node2D" unique_id=1133065927]
 
 [node name="Enemy3" parent="." unique_id=1512092004 instance=ExtResource("1_4e8y5")]
-position = Vector2(373, -80)
+position = Vector2(373, -52)
+Life = 1
+LastHits = Array[int]([200, 100, 50, 25])
+
+[node name="LifeText" parent="Enemy3/EnemySprite" parent_id_path=PackedInt32Array(1512092004, 1914747924) index="1" unique_id=656732687]
+z_index = 10
+offset_left = -143.29266
+offset_top = -201.2196
+offset_right = 1168.3064
+offset_bottom = 73.591675
+theme_override_colors/default_color = Color(1, 0.31639168, 0.39800963, 1)
+theme_override_font_sizes/normal_font_size = 133
+vertical_alignment = 2
+
+[node name="FinalBossLogic" type="Node2D" parent="Enemy3" unique_id=870985950 node_paths=PackedStringArray("LifeText")]
+script = ExtResource("2_eo3jm")
+CutsceneTimeline = ExtResource("3_6g7pu")
+GainTimeline = ExtResource("4_6g7pu")
+LifeText = NodePath("../EnemySprite/LifeText")
+
+[editable path="Enemy3"]
