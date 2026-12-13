@@ -153,26 +153,24 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 			area.EnemySpriteHit.hide()
 		BattleSystem.change_select()
 	else:
-		if(area.LastHits.size() > 0 && area.CurrentLastHit < area.LastHits.size()):
-			await Global.FrameFreeze(.4, .5)
-			BattleSystem.change_select()
-		else:
-			print("Enemy was killed!")
-			await Global.FrameFreeze(.2, .9)
-			var amountdead : int = 0
-			for Enemy in BattleSystem.EnemiesNode.get_children():
-				if(Enemy.Dead): amountdead += 1
-			BattleSystem.AmountKilledEnemies += 1
-			if(amountdead >= BattleSystem.EnemiesNode.get_child_count() ):
-				if(BattleSystem.CurrentEnemieWave+1 < BattleSystem.EnemieWaveAmount):
-					BattleSystem.go_next_enemie_wave()
-				else:
-					BattleSystem.won_batle()
-					SwordUseTimer.stop()
-					SwordArea.visible = false
-					EndedBattle = true
+		print("Enemy was killed!")
+		if(BattleSystem.FinalBoss):
+			await Global.FrameFreeze(.3, .10)
+		await Global.FrameFreeze(.2, .9)
+		var amountdead : int = 0
+		for Enemy in BattleSystem.EnemiesNode.get_children():
+			if(Enemy.Dead): amountdead += 1
+		BattleSystem.AmountKilledEnemies += 1
+		if(amountdead >= BattleSystem.EnemiesNode.get_child_count() ):
+			if(BattleSystem.CurrentEnemieWave+1 < BattleSystem.EnemieWaveAmount):
+				BattleSystem.go_next_enemie_wave()
 			else:
-				BattleSystem.change_select()
+				BattleSystem.won_batle()
+				SwordUseTimer.stop()
+				SwordArea.visible = false
+				EndedBattle = true
+		else:
+			BattleSystem.change_select()
 	BattleSystem.hide_hitframe()
 	BattleSystem.hide_tiny_hitframe()
 	Camera.stop_close_up()

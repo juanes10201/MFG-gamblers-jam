@@ -28,7 +28,9 @@ var Dead : bool = false
 @onready var EnemySpriteHit : Sprite2D = $EnemySpriteHit
 
 @export var LastHits : Array[int] = []
+@export var LastHitsSpeedScale : Array[float] = [.6, .5, .4, .0]
 var CurrentLastHit : int = -1
+
 
 var LoadedSuccesfullyLife : bool = false
 
@@ -97,10 +99,11 @@ func hit(amount : int) -> void:
 		EnemySpriteHit.show()
 	AnimEnemy.play("Hit")
 	Life -= amount
-	reload_life_text()
 	if(LastHits.size() > 0 && CurrentLastHit+1 < LastHits.size()):
-		Life = LastHits[CurrentLastHit+1]
 		CurrentLastHit += 1
+		Life = LastHits[CurrentLastHit]
+		BattleSystemNode.BulletPattern.AttackSpeedScale = LastHitsSpeedScale[CurrentLastHit]
+	reload_life_text()
 	if(Life <= 0):
 		on_death()
 		await get_tree().create_timer(1.0).timeout

@@ -10,6 +10,8 @@ extends Node2D
 
 var Enabled : bool = false
 
+var AttackSpeedScale : float = 1.0
+
 @export_tool_button("Setup Bullets", "Callable")
 var setup_bullets_action: Callable:
 	get: return setup_bullets
@@ -57,6 +59,7 @@ func play_bullet_pattern(pattern : String) -> void:
 		Bullet.global_position = resting_position
 	await get_tree().create_timer(0.3).timeout
 	PatternAnims.play(pattern)
+	PatternAnims.speed_scale = AttackSpeedScale
 
 func setup_bullets() -> void:
 	print("Setting up bullets...")

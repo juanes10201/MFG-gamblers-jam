@@ -1,5 +1,7 @@
 extends Node
 
+var DidEndgameCutscene : bool = false
+
 var PossibleEnemyEncounters : Dictionary[String, Dictionary] = {
 	"Regular" : {
 		"Path" : ["res://assets/scenes/EnemyEncounters/base_enemie_encounter.tscn"],

@@ -10,23 +10,28 @@ var ChangeLifeTextColor : bool = false
 
 func _ready() -> void:
 	if(BattleSystemNode):
-		BattleSystemNode.MultValues = 100
-		BattleSystemNode.FinalBoss = true
-		BattleSystemNode.EnabledUi = false
-		BattleSystemNode.DoingCutscene = true
-		await get_tree().create_timer(WaitTimeTimeline).timeout
-		BattleSystemNode.play_anim_end("Initial")
-		Dialogic.timeline_ended.connect(dialog_ended)
-		Dialogic.start_timeline(CutsceneTimeline)
+		if(GlobalBattleSystem.DidEndgameCutscene):
+			dialog_ended()
+		else:
+			BattleSystemNode.MultValues = 100
+			BattleSystemNode.FinalBoss = true
+			BattleSystemNode.EnabledUi = false
+			BattleSystemNode.DoingCutscene = true
+			await get_tree().create_timer(WaitTimeTimeline).timeout
+			BattleSystemNode.play_anim_end("Initial")
+			Dialogic.timeline_ended.connect(dialog_ended)
+			Dialogic.start_timeline(CutsceneTimeline)
 	#print("A: " + str(BattleSystemNode))
 
 func dialog_ended() -> void:
 	Dialogic.timeline_ended.disconnect(dialog_ended)
 	BattleSystemNode.DoingCutscene = false
 	BattleSystemNode.play_anim_end("End")
-	await get_tree().create_timer(1.0).timeout
-	Dialogic.timeline_ended.connect(dialog_ended_gain)
-	Dialogic.start_timeline(GainTimeline)
+	if(!GlobalBattleSystem.DidEndgameCutscene):
+		await get_tree().create_timer(1.0).timeout
+		Dialogic.timeline_ended.connect(dialog_ended_gain)
+		Dialogic.start_timeline(GainTimeline)
+		GlobalBattleSystem.DidEndgameCutscene = true
 
 func dialog_ended_gain() -> void:
 	Dialogic.timeline_ended.disconnect(dialog_ended)
