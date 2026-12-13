@@ -185,7 +185,7 @@ func IncrementEscapeChances() -> void:
 
 func TryToEscape() -> void:
 	#Aca poner el sonido
-	await get_tree().create_timer(.7).timeout
+	#await get_tree().create_timer(.7).timeout
 	var Chance : int = randi_range(1, EscapeChance)
 	print("Tried to Escape: ")
 	print("Actual Chances: 1/" + str(EscapeChance))
@@ -214,7 +214,7 @@ func SuccesfulPray() -> void:
 		_pray_node.succesful_pray()
 
 func TryToPray() -> void:
-	await get_tree().create_timer(.7).timeout
+	#await get_tree().create_timer(.7).timeout
 	var odds : int = PrayChance
 	if(GlobalPlayer.CurrentLife <= PrayLowLifeThreshold):
 		odds = maxi(1, roundi(odds * PrayLowLifeMult))

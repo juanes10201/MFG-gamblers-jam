@@ -1,6 +1,8 @@
 @tool
 extends CharacterBody2D
 
+var Enabled : bool = true
+
 @onready var Player : CharacterBody2D = Global.get_player()
 @export var EnemyEncounterId : int = 0
 @export var EnemyEncounter : String = "Regular"
@@ -68,6 +70,19 @@ var MinShake : float = 5.0
 @export var DistractedDistanceWork : float = 200.0
 @export var DistractedDistanceEnd : float = -1.0
 
+@export var PlayCutscene : AnimationPlayer
+
+func start_fight() -> void:
+	Global.play_transition("instant_fade")
+	await get_tree().create_timer(.3).timeout
+	GlobalBattleSystem.start_fight(EnemyEncounterId, EnemyEncounter)
+	MusicPlayer.go_to_previous_music_type()
+	Player.WarningText.hide()
+	FoundPlayer = false
+	if(PlayerZoomMult != 0.0):
+		Player.Camera.zoom /= PlayerZoomMult
+	ChaseRect.hide()
+
 func player_entered() -> void:
 	if(PlayerZoomMult != 0.0):
 		Player.Camera.zoom *= PlayerZoomMult
@@ -87,6 +102,7 @@ func player_entered() -> void:
 	ReloadPathTimer.start()
 
 func _physics_process(delta: float) -> void:
+	if(!Enabled): return
 	if(!visible || (Parent is Node2D && !Parent.visible)): return
 	if(PlayerIn):
 		if(CurrentTimeShowAttackSign > 0.0):
@@ -120,15 +136,11 @@ func _physics_process(delta: float) -> void:
 		SpriteNode.material.set_shader_parameter("strength", ChasingShaderStrength if FoundPlayer else DefaultShaderStrength)
 		if(FoundPlayer):
 			if(Player.global_position.distance_to(global_position) <= DistanceStartBattlePlayer):
-				Global.play_transition("instant_fade")
-				await get_tree().create_timer(.3).timeout
-				GlobalBattleSystem.start_fight(EnemyEncounterId, EnemyEncounter)
-				MusicPlayer.go_to_previous_music_type()
-				Player.WarningText.hide()
-				FoundPlayer = false
-				if(PlayerZoomMult != 0.0):
-					Player.Camera.zoom /= PlayerZoomMult
-				ChaseRect.hide()
+				if(PlayCutscene):
+					PlayCutscene.play("InteractEnemie")
+					Enabled = false
+				else:
+					start_fight()
 			if(!Distracted && Player.global_position.distance_to(global_position) >= MaxDistancePlayer) || (DistractedPosMarker && Distracted && DistractedDistanceEnd != -1.0 && global_position.distance_to(DistractedPosMarker.global_position) <= DistractedDistanceEnd):
 				MusicPlayer.go_to_previous_music_type()
 				Player.WarningText.hide()

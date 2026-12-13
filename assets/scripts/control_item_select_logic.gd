@@ -1,10 +1,12 @@
 extends Control
 
 @export var ButtonsNode : Control
+@export var BattleSystemNode : Node2D
 
 func set_enabled_state(state : bool) -> void:
 	visible = state
 	if(state):
+		BattleSystemNode.EnabledUi = false
 		redraw_items()
 
 func format_text(button : Button, properties : Dictionary) -> void:

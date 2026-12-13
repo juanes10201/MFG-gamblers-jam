@@ -18,19 +18,46 @@
 "volume_variance": 0.0
 }
 },
-"style": "rpg_maker_portrait",
+"style": "rpg_maker_portrait_alt",
 "suffix": ""
 },
-&"default_portrait": "placeholder",
+&"default_portrait": "Idle",
 &"description": "",
 &"display_name": "Main Character",
 &"mirror": false,
 &"nicknames": [""],
 &"offset": Vector2(0, 0),
 &"portraits": {
-"New portrait": {
+"Embarassed": {
 "export_overrides": {
-"image": ""
+"image": "\"res://assets/sprites/ui/ui_talkbox/embarassed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"Idle": {
+"export_overrides": {
+"image": "\"res://assets/sprites/ui/ui_talkbox/idle.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"Surprised": {
+"export_overrides": {
+"image": "\"res://assets/sprites/ui/ui_talkbox/surprised.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"Tired": {
+"export_overrides": {
+"image": "\"res://assets/sprites/ui/ui_talkbox/tired.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

@@ -94,7 +94,11 @@ func hitted_player(amount : int = DefaultAmountHitPlayer) -> void:
 
 @onready var LifePlayerTextInitialPos : Vector2 = $LifePlayerText.position
 
+@export var LowLifePlayerCooldown : float = 0.8
+@onready var InitialPlayerCooldowm : float = HitPlayerCooldown.wait_time
+
 func _physics_process(delta: float) -> void:
+	HitPlayerCooldown.wait_time = LowLifePlayerCooldown if GlobalPlayer.CurrentLife <= 40 else InitialPlayerCooldowm
 	Trail2D.set_enabled_timed(PhysicsEnabled)
 	JuiceStretchLogic._stretch_tick(delta)
 	$LifePlayerText.text = str(GlobalPlayer.CurrentLife)+"/"+str(GlobalPlayer.InitialLife)
@@ -171,5 +175,5 @@ func on_death() -> void:
 	await get_tree().create_timer(.3).timeout
 	BattleSystem.trigger_death_screen()
 	
-	GlobalPlayer.PlayerItems = GlobalPlayer.PlayerInitialItems.duplicate()
+	GlobalItemLogic.PlayerItems = GlobalItemLogic.PlayerInitialItems.duplicate()
 	GlobalPlayer.reset_life()

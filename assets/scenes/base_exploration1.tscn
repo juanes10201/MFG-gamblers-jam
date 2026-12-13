@@ -55,6 +55,7 @@
 [ext_resource type="Script" uid="uid://dyqq4sxfbby0p" path="res://assets/scripts/area_cut_anim.gd" id="44_o7sih"]
 [ext_resource type="Script" uid="uid://nr3po5vpveo3" path="res://assets/scripts/activate_enemy_area.gd" id="46_iwl3p"]
 [ext_resource type="Script" uid="uid://c38qbjassqfy1" path="res://assets/scripts/show_enemies.gd" id="51_h5u1k"]
+[ext_resource type="SpriteFrames" uid="uid://dvb7oha14qfrv" path="res://assets/resources/boss_sprite.tres" id="53_bq6od"]
 [ext_resource type="Script" uid="uid://b0ty45wpr2buf" path="res://assets/scripts/door_action.gd" id="54_qw82u"]
 [ext_resource type="Texture2D" uid="uid://wbnl0otu65by" path="res://assets/resources/ourple_door.tres" id="55_686kn"]
 
@@ -152,6 +153,7 @@ shader_parameter/alternate_direction = true
 shader_parameter/viewport_size = Vector2(1920, 1080)
 shader_parameter/hue_shift_speed = 0.1499999966472
 shader_parameter/hue_strength = 0.00999999977648
+shader_parameter/hue_shift = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_o44qr"]
 animations = [{
@@ -2318,11 +2320,8 @@ rotation = 1.5707964
 position = Vector2(-6.75, 52)
 shape = SubResource("RectangleShape2D_1wy5h")
 
-[node name="Type0" parent="ShowEnemies/EnemyBattle2/Types" parent_id_path=PackedInt32Array(30977985, 405943216) index="0" unique_id=259589821]
-visible = true
-
-[node name="Type4" parent="ShowEnemies/EnemyBattle2/Types" parent_id_path=PackedInt32Array(30977985, 405943216) index="4" unique_id=1570441216]
-visible = false
+[node name="SpriteTrail" parent="ShowEnemies/EnemyBattle2/Trail2D" parent_id_path=PackedInt32Array(30977985, 1394217941) index="0" unique_id=1924765505]
+sprite_frames = ExtResource("53_bq6od")
 
 [node name="ActivateEnemyArea" type="Area2D" parent="ShowEnemies" unique_id=1590846163 node_paths=PackedStringArray("ShowTileMap", "ShowEnemy")]
 position = Vector2(528, 40)
@@ -2343,7 +2342,7 @@ navigation_polygon = SubResource("NavigationPolygon_md8ho")
 
 [node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("11_s4nn4")]
 y_sort_enabled = true
-position = Vector2(4120, 1344)
+position = Vector2(384, -120)
 collision_layer = 2
 PlayAmbiance = "memory_ambiance"
 
@@ -2378,7 +2377,7 @@ script = ExtResource("10_la750")
 
 [node name="DoorAction" type="Node2D" parent="DialogArea3" unique_id=1838908290]
 script = ExtResource("54_qw82u")
-NextSceneString = "res://assets/scenes/base_exploration2.tscn"
+NextSceneString = "res://assets/scenes/intermission.tscn"
 
 [node name="Sprite2D" type="Sprite2D" parent="DialogArea3" unique_id=1799968726]
 position = Vector2(0, -4)

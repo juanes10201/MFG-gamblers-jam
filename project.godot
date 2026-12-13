@@ -60,9 +60,10 @@ layout/style_directory={
 "in_battle_style": "res://assets/dialogic/styles/InBattle/in_battle_style.tres",
 "middle_text": "res://assets/dialogic/styles/InBattle/in_battle_middle_text.tres",
 "rpg_maker": "res://assets/dialogic/styles/rpg_maker.tres",
-"rpg_maker_portrait": "res://assets/dialogic/styles/rpg_maker_portrait.tres"
+"rpg_maker_portrait": "res://assets/dialogic/styles/rpg_maker_portrait.tres",
+"rpg_maker_portrait_alt": "res://assets/dialogic/styles/rpg_maker_portrait_alt.tres"
 }
-layout/style_list=["res://assets/dialogic/styles/rpg_maker.tres", "res://assets/dialogic/styles/rpg_maker_portrait.tres", "res://assets/dialogic/styles/default_portraits.tres", "res://assets/dialogic/styles/InBattle/in_battle_style.tres", "res://assets/dialogic/styles/InBattle/in_battle_middle_text.tres", "res://assets/dialogic/styles/Intro/IntroStyle.tres"]
+layout/style_list=["res://assets/dialogic/styles/rpg_maker.tres", "res://assets/dialogic/styles/rpg_maker_portrait.tres", "res://assets/dialogic/styles/default_portraits.tres", "res://assets/dialogic/styles/InBattle/in_battle_style.tres", "res://assets/dialogic/styles/InBattle/in_battle_middle_text.tres", "res://assets/dialogic/styles/Intro/IntroStyle.tres", "res://assets/dialogic/styles/rpg_maker_portrait_alt.tres"]
 layout/default_style="res://assets/dialogic/styles/rpg_maker.tres"
 variables={}
 glossary/default_case_sensitive=true

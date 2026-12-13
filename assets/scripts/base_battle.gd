@@ -58,6 +58,7 @@ func load_enemie_wave(arr : Array, id : int) -> void:
 	AmountKilledEnemies = 0
 	if(GlobalBattleSystem.HasMultiplePatterns):
 		BulletPattern.BulletPatterns = GlobalBattleSystem.CurrentAttackPattern[id].duplicate()
+		BulletPattern.UnplayedBulletPatterns = BulletPattern.BulletPatterns.duplicate()
 
 func setup_enemies_wave() -> void:
 	var _initial_encounter_path : Array = DebugCurrentEnemieEncounter if !DebugCurrentEnemieEncounter.is_empty() else GlobalBattleSystem.CurrentEnemyEncounterPath
@@ -71,7 +72,7 @@ func go_next_enemie_wave() -> void:
 	if(CurrentEnemieWave+1 < EnemieWaveAmount):
 		CurrentEnemieWave += 1
 		GlobalBattleSystem.LastWavePlayer = CurrentEnemieWave
-		GlobalPlayer.PlayerInitialItems = GlobalPlayer.PlayerItems.duplicate()
+		GlobalItemLogic.PlayerInitialItems = GlobalItemLogic.PlayerItems.duplicate()
 	setup_enemies_wave()
 	change_select()
 
@@ -146,6 +147,8 @@ func reload_tooltip_text() -> void:
 
 func change_select(force : bool = false) -> void:
 	if($TutorialText): $TutorialText.hide()
+	EnabledUi = true
+	Player.HitPlayerCooldown.start()
 	Player.PlayerSprite.flip_h = false
 	BattleTimer.stop()
 	if(CurrentBattleStatus == BattleStatus.SELECTING && !force): return
@@ -191,5 +194,5 @@ func hide_hitframe() -> void:
 
 func _on_battle_timer_timeout() -> void:
 	if(CurrentBattleStatus == BattleStatus.FIGHT):
-		Player.hitted_player()
+		#Player.hitted_player()
 		change_select()

@@ -128,6 +128,7 @@ shader_parameter/alternate_direction = true
 shader_parameter/viewport_size = Vector2(1920, 1080)
 shader_parameter/hue_shift_speed = 0.00999999977648
 shader_parameter/hue_strength = 0.0
+shader_parameter/hue_shift = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hijbn"]
 shader = ExtResource("2_7us2a")
@@ -139,6 +140,7 @@ shader_parameter/alternate_direction = true
 shader_parameter/viewport_size = Vector2(1920, 1080)
 shader_parameter/hue_shift_speed = 0.0
 shader_parameter/hue_strength = 0.0
+shader_parameter/hue_shift = 0.0
 
 [sub_resource type="Gradient" id="Gradient_ljtop"]
 
@@ -204,6 +206,9 @@ bg_color = Color(0.21639025, 0.08424132, 0.36678994, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0man"]
 bg_color = Color(0.21568628, 0.09803922, 0.45882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i8o1f"]
+bg_color = Color(0.17398715, 0.059529595, 0.3032839, 1)
 
 [sub_resource type="Animation" id="Animation_xs32o"]
 resource_name = "AnimTutorial"
@@ -6660,7 +6665,7 @@ theme_override_font_sizes/font_size = 47
 theme_override_styles/normal = SubResource("StyleBoxFlat_sqgdc")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_v3kiy")
 theme_override_styles/hover = SubResource("StyleBoxFlat_kcv5c")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_51yi8")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_i8o1f")
 theme_override_styles/focus = SubResource("StyleBoxFlat_a0man")
 text = "
 
@@ -6669,6 +6674,7 @@ text = "
 alignment = 0
 script = ExtResource("7_sqgdc")
 BattleSystemNode = NodePath("../../../../..")
+DisableFightCustomVariables = Array[String](["PlayerCanEscape"])
 
 [node name="OverlayButton" type="Sprite2D" parent="BattleUi/Control/Buttons/Row2/ButtonEscape" unique_id=1392182034]
 visible = false
@@ -6727,14 +6733,14 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_sw3el")
 value = 0.78
 show_percentage = false
 
-[node name="ControlItemSelect" type="Control" parent="BattleUi" unique_id=1376937361 node_paths=PackedStringArray("ButtonsNode")]
-visible = false
+[node name="ControlItemSelect" type="Control" parent="BattleUi" unique_id=1376937361 node_paths=PackedStringArray("ButtonsNode", "BattleSystemNode")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("25_xs32o")
 ButtonsNode = NodePath("Buttons")
+BattleSystemNode = NodePath("../..")
 
 [node name="Sprite2D" type="Sprite2D" parent="BattleUi/ControlItemSelect" unique_id=593047542]
 modulate = Color(0.556953, 0.556953, 0.556953, 1)
@@ -6749,7 +6755,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="ButtonItem" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=2125492648 node_paths=PackedStringArray("BattleSystemNode")]
+[node name="ButtonItem" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=2125492648 node_paths=PackedStringArray("BattleSystemNode", "InnerText")]
 layout_mode = 0
 offset_left = 352.00006
 offset_top = 112.000046
@@ -6769,6 +6775,8 @@ text = "
 alignment = 0
 script = ExtResource("7_sqgdc")
 BattleSystemNode = NodePath("../../../..")
+DisableWithUi = false
+InnerText = NodePath("Text")
 
 [node name="Text" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Buttons/ButtonItem" unique_id=1285948732]
 z_index = 1
@@ -6781,7 +6789,7 @@ theme_override_fonts/normal_font = ExtResource("27_jx8jv")
 theme_override_font_sizes/normal_font_size = 29
 text = "Text1: Test 20"
 
-[node name="ButtonItem2" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=716494240 node_paths=PackedStringArray("BattleSystemNode")]
+[node name="ButtonItem2" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=716494240 node_paths=PackedStringArray("BattleSystemNode", "InnerText")]
 layout_mode = 0
 offset_left = 352.0
 offset_top = 176.0
@@ -6801,6 +6809,8 @@ text = "
 alignment = 0
 script = ExtResource("7_sqgdc")
 BattleSystemNode = NodePath("../../../..")
+DisableWithUi = false
+InnerText = NodePath("Text")
 
 [node name="Text" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Buttons/ButtonItem2" unique_id=1391494507]
 z_index = 1
@@ -6813,7 +6823,7 @@ theme_override_fonts/normal_font = ExtResource("27_jx8jv")
 theme_override_font_sizes/normal_font_size = 29
 text = "Neuron: Edible +20 HP"
 
-[node name="ButtonItem3" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=597030860 node_paths=PackedStringArray("BattleSystemNode")]
+[node name="ButtonItem3" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=597030860 node_paths=PackedStringArray("BattleSystemNode", "InnerText")]
 layout_mode = 0
 offset_left = 352.0
 offset_top = 248.0
@@ -6833,6 +6843,8 @@ text = "
 alignment = 0
 script = ExtResource("7_sqgdc")
 BattleSystemNode = NodePath("../../../..")
+DisableWithUi = false
+InnerText = NodePath("Text")
 
 [node name="Text" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Buttons/ButtonItem3" unique_id=801401796]
 z_index = 1
@@ -6845,7 +6857,7 @@ theme_override_fonts/normal_font = ExtResource("27_jx8jv")
 theme_override_font_sizes/normal_font_size = 29
 text = "Neuron: Edible +20 HP"
 
-[node name="ButtonItem4" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=1470625289 node_paths=PackedStringArray("BattleSystemNode")]
+[node name="ButtonItem4" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=1470625289 node_paths=PackedStringArray("BattleSystemNode", "InnerText")]
 layout_mode = 0
 offset_left = 352.0
 offset_top = 320.0
@@ -6865,6 +6877,8 @@ text = "
 alignment = 0
 script = ExtResource("7_sqgdc")
 BattleSystemNode = NodePath("../../../..")
+DisableWithUi = false
+InnerText = NodePath("Text")
 
 [node name="Text" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Buttons/ButtonItem4" unique_id=1950213616]
 z_index = 1
@@ -6877,7 +6891,7 @@ theme_override_fonts/normal_font = ExtResource("27_jx8jv")
 theme_override_font_sizes/normal_font_size = 29
 text = "Neuron: Edible +20 HP"
 
-[node name="ButtonItem5" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=1054876270 node_paths=PackedStringArray("BattleSystemNode")]
+[node name="ButtonItem5" type="Button" parent="BattleUi/ControlItemSelect/Buttons" unique_id=1054876270 node_paths=PackedStringArray("BattleSystemNode", "InnerText")]
 layout_mode = 0
 offset_left = 352.0
 offset_top = 392.0
@@ -6897,6 +6911,8 @@ text = "
 alignment = 0
 script = ExtResource("7_sqgdc")
 BattleSystemNode = NodePath("../../../..")
+DisableWithUi = false
+InnerText = NodePath("Text")
 
 [node name="Text" type="RichTextLabel" parent="BattleUi/ControlItemSelect/Buttons/ButtonItem5" unique_id=550935564]
 z_index = 1

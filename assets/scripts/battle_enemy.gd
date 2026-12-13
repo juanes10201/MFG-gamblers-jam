@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 			EnemieSprite.modulate.r = InitialModulate.r+(DamagedModulate.r-InitialModulate.r)*_ratio
 			EnemieSprite.modulate.b = InitialModulate.b+(DamagedModulate.b-InitialModulate.b)*_ratio
 			EnemieSprite.modulate.g = InitialModulate.g+(DamagedModulate.g-InitialModulate.g)*_ratio
-			EnemieSprite.modulate.a = InitialModulate.a+(DamagedModulate.a-InitialModulate.a)*_ratio
+			#EnemieSprite.modulate.a = InitialModulate.a+(DamagedModulate.a-InitialModulate.a)*_ratio
 			
 			EnemieSprite.material.set_shader_parameter("fps", InitialFpsAnim+(DamagedMaxFsp-InitialFpsAnim)*_ratio)
 		

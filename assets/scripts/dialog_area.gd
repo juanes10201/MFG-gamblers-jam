@@ -12,6 +12,8 @@ var TimesDone : int = 0
 @export var InteractAudio : AudioStreamPlayer
 @export var PlayAnim : AnimationPlayer
 
+@export var OnlyOnce : bool = false
+
 func _ready() -> void:
 	if(!InteractAudio &&  $AudioInteract):
 		InteractAudio = $AudioInteract
@@ -41,6 +43,7 @@ func dialog_ended() -> void:
 
 func start_dialog(Dialog : DialogicTimeline = DialogicAction) -> void:
 	if(!Dialog): Dialog = DialogicAction
+	if(OnlyOnce && TimesDone > 0): return
 	if(InteractAudio):
 		InteractAudio.play()
 	if(PauseAnimPlayer):
