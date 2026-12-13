@@ -27,6 +27,7 @@ shader_parameter/fps = 6.0
 shader_parameter/noise = SubResource("NoiseTexture2D_g1826")
 
 [node name="Enemy" unique_id=1512092004 instance=ExtResource("1_y3nux")]
+Name = "FATE"
 
 [node name="EnemySpriteShadow" parent="." index="3" unique_id=1010306304]
 material = SubResource("ShaderMaterial_aau3e")

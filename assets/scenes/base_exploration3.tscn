@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://l0rug11cilis" path="res://assets/nodes/enemy_battle.tscn" id="18_2kgv7"]
 [ext_resource type="PackedScene" uid="uid://6ylhdadmwh2a" path="res://assets/nodes/transition.tscn" id="19_o4l2l"]
 [ext_resource type="Script" uid="uid://cecnmn76q2chq" path="res://assets/scripts/area_animation_player.gd" id="22_3ohkf"]
+[ext_resource type="SpriteFrames" uid="uid://dvb7oha14qfrv" path="res://assets/resources/boss_sprite.tres" id="22_ib0ow"]
 [ext_resource type="Script" uid="uid://c0sqc74k461y4" path="res://assets/scripts/trail_2d.gd" id="24_2cjkj"]
 [ext_resource type="Texture2D" uid="uid://b7naai61krn17" path="res://assets/sprites/overworld/truma_b/truama_b4.png" id="24_3j574"]
 [ext_resource type="Shader" uid="uid://bnjelkjn0e8xc" path="res://assets/shaders/colorize.gdshader" id="25_ib0ow"]
@@ -1240,7 +1241,6 @@ TimeShowAttackSign = 2.0
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1182703649]
 
 [node name="Transition" parent="CanvasLayer" unique_id=1308687969 instance=ExtResource("19_o4l2l")]
-self_modulate = Color(1, 1, 1, 0)
 AutoPlayAnim = "fade_out_overworld"
 
 [node name="BlockDown" type="TileMapLayer" parent="." unique_id=406082862 groups=["navigation"]]
@@ -1269,13 +1269,14 @@ shape = SubResource("RectangleShape2D_6sei7")
 [node name="EnemyBattle2" parent="." unique_id=972548065 node_paths=PackedStringArray("ChaseRect", "PlayCutscene") instance=ExtResource("18_2kgv7")]
 z_index = 1
 position = Vector2(1772, 727)
-EnemyEncounterId = 1
+EnemyEncounterId = 10
 EnemyEncounter = "FinalBoss"
 MaxSpeed = 600.0
 Acc = 800.0
 InitialSpeed = 0.0
 MaxDistancePlayer = 1000.0
 ReloadPathTime = 0.3
+EnemyType = 5
 DetectDirection = 2
 DragMovement = true
 ChaseRect = NodePath("../CanvasLayer2/ChaseRect")
@@ -1287,6 +1288,18 @@ rotation = 3.1415927
 [node name="CollisionShape2D2" parent="EnemyBattle2/FindPlayerArea" index="1" unique_id=1861681307]
 position = Vector2(-6.749756, 189)
 shape = SubResource("RectangleShape2D_b2oqj")
+
+[node name="Type0" parent="EnemyBattle2/Types" parent_id_path=PackedInt32Array(972548065, 405943216) index="0" unique_id=259589821]
+visible = false
+
+[node name="Type5" parent="EnemyBattle2/Types" parent_id_path=PackedInt32Array(972548065, 405943216) index="5" unique_id=662139105]
+visible = true
+
+[node name="Trail2D" parent="EnemyBattle2" index="7" unique_id=1394217941 node_paths=PackedStringArray("MainSprite")]
+MainSprite = NodePath("../Types/Type5/MoveSprite")
+
+[node name="SpriteTrail" parent="EnemyBattle2/Trail2D" index="0" unique_id=1924765505]
+sprite_frames = ExtResource("22_ib0ow")
 
 [node name="TruamaB4" type="Sprite2D" parent="EnemyBattle2" unique_id=325286103]
 modulate = Color(1, 1, 1, 0)
@@ -1380,16 +1393,14 @@ animation = &"idle_down"
 root_node = NodePath("../EnemyBattle2/TruamaB4")
 libraries/ = SubResource("AnimationLibrary_pqhk3")
 
-[node name="AreaAnimationPlayer3" type="Area2D" parent="." unique_id=1401499887 node_paths=PackedStringArray("AnimPlayer", "ShowBody")]
+[node name="AreaAnimationPlayer3" type="Area2D" parent="." unique_id=1401499887 node_paths=PackedStringArray("AnimPlayer")]
 position = Vector2(1950, -463)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("22_3ohkf")
 AnimPlayer = NodePath("AnimPlayer")
-id = 5
-OnlyOnce = false
+OnlyOnceAllGame = false
 Anim = "BodyEntered2"
-ShowBody = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaAnimationPlayer3" unique_id=746913861]
 position = Vector2(-171.25, 693)

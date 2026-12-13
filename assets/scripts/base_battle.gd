@@ -88,9 +88,16 @@ func go_next_enemie_wave() -> void:
 
 func won_batle() -> void:
 	EnabledUi = false
-	Dialogic.start(won_dialog)
-	Dialogic.timeline_ended.connect(ended_dialog_won_battle)
-	play_transition("fade_in_win")
+	if(!FinalBoss):
+		Dialogic.start(won_dialog)
+		Dialogic.timeline_ended.connect(ended_dialog_won_battle)
+		play_transition("fade_in_win")
+	else:
+		#$AnimEndCutscene.start("EndGame")
+		play_transition("fade_in_slow")
+		await get_tree().create_timer(4.0).timeout
+		Global.change_to_scene("res://assets/scenes/end_cutscene.tscn")
+		
 
 func ended_dialog_won_battle() -> void:
 	Dialogic.timeline_ended.disconnect(ended_dialog_won_battle)

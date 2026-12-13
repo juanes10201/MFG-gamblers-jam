@@ -30,6 +30,7 @@ shader_parameter/fps = 6.0
 shader_parameter/noise = SubResource("NoiseTexture2D_5wniq")
 
 [node name="Enemy" unique_id=1512092004 instance=ExtResource("1_5f3cl")]
+Name = "Remordere"
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=566276907]
 position = Vector2(1.25, 9.25)

@@ -27,6 +27,7 @@ shader_parameter/fps = 6.0
 shader_parameter/noise = SubResource("NoiseTexture2D_q62w3")
 
 [node name="Enemy" unique_id=1512092004 instance=ExtResource("1_q736c")]
+Name = "Anthro"
 Life = 40
 IdleAnim = "Idle_Fly"
 

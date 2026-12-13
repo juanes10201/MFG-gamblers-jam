@@ -1,6 +1,6 @@
 extends Node
 
-@onready var LoadTutorial : bool = !OS.has_feature("editor")
+@onready var LoadTutorial : bool = true#!OS.has_feature("editor")
 
 var return_overworld_scene: String = ""
 var was_player_cached : bool = false

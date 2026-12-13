@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b0ggdgvmmpsnq"]
+
+[ext_resource type="Shader" uid="uid://br6adnk8xdr4s" path="res://assets/shaders/hue_control.gdshader" id="1_eqr3f"]
+[ext_resource type="Texture2D" uid="uid://3dfhh5pvih67" path="res://assets/sprites/ui/mainmenu/button_unselected.png" id="2_fp5t6"]
+[ext_resource type="Script" uid="uid://dgi0pmdssawjx" path="res://assets/scripts/ui/main_menu_button.gd" id="3_ac87l"]
+[ext_resource type="Texture2D" uid="uid://ctn5hm1mbpmxh" path="res://assets/sprites/ui/mainmenu/button_selected.png" id="4_o8ftu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tp4c4"]
+shader = ExtResource("1_eqr3f")
+shader_parameter/hue_shift = 0.96
+
+[node name="MainMenuButton" type="TextureButton" unique_id=2058009073]
+material = SubResource("ShaderMaterial_tp4c4")
+offset_left = 404.5
+offset_top = 316.0
+offset_right = 756.5
+offset_bottom = 389.0
+texture_normal = ExtResource("2_fp5t6")
+script = ExtResource("3_ac87l")
+metadata/_edit_use_anchors_ = true
+
+[node name="SpriteSelected" type="Sprite2D" parent="." unique_id=1267135906]
+position = Vector2(175.5, 36)
+texture = ExtResource("4_o8ftu")

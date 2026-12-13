@@ -27,6 +27,7 @@ shader_parameter/fps = 6.0
 shader_parameter/noise = SubResource("NoiseTexture2D_q3gyl")
 
 [node name="Enemy" unique_id=1512092004 instance=ExtResource("1_1wqu3")]
+Name = "Thanatophobia"
 
 [node name="EnemySpriteShadow" parent="." index="3" unique_id=1010306304]
 position = Vector2(-145, -140)

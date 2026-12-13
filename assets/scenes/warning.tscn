@@ -8,7 +8,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/RichTextLabel:modulate")
+tracks/0/path = NodePath("CanvasLayer/Regular/RichTextLabel:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -24,7 +24,7 @@ length = 3.0000000000000004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/RichTextLabel:modulate")
+tracks/0/path = NodePath("CanvasLayer/Regular:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -46,11 +46,51 @@ NextScenePath = "res://assets/scenes/intro.tscn"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=850878729]
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1781069201]
+[node name="Regular" type="Node2D" parent="CanvasLayer" unique_id=1571960797]
+modulate = Color(1, 1, 1, 0)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Regular" unique_id=1781069201]
+visible = false
 offset_left = 352.0
 offset_top = 88.0
 offset_right = 840.0
 offset_bottom = 544.0
+theme_override_fonts/normal_font = ExtResource("1_kpsem")
+theme_override_font_sizes/normal_font_size = 38
+text = "WARNING:
+- This game contains FLASHING LIGHTS
+
+- Treats very sensible subjects like: DEATH, Disseases, and has stylized Body Horror
+
+- This is a very personal game, it was not made as a way to judge, or make fun/satire.
+
+- Everything in this game is Fiction.
+
+Thanks, i hope you enjoy has much as we did making it!
+
+Press enter to continue"
+
+[node name="Browser" type="Node2D" parent="CanvasLayer/Regular" unique_id=408020927]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Regular/Browser" unique_id=1372386383]
+offset_left = 616.0
+offset_top = 80.0
+offset_right = 1104.0
+offset_bottom = 536.0
+theme_override_fonts/normal_font = ExtResource("1_kpsem")
+theme_override_font_sizes/normal_font_size = 38
+text = "THIS GAME HEAVILY USES SHADERS
+AND PROBABLY WON'T RUN WELL ON BROWSER
+
+THE INTENTED EXPERIENCE IS BY RUNNING THE EXECUTABLE
+
+thanks!"
+
+[node name="RichTextLabelBrowser" type="RichTextLabel" parent="CanvasLayer/Regular/Browser" unique_id=1502948773]
+offset_left = 112.0
+offset_top = 72.0
+offset_right = 600.0
+offset_bottom = 528.0
 theme_override_fonts/normal_font = ExtResource("1_kpsem")
 theme_override_font_sizes/normal_font_size = 38
 text = "WARNING:

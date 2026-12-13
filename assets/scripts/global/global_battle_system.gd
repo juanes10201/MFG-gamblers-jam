@@ -42,7 +42,7 @@ var LastWavePlayer : int = 0
 var PlayerCanEscape : bool = false
 
 func start_fight(EnemyId : int, Encounter : String) -> void:
-	var _dic_encounter : Dictionary = PossibleEnemyEncounters[Encounter]
+	var _dic_encounter : Dictionary = PossibleEnemyEncounters[Encounter] if PossibleEnemyEncounters.has(Encounter) else PossibleEnemyEncounters["Regular"]
 	CurrentEnemyEncounterPath = _dic_encounter["Path"]
 	CurrentAttackPattern = _dic_encounter["Patterns"].duplicate()
 	if(_dic_encounter.has("CanEscape")):

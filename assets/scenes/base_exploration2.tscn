@@ -1670,7 +1670,7 @@ volume_db = 6.0
 
 [node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("13_1xpdk")]
 y_sort_enabled = true
-position = Vector2(400, -164)
+position = Vector2(400, -152)
 collision_layer = 2
 PlayAmbiance = "memory_ambiance"
 
@@ -1741,7 +1741,6 @@ DistractedDistanceEnd = 350.0
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1182703649]
 
 [node name="Transition" parent="CanvasLayer" unique_id=1308687969 instance=ExtResource("18_j0mw6")]
-self_modulate = Color(1, 1, 1, 0)
 AutoPlayAnim = "fade_out_overworld"
 
 [node name="AreaAnimationPlayer" type="Area2D" parent="." unique_id=586929959 node_paths=PackedStringArray("AnimPlayer")]
@@ -1878,6 +1877,7 @@ collision_mask = 2
 DialogicAction = ExtResource("25_fikm1")
 PauseAnimPlayer = NodePath("AnimationPlayer")
 PlayAnim = NodePath("AnimationPlayer")
+OpensDoor = true
 
 [node name="PlayerOrdering" type="Node2D" parent="DialogArea3" unique_id=1389132159]
 y_sort_enabled = true
@@ -1916,11 +1916,11 @@ DistractedDistanceEnd = 350.0
 [node name="FindPlayerArea" parent="EnemyBattle2" index="0" unique_id=66547803]
 rotation = 4.712389
 
+[node name="Type0" parent="EnemyBattle2/Types" parent_id_path=PackedInt32Array(1613140383, 405943216) index="0" unique_id=259589821]
+visible = false
+
 [node name="Type2" parent="EnemyBattle2/Types" parent_id_path=PackedInt32Array(1613140383, 405943216) index="2" unique_id=876565359]
 visible = true
-
-[node name="Type5" parent="EnemyBattle2/Types" parent_id_path=PackedInt32Array(1613140383, 405943216) index="5" unique_id=662139105]
-visible = false
 
 [node name="Trail2D" parent="EnemyBattle2" index="7" unique_id=1394217941 node_paths=PackedStringArray("MainSprite")]
 MainSprite = NodePath("../Types/Type2/MoveSprite")
@@ -1948,11 +1948,11 @@ DistractedDistanceEnd = 350.0
 [node name="FindPlayerArea" parent="EnemyBattle3" index="0" unique_id=66547803]
 rotation = 1.5707964
 
+[node name="Type0" parent="EnemyBattle3/Types" parent_id_path=PackedInt32Array(1140435658, 405943216) index="0" unique_id=259589821]
+visible = false
+
 [node name="Type3" parent="EnemyBattle3/Types" parent_id_path=PackedInt32Array(1140435658, 405943216) index="3" unique_id=890801204]
 visible = true
-
-[node name="Type5" parent="EnemyBattle3/Types" parent_id_path=PackedInt32Array(1140435658, 405943216) index="5" unique_id=662139105]
-visible = false
 
 [node name="Trail2D" parent="EnemyBattle3" index="7" unique_id=1394217941 node_paths=PackedStringArray("MainSprite")]
 MainSprite = NodePath("../Types/Type3/MoveSprite")
@@ -2063,14 +2063,14 @@ rotation = 4.712389
 position = Vector2(-6.75, 152)
 shape = SubResource("RectangleShape2D_axod6")
 
+[node name="Type0" parent="EnemyBattle9/Types" parent_id_path=PackedInt32Array(1757313351, 405943216) index="0" unique_id=259589821]
+visible = false
+
 [node name="Type4" parent="EnemyBattle9/Types" parent_id_path=PackedInt32Array(1757313351, 405943216) index="4" unique_id=1570441216]
 visible = true
 
 [node name="MoveSprite" parent="EnemyBattle9/Types/Type4" index="1" unique_id=1232932540]
 material = SubResource("ShaderMaterial_1xpdk")
-
-[node name="Type5" parent="EnemyBattle9/Types" parent_id_path=PackedInt32Array(1757313351, 405943216) index="5" unique_id=662139105]
-visible = false
 
 [node name="Trail2D" parent="EnemyBattle9" index="7" unique_id=1394217941 node_paths=PackedStringArray("MainSprite")]
 MainSprite = NodePath("../Types/Type4/MoveSprite")
@@ -2110,14 +2110,14 @@ position = Vector2(-1, -1)
 position = Vector2(-6.749878, 133)
 shape = SubResource("RectangleShape2D_vcde8")
 
+[node name="Type0" parent="EnemyBattle10/Types" parent_id_path=PackedInt32Array(1314201961, 405943216) index="0" unique_id=259589821]
+visible = false
+
 [node name="Type4" parent="EnemyBattle10/Types" parent_id_path=PackedInt32Array(1314201961, 405943216) index="4" unique_id=1570441216]
 visible = true
 
 [node name="MoveSprite" parent="EnemyBattle10/Types/Type4" index="1" unique_id=1232932540]
 material = SubResource("ShaderMaterial_nra8j")
-
-[node name="Type5" parent="EnemyBattle10/Types" parent_id_path=PackedInt32Array(1314201961, 405943216) index="5" unique_id=662139105]
-visible = false
 
 [node name="Trail2D" parent="EnemyBattle10" index="7" unique_id=1394217941 node_paths=PackedStringArray("MainSprite")]
 MainSprite = NodePath("../Types/Type4/MoveSprite")
@@ -2135,7 +2135,7 @@ material = SubResource("ShaderMaterial_lgg78")
 position = Vector2(-360, 800)
 collision_layer = 32
 EnemyEncounterId = 5
-EnemyEncounter = "Multiple-Half`"
+EnemyEncounter = "Multiple-Half"
 MaxSpeed = 520.0
 Acc = 800.0
 InitialSpeed = 0.0
@@ -2151,14 +2151,14 @@ DistractedDistanceEnd = 100.0
 position = Vector2(-1, 136)
 shape = SubResource("RectangleShape2D_hfjg8")
 
+[node name="Type0" parent="EnemyBattle6/Types" parent_id_path=PackedInt32Array(703191870, 405943216) index="0" unique_id=259589821]
+visible = false
+
 [node name="Type4" parent="EnemyBattle6/Types" parent_id_path=PackedInt32Array(703191870, 405943216) index="4" unique_id=1570441216]
 visible = true
 
 [node name="MoveSprite" parent="EnemyBattle6/Types/Type4" index="1" unique_id=1232932540]
 material = SubResource("ShaderMaterial_hb4m6")
-
-[node name="Type5" parent="EnemyBattle6/Types" parent_id_path=PackedInt32Array(703191870, 405943216) index="5" unique_id=662139105]
-visible = false
 
 [node name="Trail2D" parent="EnemyBattle6" index="7" unique_id=1394217941 node_paths=PackedStringArray("MainSprite")]
 MainSprite = NodePath("../Types/Type4/MoveSprite")
@@ -2176,7 +2176,7 @@ material = SubResource("ShaderMaterial_lgg78")
 position = Vector2(104, 136)
 collision_layer = 32
 EnemyEncounterId = 5
-EnemyEncounter = "Multiple-Half`"
+EnemyEncounter = "Multiple-Half"
 MaxSpeed = 520.0
 Acc = 800.0
 InitialSpeed = 0.0
@@ -2196,14 +2196,14 @@ rotation = 1.5707964
 position = Vector2(-1, 136)
 shape = SubResource("RectangleShape2D_hfjg8")
 
+[node name="Type0" parent="EnemyBattle11/Types" parent_id_path=PackedInt32Array(362439336, 405943216) index="0" unique_id=259589821]
+visible = false
+
 [node name="Type4" parent="EnemyBattle11/Types" parent_id_path=PackedInt32Array(362439336, 405943216) index="4" unique_id=1570441216]
 visible = true
 
 [node name="MoveSprite" parent="EnemyBattle11/Types/Type4" index="1" unique_id=1232932540]
 material = SubResource("ShaderMaterial_hb4m6")
-
-[node name="Type5" parent="EnemyBattle11/Types" parent_id_path=PackedInt32Array(362439336, 405943216) index="5" unique_id=662139105]
-visible = false
 
 [node name="Trail2D" parent="EnemyBattle11" index="7" unique_id=1394217941 node_paths=PackedStringArray("MainSprite")]
 MainSprite = NodePath("../Types/Type4/MoveSprite")
@@ -2242,14 +2242,14 @@ rotation = 1.5707964
 position = Vector2(-1, 136)
 shape = SubResource("RectangleShape2D_hfjg8")
 
+[node name="Type0" parent="EnemyBattle7/Types" parent_id_path=PackedInt32Array(1751820076, 405943216) index="0" unique_id=259589821]
+visible = false
+
 [node name="Type4" parent="EnemyBattle7/Types" parent_id_path=PackedInt32Array(1751820076, 405943216) index="4" unique_id=1570441216]
 visible = true
 
 [node name="MoveSprite" parent="EnemyBattle7/Types/Type4" index="1" unique_id=1232932540]
 material = SubResource("ShaderMaterial_hb4m6")
-
-[node name="Type5" parent="EnemyBattle7/Types" parent_id_path=PackedInt32Array(1751820076, 405943216) index="5" unique_id=662139105]
-visible = false
 
 [node name="Trail2D" parent="EnemyBattle7" index="7" unique_id=1394217941 node_paths=PackedStringArray("MainSprite")]
 MainSprite = NodePath("../Types/Type4/MoveSprite")
@@ -2282,6 +2282,7 @@ position = Vector2(1792, 1648)
 collision_layer = 2
 collision_mask = 2
 DialogicAction = ExtResource("32_vcde8")
+ActivateF9 = true
 
 [node name="PlayerOrdering" type="Node2D" parent="DialogArea4" unique_id=1752254012]
 y_sort_enabled = true

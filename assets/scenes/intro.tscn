@@ -675,6 +675,7 @@ position = Vector2(0, -295)
 collision_layer = 2
 collision_mask = 2
 DialogicAction = ExtResource("8_ugdp1")
+ActivateF9 = true
 
 [node name="PlayerOrdering" type="Node2D" parent="DialogArea" unique_id=1506968144]
 y_sort_enabled = true

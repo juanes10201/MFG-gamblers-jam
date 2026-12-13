@@ -1,18 +1,83 @@
 [gd_scene format=3 uid="uid://dos81xwpna1xx"]
 
+[ext_resource type="Script" uid="uid://cdi0q5sppcfvj" path="res://assets/scripts/end_cutscene.gd" id="1_76re3"]
 [ext_resource type="Script" uid="uid://boihkmpchxsgs" path="res://assets/scripts/editor_only.gd" id="1_iryp3"]
 [ext_resource type="Shader" uid="uid://cwx423wvhvuev" path="res://assets/shaders/squiggle2.gdshader" id="2_o0v3j"]
 [ext_resource type="Texture2D" uid="uid://c7pmw8nfdxr2e" path="res://assets/sprites/bg/lake-move-sheet.png" id="4_54ai1"]
 [ext_resource type="Texture2D" uid="uid://fhptmogg7hbu" path="res://assets/sprites/bg/endlake.png" id="7_dccdj"]
 [ext_resource type="Texture2D" uid="uid://b1o8p7yhk43ok" path="res://assets/sprites/overworld/drop_shadow.png" id="8_r2dng"]
 [ext_resource type="Texture2D" uid="uid://dervlgs8o6ush" path="res://assets/sprites/overworld/char_sprites/end-cutscene.png" id="8_v3ci2"]
+[ext_resource type="FontFile" uid="uid://dm4robxqhrct7" path="res://assets/fonts/speedtickers-fonts/pixelart/Coder's Crux 2.ttf" id="9_jfk6x"]
 [ext_resource type="Script" uid="uid://byydjff0uanvs" path="res://assets/scripts/camera.gd" id="10_c01y6"]
+[ext_resource type="FontFile" uid="uid://du1fhb4w0oxp8" path="res://assets/fonts/speedtickers-fonts/pixelart/Coder's Crux.otf" id="10_pi7lu"]
+[ext_resource type="AudioStream" uid="uid://b630p0ilvaynd" path="res://assets/music/Vals la Pasión.mp3" id="11_dccdj"]
 
 [sub_resource type="Gradient" id="Gradient_4vy3y"]
 colors = PackedColorArray(0.34822565, 4.65665e-06, 0.24054417, 1, 0.071945585, 0.1374276, 0.4055546, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_gj0p3"]
 gradient = SubResource("Gradient_4vy3y")
+
+[sub_resource type="Animation" id="Animation_76re3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerBg:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Credits:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_jfk6x"]
+resource_name = "Start"
+length = 9.61
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerBg:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.46666667, 6.6666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Credits:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 4.6666665, 4.9333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pi7lu"]
+_data = {
+&"RESET": SubResource("Animation_76re3"),
+&"Start": SubResource("Animation_jfk6x")
+}
 
 [sub_resource type="Gradient" id="Gradient_iryp3"]
 
@@ -287,7 +352,8 @@ animations = [{
 "speed": 0.2
 }]
 
-[node name="BaseExploration" type="Node2D" unique_id=1339665971]
+[node name="EndCutscene" type="Node2D" unique_id=1339665971]
+script = ExtResource("1_76re3")
 
 [node name="EditorBg" type="Sprite2D" parent="." unique_id=1606340021]
 visible = false
@@ -301,33 +367,67 @@ script = ExtResource("1_iryp3")
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=993504817]
 layer = -1
 
-[node name="Endlake" type="Sprite2D" parent="." unique_id=1491506935]
-visible = false
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=146089243]
+libraries/ = SubResource("AnimationLibrary_pi7lu")
+autoplay = &"Start"
+
+[node name="MusicTango" type="AudioStreamPlayer" parent="." unique_id=1237319852]
+stream = ExtResource("11_dccdj")
+
+[node name="PlayerBg" type="Node2D" parent="." unique_id=558894229]
+
+[node name="Endlake" type="Sprite2D" parent="PlayerBg" unique_id=1491506935]
 material = SubResource("ShaderMaterial_4h04t")
+position = Vector2(149, 0)
 texture = ExtResource("7_dccdj")
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1476011153]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="PlayerBg" unique_id=1476011153]
+visible = false
 position = Vector2(0, 35)
-scale = Vector2(2.25, 2.25)
 sprite_frames = SubResource("SpriteFrames_p2xam")
+autoplay = "default"
 frame_progress = 0.42170954
 
-[node name="DropShadow" type="Sprite2D" parent="." unique_id=2108124136]
+[node name="DropShadow" type="Sprite2D" parent="PlayerBg" unique_id=2108124136]
 modulate = Color(0.15487596, 0.154876, 0.15487596, 1)
-position = Vector2(-2, 163)
+position = Vector2(147, 163)
 scale = Vector2(2, 2)
 texture = ExtResource("8_r2dng")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1351464704]
-position = Vector2(4, 151)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PlayerBg" unique_id=1351464704]
+position = Vector2(153, 151)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_sw3el")
 autoplay = "default"
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=836210363]
+[node name="Camera2D" type="Camera2D" parent="PlayerBg" unique_id=836210363]
 zoom = Vector2(1.47, 1.47)
 limit_left = -4528
 limit_top = -2805
 limit_right = 5848
 limit_bottom = 3584
 script = ExtResource("10_c01y6")
+
+[node name="Credits" type="Node2D" parent="." unique_id=685909256]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Credits" unique_id=1733158576]
+offset_left = -376.0
+offset_top = -142.0
+offset_right = 8.0
+offset_bottom = 557.0
+theme_override_fonts/normal_font = ExtResource("9_jfk6x")
+theme_override_font_sizes/normal_font_size = 23
+text = "Thank you so much for playing through the full game!"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Credits" unique_id=1641943139]
+offset_left = -374.0
+offset_top = -100.0
+offset_right = -21.0
+offset_bottom = 599.0
+theme_override_fonts/normal_font = ExtResource("10_pi7lu")
+theme_override_font_sizes/normal_font_size = 25
+text = "Code, Game Design, Music and Sound Design by Juan Esteban
+
+Enemies Battle Art and Dialog Boxes by Lorenzo Bercellini
+
+Overworld Sprites by Courtney Xenith"

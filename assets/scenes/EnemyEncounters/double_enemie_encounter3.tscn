@@ -9,7 +9,6 @@
 modulate = Color(0.88259906, 0.8641778, 0.9524382, 1)
 position = Vector2(418.00003, -130)
 scale = Vector2(0.725, 0.725)
-Name = "idk"
 MoveAttackReference = NodePath("MoveAttackReference2")
 
 [node name="MoveAttackReference2" type="Marker2D" parent="Enemy3" unique_id=1537856457]
@@ -23,4 +22,3 @@ Life = 50
 
 [node name="Enemy2" parent="." unique_id=16169875 instance=ExtResource("2_8t386")]
 position = Vector2(461, -49)
-Name = "idk"

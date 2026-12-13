@@ -1,0 +1,369 @@
+[gd_scene format=3 uid="uid://bs2wmc30cshh2"]
+
+[ext_resource type="FontFile" uid="uid://cdyxc1hcon2vw" path="res://assets/fonts/mplus-1m-bold.ttf" id="1_57ux2"]
+[ext_resource type="Script" uid="uid://bh7qdk3wxtrul" path="res://assets/scripts/ui/main_menu.gd" id="1_uek13"]
+[ext_resource type="Shader" uid="uid://cwx423wvhvuev" path="res://assets/shaders/squiggle2.gdshader" id="2_f2xsc"]
+[ext_resource type="Texture2D" uid="uid://byqbvj4s0o5vi" path="res://assets/sprites/ui/mainmenu/select-bg.png" id="3_v71do"]
+[ext_resource type="Shader" uid="uid://bwicrj6dfsdtt" path="res://assets/shaders/earthbound_shader.gdshader" id="4_f2xsc"]
+[ext_resource type="Texture2D" uid="uid://cj6ymxm7xtsjy" path="res://assets/sprites/ui/mainmenu/title.png" id="4_xmmar"]
+[ext_resource type="Texture2D" uid="uid://coicoijyo12tx" path="res://assets/sprites/ui/mainmenu/menu_box.png" id="6_xmmar"]
+[ext_resource type="PackedScene" uid="uid://b0ggdgvmmpsnq" path="res://assets/nodes/Ui/main_menu_button.tscn" id="7_ej4af"]
+[ext_resource type="FontFile" uid="uid://dhcb1iar36vwp" path="res://assets/fonts/mplus-1m-medium.ttf" id="9_tp4c4"]
+[ext_resource type="Shader" uid="uid://cwp7wee2w8kb8" path="res://assets/shaders/eartbound-expanded.gdshader" id="9_uek13"]
+[ext_resource type="Texture2D" uid="uid://dyltqrl2claue" path="res://assets/sprites/bg/hypnos-thanatos.png" id="10_fntub"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4hf8p"]
+shader = ExtResource("9_uek13")
+shader_parameter/EnableEffects = true
+shader_parameter/total_opacity = 0.23
+shader_parameter/horizontal_oscillation = 0.010000000475
+shader_parameter/vertical_oscillation = 0.01
+shader_parameter/scanline_wave_frequency = 40.0
+shader_parameter/scanline_wave_speed = 2.0
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(0, 0)
+shader_parameter/hue_shift_speed = 0.0
+shader_parameter/hue_strength = 0.0
+shader_parameter/hue_shift = 0.0
+shader_parameter/blend_mode = 20
+shader_parameter/base_source = 1
+shader_parameter/layer_source = 0
+shader_parameter/blend_color = Color(1, 1, 1, 1)
+shader_parameter/blend_uv_scale = Vector2(1, 1)
+shader_parameter/blend_uv_offset = Vector2(0, 0)
+shader_parameter/opacity = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_p2xam"]
+frequency = 0.0355
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sw3el"]
+noise = SubResource("FastNoiseLite_p2xam")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_md8ho"]
+shader = ExtResource("2_f2xsc")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 0.62
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_sw3el")
+shader_parameter/hue_shift = 0.0
+shader_parameter/pixelate = true
+shader_parameter/pixel_size = 3.54000012065
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_57ux2"]
+shader = ExtResource("4_f2xsc")
+shader_parameter/horizontal_oscillation = 0.002000000095
+shader_parameter/vertical_oscillation = 0.010000000475
+shader_parameter/scanline_wave_frequency = 40.0
+shader_parameter/scanline_wave_speed = 0.20000000298024
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1920, 1080)
+shader_parameter/hue_shift_speed = 0.249999994412
+shader_parameter/hue_strength = 0.0499999988824
+shader_parameter/hue_shift = 0.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tp4c4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uek13"]
+shader = ExtResource("2_f2xsc")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/fps = 6.0
+shader_parameter/noise = SubResource("NoiseTexture2D_tp4c4")
+shader_parameter/hue_shift = 0.0
+shader_parameter/pixelate = false
+shader_parameter/pixel_size = 4.0
+
+[node name="MainMenu" type="Node2D" unique_id=595210093 node_paths=PackedStringArray("menu_pages")]
+script = ExtResource("1_uek13")
+game_chapters_paths = Array[Array]([["Intro", "res://assets/scenes/intro.tscn"], ["World 1", "res://assets/scenes/base_exploration.tscn"], ["World 2", "res://assets/scenes/base_exploration1.tscn"], ["Intermission", "res://assets/scenes/intermission.tscn"], ["World 3", "res://assets/scenes/base_exploration2.tscn"], ["Final Boss", ""]])
+menu_pages = [NodePath("CanvasLayer/InitialMenu"), NodePath("CanvasLayer/InitialMenu2")]
+
+[node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=646218221]
+layer = 2
+
+[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer3" unique_id=763268109]
+material = SubResource("ShaderMaterial_4hf8p")
+position = Vector2(544.00006, 304)
+scale = Vector2(2.4384387, 2.4384384)
+texture = ExtResource("10_fntub")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1996946718]
+
+[node name="Bg" type="Node2D" parent="CanvasLayer" unique_id=94424368]
+position = Vector2(-137.99997, -80.99999)
+scale = Vector2(1.29, 1.29)
+
+[node name="ItchPage" type="Sprite2D" parent="CanvasLayer/Bg" unique_id=2031418920]
+material = SubResource("ShaderMaterial_md8ho")
+position = Vector2(552, 311)
+texture = ExtResource("3_v71do")
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Bg" unique_id=124203832]
+offset_left = 237.0
+offset_top = -55.038773
+offset_right = 867.0
+offset_bottom = 633.3334
+color = Color(0, 0, 0, 0.24705882)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Bg" unique_id=1751399227]
+offset_left = 237.0
+offset_top = 116.0
+offset_right = 867.0
+offset_bottom = 276.0
+color = Color(0.91010714, 0.8286006, 0.88965803, 0.7764706)
+
+[node name="Title" type="Sprite2D" parent="CanvasLayer/Bg" unique_id=493142599]
+material = SubResource("ShaderMaterial_57ux2")
+position = Vector2(551, 201.815)
+scale = Vector2(0.885, 0.885)
+texture = ExtResource("4_xmmar")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1037331577]
+offset_right = 184.0
+offset_bottom = 56.0
+theme_override_fonts/normal_font = ExtResource("1_57ux2")
+
+[node name="InitialMenu" type="Node2D" parent="CanvasLayer" unique_id=2055586116]
+position = Vector2(127.755, 72)
+scale = Vector2(0.765, 0.765)
+
+[node name="MenuBox" type="Sprite2D" parent="CanvasLayer/InitialMenu" unique_id=1731702252]
+modulate = Color(0.34486452, 0.5784306, 0.47562563, 1)
+material = SubResource("ShaderMaterial_uek13")
+position = Vector2(580.5, 468)
+texture = ExtResource("6_xmmar")
+
+[node name="MainMenuButton" parent="CanvasLayer/InitialMenu" unique_id=2058009073 instance=ExtResource("7_ej4af")]
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu/MainMenuButton" unique_id=993242285]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 41
+text = "New Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MainMenuButton2" parent="CanvasLayer/InitialMenu" unique_id=730156220 instance=ExtResource("7_ej4af")]
+offset_top = 392.82925
+offset_bottom = 465.82925
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu/MainMenuButton2" unique_id=1158847922]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 41
+text = "Continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MainMenuButton3" parent="CanvasLayer/InitialMenu" unique_id=983719583 instance=ExtResource("7_ej4af")]
+offset_top = 473.31683
+offset_bottom = 546.31683
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu/MainMenuButton3" unique_id=1949929570]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.016706076
+anchor_bottom = -0.016706076
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 41
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MainMenuButton4" parent="CanvasLayer/InitialMenu" unique_id=1159406116 instance=ExtResource("7_ej4af")]
+offset_left = 404.87805
+offset_top = 551.2195
+offset_right = 756.87805
+offset_bottom = 624.2195
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu/MainMenuButton4" unique_id=617884537]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 41
+text = "Quit Game
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="InitialMenu2" type="Node2D" parent="CanvasLayer" unique_id=447227123]
+position = Vector2(127.755, 72)
+scale = Vector2(0.765, 0.765)
+
+[node name="MenuBox" type="Sprite2D" parent="CanvasLayer/InitialMenu2" unique_id=1637116767]
+modulate = Color(0.34486452, 0.5784306, 0.47562563, 1)
+material = SubResource("ShaderMaterial_uek13")
+position = Vector2(580.7124, 470.58826)
+scale = Vector2(1.8665006, 1.0943913)
+texture = ExtResource("6_xmmar")
+
+[node name="GameCategoryGoBack" parent="CanvasLayer/InitialMenu2" unique_id=1706539345 instance=ExtResource("7_ej4af")]
+offset_left = 397.70587
+offset_top = 554.2484
+offset_right = 749.7058
+offset_bottom = 627.2484
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu2/GameCategoryGoBack" unique_id=962113628]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 41
+text = "Go back"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GameCategory0" parent="CanvasLayer/InitialMenu2" unique_id=1608273744 instance=ExtResource("7_ej4af")]
+offset_left = 227.51303
+offset_top = 302.35294
+offset_right = 579.51306
+offset_bottom = 375.35294
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu2/GameCategory0" unique_id=1038922362]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 41
+text = "Intro"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GameCategory2" parent="CanvasLayer/InitialMenu2" unique_id=7054605 instance=ExtResource("7_ej4af")]
+offset_left = 227.51306
+offset_top = 379.1822
+offset_right = 579.51306
+offset_bottom = 452.1822
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu2/GameCategory2" unique_id=1104487066]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 41
+text = "Chapter 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GameCategory3" parent="CanvasLayer/InitialMenu2" unique_id=1192993475 instance=ExtResource("7_ej4af")]
+offset_left = 227.51303
+offset_top = 459.66977
+offset_right = 579.51306
+offset_bottom = 532.6698
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu2/GameCategory3" unique_id=1412968957]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.016706076
+anchor_bottom = -0.016706076
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 41
+text = "Chapter 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GameCategory4" parent="CanvasLayer/InitialMenu2" unique_id=1994764142 instance=ExtResource("7_ej4af")]
+offset_left = 585.94116
+offset_top = 303.26797
+offset_right = 937.94116
+offset_bottom = 376.26794
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu2/GameCategory4" unique_id=1628307868]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 41
+text = "Intermission"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MainMenuButton5" parent="CanvasLayer/InitialMenu2" unique_id=1098885491 instance=ExtResource("7_ej4af")]
+offset_left = 585.94116
+offset_top = 379.085
+offset_right = 937.94116
+offset_bottom = 452.08493
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu2/MainMenuButton5" unique_id=1039433708]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 41
+text = "Chapter 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MainMenuButton6" parent="CanvasLayer/InitialMenu2" unique_id=179471877 instance=ExtResource("7_ej4af")]
+offset_left = 585.94116
+offset_top = 460.13074
+offset_right = 937.94116
+offset_bottom = 533.1307
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu2/MainMenuButton6" unique_id=1461418776]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 41
+text = "Final Boss"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MainMenuAnim" type="AnimationPlayer" parent="." unique_id=1261989207]
+
+[connection signal="button_up" from="CanvasLayer/InitialMenu/MainMenuButton" to="." method="_on_main_menu_button_button_up"]
+[connection signal="button_up" from="CanvasLayer/InitialMenu/MainMenuButton2" to="." method="_on_main_menu_button_2_button_up"]

@@ -2,16 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://cko8nf0m6hyc8" path="res://assets/nodes/Enemy/final_boss_enemy.tscn" id="1_4e8y5"]
 [ext_resource type="Script" uid="uid://ckma28p3sua0h" path="res://assets/scripts/final_boss_logic.gd" id="2_eo3jm"]
-[ext_resource type="Resource" uid="uid://b2g7cu2ep5o74" path="res://assets/dialogic/timeline/test_timeline.dtl" id="3_6g7pu"]
+[ext_resource type="Resource" uid="uid://dmi5g4kwkxyr6" path="res://assets/dialogic/timeline/Cutscene/cutscene_endgame.dtl" id="3_6g7pu"]
 [ext_resource type="Resource" uid="uid://cxh2j6hmo58xk" path="res://assets/dialogic/timeline/InBattle/in_battle_cutscene_end_gain_damage.dtl" id="4_6g7pu"]
 
 [node name="Enemies" type="Node2D" unique_id=1133065927]
 
 [node name="Enemy3" parent="." unique_id=1512092004 instance=ExtResource("1_4e8y5")]
 position = Vector2(373, -52)
-Life = 1
-LastHits = Array[int]([200, 100, 25, 1])
-LastHitsSpeedScale = Array[float]([0.9, 0.5, 0.4, 0.1])
+Life = 200
+LastHits = Array[int]([5000, 500, 200, 100, 25, 1])
+LastHitsSpeedScale = Array[float]([1.0, 1.0, 1.0, 0.9, 0.9, 0.2])
 
 [node name="LifeText" parent="Enemy3/EnemySprite" parent_id_path=PackedInt32Array(1512092004, 1914747924) index="1" unique_id=656732687]
 z_index = 10

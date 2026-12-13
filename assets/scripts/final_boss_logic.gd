@@ -10,13 +10,13 @@ var ChangeLifeTextColor : bool = false
 
 func _ready() -> void:
 	if(BattleSystemNode):
+		BattleSystemNode.MultValues = 100
+		BattleSystemNode.FinalBoss = true
+		BattleSystemNode.EnabledUi = false
+		BattleSystemNode.DoingCutscene = true
 		if(GlobalBattleSystem.DidEndgameCutscene):
 			dialog_ended()
 		else:
-			BattleSystemNode.MultValues = 100
-			BattleSystemNode.FinalBoss = true
-			BattleSystemNode.EnabledUi = false
-			BattleSystemNode.DoingCutscene = true
 			await get_tree().create_timer(WaitTimeTimeline).timeout
 			BattleSystemNode.play_anim_end("Initial")
 			Dialogic.timeline_ended.connect(dialog_ended)

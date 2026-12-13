@@ -108,7 +108,6 @@ NavigationAgent = NodePath("NavigationAgent2D")
 InitialSpeed = 250.0
 MaxDistancePlayer = 460.0
 DistanceStartBattlePlayer = 30.0
-EnemyType = 5
 EnemyTypesNodes = NodePath("Types")
 WaitTimeAttack = 0.5
 TrailNode = NodePath("Trail2D")
@@ -151,7 +150,6 @@ one_shot = true
 use_parent_material = true
 
 [node name="Type0" type="Node2D" parent="Types" unique_id=259589821]
-visible = false
 
 [node name="SpriteShadow" type="AnimatedSprite2D" parent="Types/Type0" unique_id=1510299915 node_paths=PackedStringArray("ReplicatedSprite")]
 material = SubResource("ShaderMaterial_ekifh")
@@ -275,6 +273,7 @@ script = ExtResource("4_x3sop")
 Character = NodePath("../../..")
 
 [node name="Type5" type="Node2D" parent="Types" unique_id=662139105]
+visible = false
 
 [node name="SpriteShadow3" type="AnimatedSprite2D" parent="Types/Type5" unique_id=658216625 node_paths=PackedStringArray("ReplicatedSprite")]
 visible = false
@@ -305,13 +304,13 @@ AmountTrails = 7
 TimeIntervalTrail = 0.1
 TimeRemoveIntervalTrail = 0.1
 InitialTrail = NodePath("SpriteTrail")
-MainSprite = NodePath("../Types/Type5/MoveSprite")
+MainSprite = NodePath("../Types/Type0/MoveSprite")
 
 [node name="SpriteTrail" type="AnimatedSprite2D" parent="Trail2D" unique_id=1924765505]
 z_index = -1
 material = SubResource("ShaderMaterial_sw3el")
 scale = Vector2(2, 2)
-sprite_frames = ExtResource("12_u6fhv")
+sprite_frames = ExtResource("4_rvfah")
 animation = &"idle_down"
 
 [connection signal="body_entered" from="FindPlayerArea" to="." method="_on_find_player_area_body_entered"]

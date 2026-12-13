@@ -17,6 +17,8 @@ var TimesDone : int = 0
 
 @export var OpensDoor : bool = false
 
+@export var ActivateF9 : bool = false
+
 func _ready() -> void:
 	if(!InteractAudio &&  $AudioInteract):
 		InteractAudio = $AudioInteract
@@ -25,7 +27,9 @@ func _process(delta: float) -> void:
 	#if(PlayAnim && DoingDialog):
 	#	PlayAnim = null
 	#	start_dialogic_dialog()
-	if(!DoingDialog && PlayerEntered && Input.is_action_just_pressed("ui_accept")) && (!CooldownDialog || CooldownDialog.is_stopped()):
+	if(ActivateF9 && Input.is_action_just_pressed("next_level_debug")):
+		start_dialog()
+	elif(!DoingDialog && PlayerEntered && Input.is_action_just_pressed("ui_accept")) && (!CooldownDialog || CooldownDialog.is_stopped()):
 		start_dialog()
 
 func _on_body_entered(body: Node2D) -> void:

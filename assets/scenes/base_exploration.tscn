@@ -2217,7 +2217,6 @@ TimeShowAttackSign = 2.0
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1182703649]
 
 [node name="Transition" parent="CanvasLayer" unique_id=1308687969 instance=ExtResource("8_ipue2")]
-self_modulate = Color(1, 1, 1, 0)
 AutoPlayAnim = "fade_out_overworld"
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1711575113]
@@ -2315,6 +2314,7 @@ position = Vector2(1197, 1004)
 collision_layer = 2
 collision_mask = 2
 DialogicAction = ExtResource("26_pfj4a")
+ActivateF9 = true
 
 [node name="PlayerOrdering" type="Node2D" parent="DialogArea3" unique_id=1389132159]
 y_sort_enabled = true

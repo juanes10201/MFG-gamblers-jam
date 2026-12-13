@@ -153,6 +153,43 @@ shader_parameter/blend_uv_scale = Vector2(1, 1)
 shader_parameter/blend_uv_offset = Vector2(0, 0)
 shader_parameter/opacity = 1.0
 
+[sub_resource type="Animation" id="Animation_xs32o"]
+resource_name = "AnimTutorial"
+length = 8.015
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../TutorialText:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333333, 1.6333333, 5.633333, 7.6000004),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.66734695), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.40392157)]
+}
+
+[sub_resource type="Animation" id="Animation_erxk3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BattleUi/Control/WaveText:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jx8jv"]
+_data = {
+&"AnimTutorial": SubResource("Animation_xs32o"),
+&"RESET": SubResource("Animation_erxk3")
+}
+
 [sub_resource type="Gradient" id="Gradient_ljtop"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_i8o1f"]
@@ -221,43 +258,6 @@ bg_color = Color(0.21568628, 0.09803922, 0.45882353, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i8o1f"]
 bg_color = Color(0.17398715, 0.059529595, 0.3032839, 1)
 
-[sub_resource type="Animation" id="Animation_xs32o"]
-resource_name = "AnimTutorial"
-length = 8.015
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("BattleUi/Control/WaveText:modulate")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.6333333, 1.6333333, 5.633333, 7.6000004),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.66734695), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.40392157)]
-}
-
-[sub_resource type="Animation" id="Animation_erxk3"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("BattleUi/Control/WaveText:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_jx8jv"]
-_data = {
-&"AnimTutorial": SubResource("Animation_xs32o"),
-&"RESET": SubResource("Animation_erxk3")
-}
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_md8ho"]
 bg_color = Color(0.05882353, 0.05882353, 0.05882353, 0.07058824)
 
@@ -273,6 +273,10 @@ shader_parameter/vignette_amount = 0.58800002793
 shader_parameter/vignette_intensity = 0.3
 shader_parameter/grille_amount = 0.0
 shader_parameter/brightness_boost = 1.318000015105
+
+[sub_resource type="Gradient" id="Gradient_15x61"]
+offsets = PackedFloat32Array(0.47941175, 0.62058824, 0.8235294, 0.89705884, 1)
+colors = PackedColorArray(0.6117647, 0.2627451, 1, 0, 0.40269002, 0.5335879, 0.8529827, 0.25604278, 0.54901963, 0.5294118, 0.9647059, 0.25490198, 0.7294118, 0.31764707, 0.9529412, 0.3372549, 0.7764706, 0.18039216, 0.8392157, 0.35686275)
 
 [sub_resource type="Animation" id="Animation_n4jxq"]
 length = 0.001
@@ -6483,10 +6487,6 @@ tracks/1/keys = {
 "values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.43137255)]
 }
 
-[sub_resource type="Gradient" id="Gradient_15x61"]
-offsets = PackedFloat32Array(0.47941175, 0.62058824, 0.8235294, 0.89705884, 1)
-colors = PackedColorArray(0.6117647, 0.2627451, 1, 0, 0.40269002, 0.5335879, 0.8529827, 0.25604278, 0.54901963, 0.5294118, 0.9647059, 0.25490198, 0.7294118, 0.31764707, 0.9529412, 0.3372549, 0.7764706, 0.18039216, 0.8392157, 0.35686275)
-
 [sub_resource type="Animation" id="Animation_4k64y"]
 length = 0.001
 tracks/0/type = "value"
@@ -6601,7 +6601,7 @@ BulletPattern = NodePath("BulletPattern")
 EnemiesTextUi = NodePath("BattleUi/Control/UiEnemies")
 PlayerCamera = NodePath("RpgCharacter/BattleCamera")
 TooltipText = NodePath("BattleUi/Control/TooltipText")
-PossibleTooltipTexts = Array[String](["Te tropesaste con las MEMORIAS ROTAS", "Algunos sueños son pesadillas"])
+PossibleTooltipTexts = Array[String](["You stumbled upon broken memories", "Some dreams are nightmares"])
 TransitionAnimPlayer = NodePath("BattleUi/Transition")
 BattleTimeProgressBar = NodePath("BattleUi/ProgressBar")
 BattleTimer = NodePath("BattleTimer")
@@ -6609,7 +6609,6 @@ death_dialog = ExtResource("2_seukn")
 won_dialog = ExtResource("3_mqdwj")
 SurviveTime = 5.0
 UiEnemies = NodePath("BattleUi/Control/UiEnemies")
-DebugCurrentEnemieEncounter = ["res://assets/scenes/EnemyEncounters/enemies_final_boss1.tscn"]
 WaveText = NodePath("BattleUi/Control/WaveText")
 TinyHitFrameShader = NodePath("CanvasLayer/BgShaderTinyHitFrame")
 HitFrameShader = NodePath("CanvasLayer/BgShaderHitFrame")
@@ -6691,6 +6690,24 @@ offset_right = 1488.0
 offset_bottom = 1048.0
 mouse_filter = 2
 color = Color(0.891775, 6.738305e-07, 0.45522463, 0.21568628)
+
+[node name="TutorialText" type="RichTextLabel" parent="." unique_id=481534263]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+offset_left = -140.0
+offset_top = -145.0
+offset_right = 276.0
+offset_bottom = -24.0
+mouse_filter = 2
+theme = ExtResource("10_a0man")
+theme_override_fonts/normal_font = ExtResource("27_jx8jv")
+theme_override_font_sizes/normal_font_size = 21
+text = "Right Click or SPACE to Attack!       Shift to run!
+ATTACK NOW the ENEMY"
+
+[node name="AnimTutorial" type="AnimationPlayer" parent="TutorialText" unique_id=1855652847]
+root_node = NodePath("../../BattleUi")
+libraries/ = SubResource("AnimationLibrary_jx8jv")
 
 [node name="BattleUi" type="CanvasLayer" parent="." unique_id=1067002154]
 script = ExtResource("2_cfmgm")
@@ -7013,7 +7030,6 @@ root_node = NodePath("../../../..")
 libraries/ = SubResource("AnimationLibrary_jx8jv")
 
 [node name="Transition" parent="BattleUi" unique_id=1308687969 instance=ExtResource("24_mqdwj")]
-self_modulate = Color(1, 1, 1, 0)
 
 [node name="ProgressBar" type="ProgressBar" parent="BattleUi" unique_id=1817143108]
 offset_right = 1152.0
@@ -7024,7 +7040,6 @@ value = 0.78
 show_percentage = false
 
 [node name="ControlItemSelect" type="Control" parent="BattleUi" unique_id=1376937361 node_paths=PackedStringArray("ButtonsNode", "BattleSystemNode")]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -7336,23 +7351,6 @@ theme_override_fonts/normal_font = ExtResource("27_jx8jv")
 theme_override_font_sizes/normal_font_size = 29
 text = "Save for later"
 
-[node name="TutorialText" type="RichTextLabel" parent="BattleUi" unique_id=481534263]
-z_index = 1
-offset_left = -140.0
-offset_top = -145.0
-offset_right = 276.0
-offset_bottom = -24.0
-mouse_filter = 2
-theme = ExtResource("10_a0man")
-theme_override_fonts/normal_font = ExtResource("27_jx8jv")
-theme_override_font_sizes/normal_font_size = 21
-text = "Right Click or SPACE to Attack!       Shift to run!
-ATTACK NOW the ENEMY"
-
-[node name="AnimTutorial" type="AnimationPlayer" parent="BattleUi/TutorialText" unique_id=1855652847]
-root_node = NodePath("../..")
-libraries/ = SubResource("AnimationLibrary_jx8jv")
-
 [node name="CrtShader" type="CanvasLayer" parent="." unique_id=773585429]
 script = ExtResource("33_i8o1f")
 
@@ -7378,6 +7376,9 @@ BattleSystemNode = NodePath("..")
 BattleSystem = NodePath("..")
 Camera = NodePath("BattleCamera")
 BulletPattern = NodePath("../BulletPattern")
+
+[node name="Trail2D" parent="RpgCharacter/TrailChangeSize" parent_id_path=PackedInt32Array(134272321, 2043524457) index="0" unique_id=1394217941]
+TrailGradients = Array[Gradient]([SubResource("Gradient_15x61"), ExtResource("43_ljtop")])
 
 [node name="BattleCamera" type="Camera2D" parent="RpgCharacter" unique_id=111484343]
 position = Vector2(-60.925, 0)
@@ -8361,4 +8362,5 @@ libraries/ = SubResource("AnimationLibrary_4k64y")
 [connection signal="body_entered" from="BulletPattern/TemplateBullet" to="BulletPattern/TemplateBullet" method="_on_body_entered"]
 [connection signal="timeout" from="BattleTimer" to="." method="_on_battle_timer_timeout"]
 
+[editable path="BattleUi/Control/UiEnemies/UiEnemyText4"]
 [editable path="RpgCharacter"]
