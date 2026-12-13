@@ -25,6 +25,8 @@ var Dead : bool = false
 
 @export var MainEnemie : bool = false
 
+@onready var EnemySpriteHit : Sprite2D = $EnemySpriteHit
+
 func _ready() -> void:
 	play_idle_anim()
 	reload_life_text()
@@ -60,6 +62,9 @@ func on_death() -> void:
 		LifeText.hide()
 	Dead = true
 	await get_tree().create_timer(.2).timeout
+	EnemieSprite.show()
+	if(EnemySpriteHit):
+		EnemySpriteHit.hide()
 	SpriteShard.shatter()
 	monitorable = false
 	monitoring = false
@@ -76,6 +81,9 @@ func reload_life_text() -> void:
 		LifeText.text = str(Life) + "/" + str(Initiallife)
 
 func hit(amount : int) -> void:
+	if(EnemySpriteHit):
+		EnemieSprite.hide()
+		EnemySpriteHit.show()
 	AnimEnemy.play("Hit")
 	Life -= amount
 	reload_life_text()

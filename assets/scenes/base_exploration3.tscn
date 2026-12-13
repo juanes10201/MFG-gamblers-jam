@@ -30,6 +30,8 @@
 [ext_resource type="SpriteFrames" uid="uid://djaqcp2alfsek" path="res://assets/resources/overworld_enemy_move_sprite1.tres" id="28_nxxpw"]
 [ext_resource type="SpriteFrames" uid="uid://ve8xra76uo5" path="res://assets/resources/overworld_enemy_move_sprite2.tres" id="30_juw0h"]
 [ext_resource type="Texture2D" uid="uid://bmo3r1raghkjk" path="res://assets/sprites/overworld/truma_c/truama_c3.png" id="31_0j8oc"]
+[ext_resource type="Resource" uid="uid://ctdu2th66p44m" path="res://assets/dialogic/timeline/Cutscene/cutscene_pre_boss.dtl" id="31_2cjkj"]
+[ext_resource type="Texture2D" uid="uid://wbnl0otu65by" path="res://assets/resources/ourple_door.tres" id="32_2cjkj"]
 
 [sub_resource type="Gradient" id="Gradient_4vy3y"]
 colors = PackedColorArray(0.34822565, 4.65665e-06, 0.24054417, 1, 0.071945585, 0.1374276, 0.4055546, 1)
@@ -673,6 +675,9 @@ source_geometry_group_name = &"navigation"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6sei7"]
 size = Vector2(350.5, 392)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b2oqj"]
+size = Vector2(97.5, 498)
+
 [sub_resource type="Gradient" id="Gradient_jvxrm"]
 offsets = PackedFloat32Array(0, 0.64117646, 1)
 colors = PackedColorArray(0.353075, 0.543013, 0.52927047, 0, 0.6368337, 0.4031477, 0.6809305, 0.101960786, 0.602035, 0.43075597, 0.7013962, 0.23921569)
@@ -996,6 +1001,102 @@ _data = {
 &"RESET": SubResource("Animation_idse0")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0j8oc"]
+size = Vector2(94.5, 32)
+
+[sub_resource type="Animation" id="Animation_we0by"]
+resource_name = "BodyEntered"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../ShowEnemies:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_2cjkj"]
+resource_name = "BodyEntered2"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../DialogArea3")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [null],
+"method": &"start_dialog"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../RpgMove:PhysicsEnabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../EnemyBattle2")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.3333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"player_entered"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_o7sih"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../ShowEnemies:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../RpgMove:PhysicsEnabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ib0ow"]
+_data = {
+&"BodyEntered": SubResource("Animation_we0by"),
+&"BodyEntered2": SubResource("Animation_2cjkj"),
+&"RESET": SubResource("Animation_o7sih")
+}
+
 [node name="BaseExploration" type="Node2D" unique_id=1339665971]
 
 [node name="EditorBg" type="Sprite2D" parent="." unique_id=1606340021]
@@ -1183,6 +1284,10 @@ PlayCutscene = NodePath("../CatchPlayerAnim")
 [node name="FindPlayerArea" parent="EnemyBattle2" index="0" unique_id=66547803]
 rotation = 3.1415927
 
+[node name="CollisionShape2D2" parent="EnemyBattle2/FindPlayerArea" index="1" unique_id=1861681307]
+position = Vector2(-6.749756, 189)
+shape = SubResource("RectangleShape2D_b2oqj")
+
 [node name="TruamaB4" type="Sprite2D" parent="EnemyBattle2" unique_id=325286103]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(178, -2)
@@ -1275,10 +1380,49 @@ animation = &"idle_down"
 root_node = NodePath("../EnemyBattle2/TruamaB4")
 libraries/ = SubResource("AnimationLibrary_pqhk3")
 
+[node name="AreaAnimationPlayer3" type="Area2D" parent="." unique_id=1401499887 node_paths=PackedStringArray("AnimPlayer", "ShowBody")]
+position = Vector2(1950, -463)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("22_3ohkf")
+AnimPlayer = NodePath("AnimPlayer")
+id = 5
+OnlyOnce = false
+Anim = "BodyEntered2"
+ShowBody = NodePath("")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaAnimationPlayer3" unique_id=746913861]
+position = Vector2(-171.25, 693)
+shape = SubResource("RectangleShape2D_0j8oc")
+
+[node name="AnimPlayer" type="AnimationPlayer" parent="AreaAnimationPlayer3" unique_id=426345913]
+libraries/ = SubResource("AnimationLibrary_ib0ow")
+
+[node name="DialogArea3" parent="." unique_id=1552343895 node_paths=PackedStringArray("PauseAnimPlayer") instance=ExtResource("8_0j8oc")]
+y_sort_enabled = true
+position = Vector2(1697, -405)
+collision_layer = 2
+collision_mask = 2
+DialogicAction = ExtResource("31_2cjkj")
+PauseAnimPlayer = NodePath("../AreaAnimationPlayer3/AnimPlayer")
+
+[node name="PlayerOrdering" type="Node2D" parent="DialogArea3" unique_id=2117703648]
+y_sort_enabled = true
+position = Vector2(0, -2)
+script = ExtResource("10_ib0ow")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=578103813]
+position = Vector2(0, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("32_2cjkj")
+
 [connection signal="body_entered" from="DialogArea" to="DialogArea" method="_on_body_entered"]
 [connection signal="body_exited" from="DialogArea" to="DialogArea" method="_on_body_exited"]
 [connection signal="body_entered" from="DialogArea2" to="DialogArea2" method="_on_body_entered"]
 [connection signal="body_exited" from="DialogArea2" to="DialogArea2" method="_on_body_exited"]
 [connection signal="body_entered" from="AreaAnimationPlayer8" to="AreaAnimationPlayer8" method="_on_body_entered"]
+[connection signal="body_entered" from="AreaAnimationPlayer3" to="AreaAnimationPlayer3" method="_on_body_entered"]
+[connection signal="body_entered" from="DialogArea3" to="DialogArea3" method="_on_body_entered"]
+[connection signal="body_exited" from="DialogArea3" to="DialogArea3" method="_on_body_exited"]
 
 [editable path="EnemyBattle2"]

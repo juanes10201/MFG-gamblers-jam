@@ -1,4 +1,5 @@
-MainCharacter: .......
-MainCharacter: .......[pause = .2]Intento recordar pero,[pause = .5] no puedo ver
-MainCharacter: Tengo que salir de aca
-MainCharacter: ........[pause = .2]Siendo honesta
+MainCharacter (Surprised): .......
+MainCharacter (Tired): .......[pause = .2]Intento recordar pero,[pause = .5] no puedo ver
+MainCharacter (Idle): Tengo que salir de aca
+MainCharacter (Idle): ........
+MainCharacter (Doubt): ........[pause = .2]No debe ser más que un sueño

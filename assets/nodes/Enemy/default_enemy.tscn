@@ -8,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://bp21wcs6vl868" path="res://assets/shaders/squiggle.gdshader" id="4_3cysr"]
 [ext_resource type="Script" uid="uid://djw3re1y6kk7e" path="res://assets/scripts/player_ordering.gd" id="4_yaft0"]
 [ext_resource type="Texture2D" uid="uid://cdhy8k2ovne2h" path="res://assets/sprites/enemies/enemy-placeholder-blue-colored.png" id="5_vfuhc"]
+[ext_resource type="Texture2D" uid="uid://cjxwb6axw1lcc" path="res://assets/sprites/enemies/enemy-placeholder-blue-hit.png" id="9_8abjd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sw3el"]
 size = Vector2(173, 173)
@@ -162,6 +163,16 @@ theme_override_font_sizes/normal_font_size = 99
 text = "100/100"
 scroll_active = false
 horizontal_alignment = 1
+
+[node name="EnemySpriteHit" type="Sprite2D" parent="." unique_id=1607743521]
+visible = false
+modulate = Color(0.99999994, 0.72939855, 0.90662396, 1)
+material = SubResource("ShaderMaterial_p3803")
+position = Vector2(-98.00001, -130)
+scale = Vector2(0.218, 0.218)
+texture = ExtResource("9_8abjd")
+centered = false
+flip_h = true
 
 [node name="AnimEnemy" type="AnimationPlayer" parent="." unique_id=277767774]
 libraries/ = SubResource("AnimationLibrary_8abjd")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogicStyle" format=3 uid="uid://haxexvcq81m4"]
+
+[ext_resource type="PackedScene" uid="uid://d0qspyt483v46" path="res://assets/dialogic/styles/CustomRpgMakerNoPortrait/custom_rpg_maker_portrait.tscn" id="1_hw3pq"]
+[ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="2_7hcmi"]
+[ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="3_op7fu"]
+
+[sub_resource type="Resource" id="Resource_20e5m"]
+script = ExtResource("2_7hcmi")
+scene = ExtResource("1_hw3pq")
+overrides = {
+"global_font_size": "20.0"
+}
+
+[resource]
+script = ExtResource("3_op7fu")
+name = "rpg_maker_portrait_alt_no_icon"
+layer_info = {
+"": SubResource("Resource_20e5m")
+}
+metadata/_latest_layer = ""

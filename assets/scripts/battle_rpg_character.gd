@@ -142,6 +142,9 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 		print("Enemy was damaged!")
 		await Global.FrameFreeze(.4, .5)
 		print("Frame Freezed")
+		if(area.EnemySpriteHit):
+			area.EnemieSprite.show()
+			area.EnemySpriteHit.hide()
 		BattleSystem.change_select()
 	else:
 		print("Enemy was killed!")

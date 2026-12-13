@@ -148,7 +148,7 @@ container_ids = PackedStringArray("1")
 debug_character_portrait = "speaker"
 
 [node name="VBoxContainer" type="Node2D" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox" unique_id=1080850804]
-position = Vector2(59, -7)
+position = Vector2(58, -6)
 
 [node name="DialogicNode_NameLabel" type="Label" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox/VBoxContainer" unique_id=231718910]
 unique_name_in_owner = true
@@ -162,7 +162,7 @@ script = ExtResource("7_aadjc")
 [node name="DialogicNode_DialogText" type="RichTextLabel" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox/VBoxContainer" unique_id=998175447 node_paths=PackedStringArray("textbox_root")]
 unique_name_in_owner = true
 offset_top = 24.0
-offset_right = 374.0
+offset_right = 631.0
 offset_bottom = 158.0
 size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 6

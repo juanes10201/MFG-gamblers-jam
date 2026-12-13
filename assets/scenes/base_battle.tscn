@@ -142,6 +142,16 @@ shader_parameter/hue_shift_speed = 0.0
 shader_parameter/hue_strength = 0.0
 shader_parameter/hue_shift = 0.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iap4k"]
+shader = ExtResource("7_wwgnj")
+shader_parameter/blend_mode = 7
+shader_parameter/base_source = 1
+shader_parameter/layer_source = 0
+shader_parameter/blend_color = Color(1, 1, 1, 1)
+shader_parameter/blend_uv_scale = Vector2(1, 1)
+shader_parameter/blend_uv_offset = Vector2(0, 0)
+shader_parameter/opacity = 1.0
+
 [sub_resource type="Gradient" id="Gradient_ljtop"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_i8o1f"]
@@ -6402,6 +6412,19 @@ offset_right = 1488.0
 offset_bottom = 1048.0
 color = Color(0, 0, 0, 0.39215687)
 
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1358528722]
+visible = false
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer2" unique_id=1266040599]
+z_index = -5
+material = SubResource("ShaderMaterial_iap4k")
+offset_left = -616.0
+offset_top = -560.0
+offset_right = 1488.0
+offset_bottom = 1048.0
+mouse_filter = 2
+color = Color(0.891775, 6.738305e-07, 0.45522463, 0.21568628)
+
 [node name="BattleUi" type="CanvasLayer" parent="." unique_id=1067002154]
 script = ExtResource("2_cfmgm")
 
@@ -6734,6 +6757,7 @@ value = 0.78
 show_percentage = false
 
 [node name="ControlItemSelect" type="Control" parent="BattleUi" unique_id=1376937361 node_paths=PackedStringArray("ButtonsNode", "BattleSystemNode")]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

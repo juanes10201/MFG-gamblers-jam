@@ -36,11 +36,16 @@ directories/dch_directory={
 "SignInOverworld": "res://assets/dialogic/characterrs/SignInOverworld.dch"
 }
 directories/dtl_directory={
+"Door0": "res://assets/dialogic/timeline/Interact/Door/Door0.dtl",
+"Door1": "res://assets/dialogic/timeline/Interact/Door/Door1.dtl",
+"Door2": "res://assets/dialogic/timeline/Interact/Door/Door2.dtl",
+"Door3": "res://assets/dialogic/timeline/Interact/Door/Door3.dtl",
 "IntroCharactertimeline": "res://assets/dialogic/timeline/Intro/IntroCharactertimeline.dtl",
 "IntroDialogue": "res://assets/dialogic/timeline/Intro/IntroDialogue.dtl",
 "cutscene1": "res://assets/dialogic/timeline/Cutscene/cutscene1.dtl",
 "cutscene1_english": "res://assets/dialogic/timeline/Cutscene/cutscene1_english.dtl",
 "cutscene_player_monologue": "res://assets/dialogic/timeline/Cutscene/cutscene_player_monologue.dtl",
+"cutscene_pre_boss": "res://assets/dialogic/timeline/Cutscene/cutscene_pre_boss.dtl",
 "in_battle_death": "res://assets/dialogic/timeline/InBattle/in_battle_death.dtl",
 "in_battle_failed_escape": "res://assets/dialogic/timeline/InBattle/in_battle_failed_escape.dtl",
 "in_battle_item_select": "res://assets/dialogic/timeline/InBattle/in_battle_item_select.dtl",
@@ -61,9 +66,10 @@ layout/style_directory={
 "middle_text": "res://assets/dialogic/styles/InBattle/in_battle_middle_text.tres",
 "rpg_maker": "res://assets/dialogic/styles/rpg_maker.tres",
 "rpg_maker_portrait": "res://assets/dialogic/styles/rpg_maker_portrait.tres",
-"rpg_maker_portrait_alt": "res://assets/dialogic/styles/rpg_maker_portrait_alt.tres"
+"rpg_maker_portrait_alt": "res://assets/dialogic/styles/rpg_maker_portrait_alt.tres",
+"rpg_maker_portrait_alt_no_icon": "res://assets/dialogic/styles/rpg_maker_portrait_alt_no_icon.tres"
 }
-layout/style_list=["res://assets/dialogic/styles/rpg_maker.tres", "res://assets/dialogic/styles/rpg_maker_portrait.tres", "res://assets/dialogic/styles/default_portraits.tres", "res://assets/dialogic/styles/InBattle/in_battle_style.tres", "res://assets/dialogic/styles/InBattle/in_battle_middle_text.tres", "res://assets/dialogic/styles/Intro/IntroStyle.tres", "res://assets/dialogic/styles/rpg_maker_portrait_alt.tres"]
+layout/style_list=["res://assets/dialogic/styles/rpg_maker.tres", "res://assets/dialogic/styles/rpg_maker_portrait.tres", "res://assets/dialogic/styles/default_portraits.tres", "res://assets/dialogic/styles/InBattle/in_battle_style.tres", "res://assets/dialogic/styles/InBattle/in_battle_middle_text.tres", "res://assets/dialogic/styles/Intro/IntroStyle.tres", "res://assets/dialogic/styles/rpg_maker_portrait_alt.tres", "res://assets/dialogic/styles/rpg_maker_portrait_alt_no_icon.tres"]
 layout/default_style="res://assets/dialogic/styles/rpg_maker.tres"
 variables={}
 glossary/default_case_sensitive=true

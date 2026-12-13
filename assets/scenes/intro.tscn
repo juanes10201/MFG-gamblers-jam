@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dg2xdjrbv5iha" path="res://assets/nodes/rpg_move.tscn" id="6_pxgly"]
 [ext_resource type="PackedScene" uid="uid://cmdtthufrqcvv" path="res://assets/nodes/dialog_area.tscn" id="7_2rw06"]
 [ext_resource type="Script" uid="uid://djw3re1y6kk7e" path="res://assets/scripts/player_ordering.gd" id="8_40fr4"]
+[ext_resource type="Resource" uid="uid://by7kx4ioa0e52" path="res://assets/dialogic/timeline/Interact/Door/Door0.dtl" id="8_ugdp1"]
 [ext_resource type="Script" uid="uid://b0ty45wpr2buf" path="res://assets/scripts/door_action.gd" id="9_twpem"]
 [ext_resource type="Texture2D" uid="uid://cwwtt0cmra3dx" path="res://assets/resources/red_door.tres" id="10_is6gt"]
 [ext_resource type="AudioStream" uid="uid://ci6e18vdhghes" path="res://assets/music/11_frutiger_sample.wav" id="11_65xh6"]
@@ -673,6 +674,7 @@ y_sort_enabled = true
 position = Vector2(0, -295)
 collision_layer = 2
 collision_mask = 2
+DialogicAction = ExtResource("8_ugdp1")
 
 [node name="PlayerOrdering" type="Node2D" parent="DialogArea" unique_id=1506968144]
 y_sort_enabled = true
@@ -692,6 +694,6 @@ texture = ExtResource("10_is6gt")
 stream = ExtResource("11_65xh6")
 volume_db = 6.0
 
-[connection signal="OnInteracted" from="DialogArea" to="DialogArea/DoorAction" method="_on_dialog_area_on_interacted"]
+[connection signal="OnEndedInteraction" from="DialogArea" to="DialogArea/DoorAction" method="_on_dialog_area_on_interacted"]
 [connection signal="body_entered" from="DialogArea" to="DialogArea" method="_on_body_entered"]
 [connection signal="body_exited" from="DialogArea" to="DialogArea" method="_on_body_exited"]

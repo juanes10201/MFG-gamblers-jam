@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bcab100mc5x1t" path="res://assets/nodes/Enemy/default_enemy.tscn" id="1_q736c"]
 [ext_resource type="Texture2D" uid="uid://lnjg3tyfkh8d" path="res://assets/sprites/enemies/enemy-ballsack.png" id="2_pvkb1"]
 [ext_resource type="Shader" uid="uid://bp21wcs6vl868" path="res://assets/shaders/squiggle.gdshader" id="3_17b2u"]
+[ext_resource type="Texture2D" uid="uid://1ymi28xsay85" path="res://assets/sprites/enemies/enemy-ballsack-hit.png" id="4_pvkb1"]
 
 [sub_resource type="Gradient" id="Gradient_loi7h"]
 
@@ -48,3 +49,9 @@ offset_left = -239.51971
 offset_top = -51.045204
 offset_right = 1072.0796
 offset_bottom = 223.76608
+
+[node name="EnemySpriteHit" parent="." index="5" unique_id=1607743521]
+position = Vector2(-99, -126.99999)
+rotation = 0.09599311
+scale = Vector2(0.268, 0.268)
+texture = ExtResource("4_pvkb1")

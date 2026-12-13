@@ -1,5 +1,6 @@
 extends Area2D
 signal OnInteracted
+signal OnEndedInteraction
 
 var PlayerEntered : bool = false
 var DoingDialog : bool = false
@@ -32,6 +33,7 @@ func _on_body_exited(body: Node2D) -> void:
 	PlayerEntered = false
 
 func dialog_ended() -> void:
+	emit_signal("OnEndedInteraction")
 	Dialogic.timeline_ended.disconnect(dialog_ended)
 	if(PauseAnimPlayer): PauseAnimPlayer.play()
 	DoingDialog = false

@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://d0qspyt483v46"]
+
+[ext_resource type="Script" uid="uid://yivwmkfwrvfr" path="res://addons/dialogic/Modules/DefaultLayoutParts/Base_Default/default_layout_base.gd" id="1_fhejv"]
+[ext_resource type="PackedScene" uid="uid://c1k5m0w3r40xf" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_FullBackground/full_background_layer.tscn" id="2_aw3io"]
+[ext_resource type="PackedScene" uid="uid://cn674foxwedqu" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="3_qt1qs"]
+[ext_resource type="Script" uid="uid://bk84r61kckpxa" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_SpeakerPortraitTextbox/speaker_portrait_textbox_layer.gd" id="4_rl1nh"]
+[ext_resource type="Texture2D" uid="uid://betwddvoe7770" path="res://assets/sprites/ui/bg-dialog-alt.png" id="5_fe1td"]
+[ext_resource type="Script" uid="uid://d0ptqnbudhkyj" path="res://addons/dialogic/Modules/Character/node_portrait_container.gd" id="6_6vwfk"]
+[ext_resource type="Script" uid="uid://bak74s0kcr0ao" path="res://addons/dialogic/Modules/Text/node_name_label.gd" id="7_tvlig"]
+[ext_resource type="Script" uid="uid://drhfq6rmdeuri" path="res://addons/dialogic/Modules/Text/node_dialog_text.gd" id="8_d55b4"]
+[ext_resource type="Script" uid="uid://dpv2dfiv5dhmr" path="res://addons/dialogic/Modules/Text/node_type_sound.gd" id="9_t6xj3"]
+[ext_resource type="Texture2D" uid="uid://cpueigftsk0oq" path="res://assets/sprites/border-4-3-ratio.png" id="10_w3bg8"]
+[ext_resource type="PackedScene" uid="uid://dsbwnp5hegnu3" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Glossary/glossary_popup_layer.tscn" id="11_mhc4j"]
+[ext_resource type="PackedScene" uid="uid://dhk6j6eb6e3q" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Choices/vn_choice_layer.tscn" id="12_ovtpw"]
+[ext_resource type="PackedScene" uid="uid://cvgf4c6gg0tsy" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_TextInput/text_input_layer.tscn" id="13_7cg87"]
+[ext_resource type="PackedScene" uid="uid://lx24i8fl6uo" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/history_layer.tscn" id="14_4j5u3"]
+
+[sub_resource type="Gradient" id="Gradient_svol7"]
+colors = PackedColorArray(1, 0.49136466, 0.7895209, 1, 0.3199982, 0.46616757, 0.9242924, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_e50y2"]
+gradient = SubResource("Gradient_svol7")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dmg1w"]
+bg_color = Color(0.254902, 0.254902, 0.254902, 1)
+skew = Vector2(0.073, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Custom" type="CanvasLayer" unique_id=1191142471]
+script = ExtResource("1_fhejv")
+
+[node name="BackgroundLayer" parent="." unique_id=301919803 instance=ExtResource("2_aw3io")]
+texture_filter = 0
+apply_overrides_on_ready = true
+
+[node name="FullAdvanceInputLayer" parent="." unique_id=704047788 instance=ExtResource("3_qt1qs")]
+apply_overrides_on_ready = true
+
+[node name="TextboxWithSpeakerPortrait" type="Control" parent="." unique_id=53556665]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_right = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_rl1nh")
+use_global_fonts = false
+custom_normal_font = "res://assets/fonts/mplus-1m-medium.ttf"
+custom_bold_font = "res://assets/fonts/mplus-1m-bold.ttf"
+custom_italic_font = "res://assets/fonts/mplus-1m-thin.ttf"
+custom_bold_italic_font = "res://assets/fonts/mplus-1m-medium.ttf"
+box_panel = "res://addons/dialogic/Modules/DefaultLayoutParts/Layer_SpeakerPortraitTextbox/default_stylebox.tres"
+apply_overrides_on_ready = true
+
+[node name="bgplaceholder" type="Sprite2D" parent="TextboxWithSpeakerPortrait" unique_id=309513601]
+visible = false
+top_level = true
+z_index = -9
+position = Vector2(666.15735, 364.5204)
+scale = Vector2(36.43257, 25.858738)
+texture = SubResource("GradientTexture2D_e50y2")
+
+[node name="Anchor" type="Control" parent="TextboxWithSpeakerPortrait" unique_id=314415426]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="TextboxWithSpeakerPortrait/Anchor" unique_id=1895742759]
+unique_name_in_owner = true
+self_modulate = Color(0.533333, 0.376471, 0.176471, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -200.0
+offset_right = 250.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HBox" type="HBoxContainer" parent="TextboxWithSpeakerPortrait/Anchor/Panel" unique_id=1237123403]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 15
+
+[node name="Sprite2D" type="Sprite2D" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox" unique_id=2078201052]
+position = Vector2(285.5, 69.28517)
+scale = Vector2(0.769569, 0.76477337)
+texture = ExtResource("5_fe1td")
+
+[node name="PortraitPanel" type="Panel" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox" unique_id=1117134088]
+unique_name_in_owner = true
+clip_children = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dmg1w")
+
+[node name="PortraitBackgroundColor" type="ColorRect" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox/PortraitPanel" unique_id=664952813]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = -3.0
+offset_right = 7.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.231373)
+
+[node name="DialogicNode_PortraitContainer" type="Control" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox/PortraitPanel/PortraitBackgroundColor" unique_id=1213389043]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -337.53
+offset_top = -9.0
+offset_right = -331.9279
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_6vwfk")
+mode = 1
+container_ids = PackedStringArray("1")
+debug_character_portrait = "speaker"
+
+[node name="VBoxContainer" type="Node2D" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox" unique_id=1080850804]
+position = Vector2(-117, -7)
+
+[node name="DialogicNode_NameLabel" type="Label" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox/VBoxContainer" unique_id=231718910]
+unique_name_in_owner = true
+offset_top = -7.0
+offset_right = 374.0
+offset_bottom = 5.0
+theme_override_font_sizes/font_size = 8
+text = "Name"
+script = ExtResource("7_tvlig")
+
+[node name="DialogicNode_DialogText" type="RichTextLabel" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox/VBoxContainer" unique_id=998175447 node_paths=PackedStringArray("textbox_root")]
+unique_name_in_owner = true
+offset_left = 39.0
+offset_top = 24.0
+offset_right = 783.0
+offset_bottom = 158.0
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 6
+bbcode_enabled = true
+text = "Some text"
+scroll_following = true
+visible_characters_behavior = 1
+script = ExtResource("8_d55b4")
+textbox_root = NodePath("../../..")
+
+[node name="DialogicNode_TypeSounds" type="AudioStreamPlayer" parent="TextboxWithSpeakerPortrait/Anchor/Panel/HBox/VBoxContainer/DialogicNode_DialogText" unique_id=614197168]
+script = ExtResource("9_t6xj3")
+
+[node name="Border43Ratio" type="Sprite2D" parent="TextboxWithSpeakerPortrait" unique_id=127180483]
+visible = false
+position = Vector2(575, 324.99994)
+scale = Vector2(0.61, 0.61)
+texture = ExtResource("10_w3bg8")
+
+[node name="Glossary" parent="." unique_id=1073847550 instance=ExtResource("11_mhc4j")]
+apply_overrides_on_ready = true
+
+[node name="VN_ChoiceLayer" parent="." unique_id=1438572187 instance=ExtResource("12_ovtpw")]
+apply_overrides_on_ready = true
+
+[node name="TextInputLayer" parent="." unique_id=1119821092 instance=ExtResource("13_7cg87")]
+apply_overrides_on_ready = true
+
+[node name="ExampleHistoryScene" parent="." unique_id=33694997 instance=ExtResource("14_4j5u3")]
+font_use_global_size = true
+font_custom_size = 15
+font_use_global_fonts = true
+font_custom_normal = ""
+font_custom_bold = ""
+font_custom_italics = ""
+disabled = false
+apply_overrides_on_ready = true

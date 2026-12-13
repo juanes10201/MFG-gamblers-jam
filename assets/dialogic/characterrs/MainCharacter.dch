@@ -28,9 +28,27 @@
 &"nicknames": [""],
 &"offset": Vector2(0, 0),
 &"portraits": {
+"Doubt": {
+"export_overrides": {
+"image": "\"res://assets/sprites/ui/ui_talkbox/doubt.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
 "Embarassed": {
 "export_overrides": {
 "image": "\"res://assets/sprites/ui/ui_talkbox/embarassed.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"EyesClosed": {
+"export_overrides": {
+"image": "\"res://assets/sprites/ui/ui_talkbox/close_eyes.png\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

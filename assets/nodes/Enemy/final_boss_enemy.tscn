@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bcab100mc5x1t" path="res://assets/nodes/Enemy/default_enemy.tscn" id="1_1wqu3"]
 [ext_resource type="Texture2D" uid="uid://dakmjla8nsss7" path="res://assets/sprites/enemies/enemy-final-boss.png" id="2_hk4c8"]
 [ext_resource type="Shader" uid="uid://bp21wcs6vl868" path="res://assets/shaders/squiggle.gdshader" id="3_hk4c8"]
+[ext_resource type="Texture2D" uid="uid://c1mmcjmc0vdc1" path="res://assets/sprites/enemies/enemy-final-boss-hit.png" id="4_02xny"]
 
 [sub_resource type="Gradient" id="Gradient_02xny"]
 
@@ -43,3 +44,8 @@ offset_left = -169.06476
 offset_top = -82.73383
 offset_right = 1142.5344
 offset_bottom = 192.07745
+
+[node name="EnemySpriteHit" parent="." index="5" unique_id=1607743521]
+position = Vector2(-121.00001, -110.00001)
+scale = Vector2(0.338, 0.338)
+texture = ExtResource("4_02xny")

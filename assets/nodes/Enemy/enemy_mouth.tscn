@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bcab100mc5x1t" path="res://assets/nodes/Enemy/default_enemy.tscn" id="1_5f3cl"]
 [ext_resource type="Texture2D" uid="uid://dxkllh76ryyca" path="res://assets/sprites/enemies/enemie-mouth.png" id="2_pfg0n"]
 [ext_resource type="Shader" uid="uid://bp21wcs6vl868" path="res://assets/shaders/squiggle.gdshader" id="3_pfg0n"]
+[ext_resource type="Texture2D" uid="uid://do4pjxbsahbwk" path="res://assets/sprites/enemies/enemie-mouth-hit.png" id="4_bints"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bints"]
 size = Vector2(170.5, 154.5)
@@ -55,3 +56,8 @@ offset_left = 23.538464
 offset_top = 194.19223
 offset_right = 1335.1377
 offset_bottom = 469.0035
+
+[node name="EnemySpriteHit" parent="." index="5" unique_id=1607743521]
+position = Vector2(-55, -60)
+scale = Vector2(0.183, 0.183)
+texture = ExtResource("4_bints")
