@@ -20,6 +20,8 @@ var UseBorder : bool = true
 
 var DoneAreas : Array[int] = []
 
+var OpenedLockDoor : bool = false
+
 enum ALL_DIRECTIONS{
 	up,
 	down,

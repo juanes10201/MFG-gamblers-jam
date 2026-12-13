@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://ba4w4fggbxsji" path="res://assets/sprites/tilesets/dreamtile_both_red.png" id="11_hb4m6"]
 [ext_resource type="Texture2D" uid="uid://cwwtt0cmra3dx" path="res://assets/resources/red_door.tres" id="12_axod6"]
 [ext_resource type="PackedScene" uid="uid://dg2xdjrbv5iha" path="res://assets/nodes/rpg_move.tscn" id="13_1xpdk"]
+[ext_resource type="Script" uid="uid://b1m67oerlx8q8" path="res://assets/scripts/disappear_fck_tilemap_bs_iwantosleep.gd" id="13_5ck0k"]
 [ext_resource type="AudioStream" uid="uid://dwh1n0jx66wjw" path="res://assets/sounds/locked_door.wav" id="13_e8u62"]
 [ext_resource type="Script" uid="uid://byydjff0uanvs" path="res://assets/scripts/camera.gd" id="14_vcde8"]
 [ext_resource type="PackedScene" uid="uid://mxbjxsfr7b7u" path="res://assets/nodes/in_game_ui.tscn" id="16_nra8j"]
@@ -1294,8 +1295,9 @@ size = Vector2(6025.125, 207)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aesxh"]
 size = Vector2(248, 255.5)
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_qe8p2"]
-size = Vector2(16, 16)
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkttj"]
+atlas = ExtResource("11_hb4m6")
+region = Rect2(192.19836, 63.76432, 15.906921, 15.41494)
 
 [sub_resource type="Animation" id="Animation_w26cg"]
 resource_name = "Interact"
@@ -1641,6 +1643,7 @@ modulate = Color(0.67073447, 0.70091057, 1, 1)
 material = SubResource("ShaderMaterial_8jfd5")
 tile_map_data = PackedByteArray("AAAHACIAAgAAAAAAAAAHACMAAgAAAAEAAAAHACQAAgAAAAEAAAAHACUAAgAAAAIAAAAIACIAAgACAAAAAAAIACMAAgACAAEAAAAIACQAAgACAAEAAAAIACUAAgACAAIAAAA=")
 tile_set = SubResource("TileSet_j0mw6")
+script = ExtResource("13_5ck0k")
 
 [node name="DialogArea" parent="." unique_id=1589335171 instance=ExtResource("8_ux47b")]
 z_index = 1
@@ -1667,7 +1670,7 @@ volume_db = 6.0
 
 [node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("13_1xpdk")]
 y_sort_enabled = true
-position = Vector2(-464, 1240)
+position = Vector2(400, -164)
 collision_layer = 2
 PlayAmbiance = "memory_ambiance"
 
@@ -1884,7 +1887,7 @@ script = ExtResource("10_hb4m6")
 [node name="Sprite2D" type="Sprite2D" parent="DialogArea3" unique_id=1097128000]
 position = Vector2(0, -4)
 scale = Vector2(2, 2)
-texture = SubResource("PlaceholderTexture2D_qe8p2")
+texture = SubResource("AtlasTexture_rkttj")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="DialogArea3" unique_id=1355640149]
 libraries/ = SubResource("AnimationLibrary_lylnh")
