@@ -79,6 +79,7 @@ func play_transition(key : String) -> void:
 		_transition.play(key)
 
 func cache_overworld_scene_path() -> void:
+	if(!get_tree().current_scene): return
 	return_overworld_scene = get_tree().current_scene.scene_file_path
 	var _player : CharacterBody2D = get_player()
 	was_player_cached = _player != null

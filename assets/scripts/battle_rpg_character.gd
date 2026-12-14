@@ -135,6 +135,7 @@ var AlreadyHit : bool = false
 
 func _on_sword_area_area_entered(area: Area2D) -> void:
 	if(AlreadyHit && !area.CanBeDoubleHit): return
+	if(Dead): return
 	PlayerSprite.play("attack")
 	
 	Camera.Shake(20.0, 10.0)
@@ -151,7 +152,7 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 		if(area.EnemySpriteHit):
 			area.EnemieSprite.show()
 			area.EnemySpriteHit.hide()
-		BattleSystem.change_select()
+		if(!Dead): BattleSystem.change_select()
 	else:
 		print("Enemy was killed!")
 		if(BattleSystem.FinalBoss):
@@ -161,7 +162,7 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 		for Enemy in BattleSystem.EnemiesNode.get_children():
 			if(Enemy.Dead): amountdead += 1
 		BattleSystem.AmountKilledEnemies += 1
-		if(amountdead >= BattleSystem.EnemiesNode.get_child_count() ):
+		if(!Dead && amountdead >= BattleSystem.EnemiesNode.get_child_count() ):
 			if(BattleSystem.CurrentEnemieWave+1 < BattleSystem.EnemieWaveAmount):
 				BattleSystem.go_next_enemie_wave()
 			else:
@@ -177,8 +178,12 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 	Camera.stop_close_up()
 	PlayerSprite.play("default")
 
+var Dead : bool = false
+
 func on_death() -> void:
 	if(EndedBattle): return
+	if(Dead): return
+	Dead = true
 	PhysicsEnabled = false
 	Trail2D.set_gradient(0)
 	BulletPattern.pause_bullet_pattern()

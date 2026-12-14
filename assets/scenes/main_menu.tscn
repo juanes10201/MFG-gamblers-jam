@@ -120,7 +120,7 @@ animations = [{
 
 [node name="MainMenu" type="Node2D" unique_id=595210093 node_paths=PackedStringArray("menu_pages", "TransitionNode")]
 script = ExtResource("1_uek13")
-game_chapters_paths = Array[Array]([["Intro", "res://assets/scenes/intro.tscn"], ["World 1", "res://assets/scenes/base_exploration.tscn"], ["World 2", "res://assets/scenes/base_exploration1.tscn"], ["Intermission", "res://assets/scenes/intermission.tscn"], ["World 3", "res://assets/scenes/base_exploration2.tscn"], ["Final Boss", ""]])
+game_chapters_paths = Array[Array]([["Intro", "res://assets/scenes/intro.tscn"], ["World 1", "res://assets/scenes/base_exploration.tscn"], ["World 2", "res://assets/scenes/base_exploration1.tscn"], ["Intermission", "res://assets/scenes/intermission.tscn"], ["World 3", "res://assets/scenes/base_exploration2.tscn"], ["Final Boss", "res://assets/scenes/base_exploration3.tscn"], ["Endless Mode", "res://assets/scenes/battle_system_endless.tscn"]])
 menu_pages = [NodePath("CanvasLayer/InitialMenu"), NodePath("CanvasLayer/InitialMenu_continue"), NodePath("CanvasLayer/InitialMenu_options")]
 TransitionNode = NodePath("CanvasLayer2/Transition")
 
@@ -170,14 +170,14 @@ offset_bottom = 56.0
 theme_override_fonts/normal_font = ExtResource("1_57ux2")
 
 [node name="InitialMenu" type="Node2D" parent="CanvasLayer" unique_id=2055586116]
-visible = false
 position = Vector2(127.755, 72)
 scale = Vector2(0.765, 0.765)
 
 [node name="MenuBox" type="Sprite2D" parent="CanvasLayer/InitialMenu" unique_id=1731702252]
 modulate = Color(0.34486452, 0.5784306, 0.47562563, 1)
 material = SubResource("ShaderMaterial_uek13")
-position = Vector2(580.5, 468)
+position = Vector2(580.5, 502.90195)
+scale = Vector2(1, 1.2029183)
 texture = ExtResource("6_xmmar")
 
 [node name="MainMenuButton" parent="CanvasLayer/InitialMenu" unique_id=2058009073 instance=ExtResource("7_ej4af")]
@@ -210,13 +210,14 @@ theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 41
 text = "Menu_Continue"
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="MainMenuButton3" parent="CanvasLayer/InitialMenu" unique_id=983719583 instance=ExtResource("7_ej4af")]
-offset_top = 473.31683
-offset_bottom = 546.31683
+offset_top = 550.4409
+offset_bottom = 623.4409
 
 [node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu/MainMenuButton3" unique_id=1949929570]
 layout_mode = 1
@@ -237,9 +238,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="MainMenuButton4" parent="CanvasLayer/InitialMenu" unique_id=1159406116 instance=ExtResource("7_ej4af")]
 offset_left = 404.87805
-offset_top = 551.2195
+offset_top = 628.34375
 offset_right = 756.87805
-offset_bottom = 624.2195
+offset_bottom = 701.34375
 
 [node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu/MainMenuButton4" unique_id=617884537]
 layout_mode = 0
@@ -255,6 +256,27 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("12_k5f6t")
+metadata/_edit_use_anchors_ = true
+
+[node name="MainMenuButton5" parent="CanvasLayer/InitialMenu" unique_id=1293846228 instance=ExtResource("7_ej4af")]
+offset_left = 404.87805
+offset_top = 474.09528
+offset_right = 756.87805
+offset_bottom = 547.0953
+
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu/MainMenuButton5" unique_id=1465889291]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("9_tp4c4")
+theme_override_font_sizes/normal_font_size = 36
+text = "Menu_Endless"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureButton" type="TextureButton" parent="CanvasLayer/InitialMenu" unique_id=1085777531]
@@ -284,7 +306,17 @@ sprite_frames = SubResource("SpriteFrames_md8ho")
 animation = &"en"
 script = ExtResource("16_6x4qq")
 
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasLayer/InitialMenu" unique_id=1899443706]
+offset_left = 91.82353
+offset_top = 501.9608
+offset_right = 399.01306
+offset_bottom = 769.9347
+theme_override_fonts/normal_font = ExtResource("1_57ux2")
+theme_override_font_sizes/normal_font_size = 34
+text = "You can always activate Easy Mode by pausing the game in the Overworld"
+
 [node name="InitialMenu_continue" type="Node2D" parent="CanvasLayer" unique_id=447227123]
+visible = false
 position = Vector2(127.755, 72)
 scale = Vector2(0.765, 0.765)
 
@@ -473,10 +505,15 @@ AutoPlayAnim = "fade_out_overworld"
 
 [node name="CanvasLayer4" type="CanvasLayer" parent="." unique_id=1159753118]
 
+[node name="InitialCooldown" type="Timer" parent="." unique_id=1720786907]
+one_shot = true
+autostart = true
+
 [connection signal="button_up" from="CanvasLayer/InitialMenu/MainMenuButton" to="." method="_on_main_menu_button_button_up"]
 [connection signal="button_up" from="CanvasLayer/InitialMenu/MainMenuButton2" to="." method="_on_main_menu_button_2_button_up"]
 [connection signal="button_up" from="CanvasLayer/InitialMenu/MainMenuButton3" to="." method="_on_main_menu_button_3_button_up"]
 [connection signal="button_up" from="CanvasLayer/InitialMenu/MainMenuButton4" to="." method="_on_main_menu_button_4_button_up"]
+[connection signal="button_up" from="CanvasLayer/InitialMenu/MainMenuButton5" to="." method="_on_main_menu_button_5_button_up"]
 [connection signal="pressed" from="CanvasLayer/InitialMenu/TextureButton" to="." method="_next_language"]
 [connection signal="pressed" from="CanvasLayer/InitialMenu/TextureButton2" to="." method="_next_language"]
 [connection signal="pressed" from="CanvasLayer/InitialMenu_continue/GameCategoryGoBack" to="." method="_on_game_category_go_back_pressed"]

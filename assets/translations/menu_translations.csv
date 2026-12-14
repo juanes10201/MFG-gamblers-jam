@@ -1,6 +1,6 @@
 key,en,es
 Menu_NewGame,New Game,Nueva Partida
-Menu_Continue,Continue,Continuar
+Menu_Continue,Select Chapter,Seleccionar Capitulo
 Menu_Options,Options,Opciones
 Menu_EasyMode,Easy Mode,Modo Facil
 Menu_Go_back,Go Back,Volver
@@ -10,3 +10,6 @@ Menu_Chapter2,Chapter 2,Capítulo 2
 Menu_Chapter3,Intermission,Intermisión
 Menu_Chapter4,Chapter 3,Capítulo 3
 Menu_Chapter5,Final Boss,Jefe Final
+Menu_MainMenu,Go to Main Menu,Volver al Menu Principal
+Menu_Resume,Resume,Continuar
+Menu_Endless,Endless Mode,Modo infinito

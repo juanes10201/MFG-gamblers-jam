@@ -60,6 +60,7 @@ func play_bullet_pattern(pattern : String) -> void:
 	await get_tree().create_timer(0.3).timeout
 	PatternAnims.play(pattern)
 	PatternAnims.speed_scale = AttackSpeedScale
+	if(Global.EasyModeEnabled): PatternAnims.speed_scale *= .8 #_pattern += "_easy"
 
 func setup_bullets() -> void:
 	print("Setting up bullets...")

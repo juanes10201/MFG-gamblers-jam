@@ -10,6 +10,10 @@ var ChangeLifeTextColor : bool = false
 
 func _ready() -> void:
 	if(BattleSystemNode):
+		if(BattleSystemNode.EndlessMode):
+			queue_free()
+			return
+		GlobalPlayer.CurrentLife = GlobalPlayer.MaxLife
 		BattleSystemNode.MultValues = 100
 		BattleSystemNode.FinalBoss = true
 		BattleSystemNode.EnabledUi = false

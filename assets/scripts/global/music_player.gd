@@ -9,6 +9,7 @@ var PausedMusic : bool = false
 
 func change_music_type(key : String) -> void:
 	if(!EnabledMusic): return
+	resume_music()
 	if(CurrentMusicType):
 		CurrentlyPlayedSong.stream_paused = false
 	if(CurrentMusicType != key):

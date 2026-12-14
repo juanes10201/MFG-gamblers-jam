@@ -144,6 +144,7 @@ func _physics_process(delta: float) -> void:
 					start_fight()
 			if(!Distracted && Player.global_position.distance_to(global_position) >= MaxDistancePlayer) || (DistractedPosMarker && Distracted && DistractedDistanceEnd != -1.0 && global_position.distance_to(DistractedPosMarker.global_position) <= DistractedDistanceEnd):
 				MusicPlayer.go_to_previous_music_type()
+				MusicPlayer.change_music_type("memory_ambiance")
 				Player.WarningText.hide()
 				FoundPlayer = false
 				Player.Camera.zoom /= PlayerZoomMult
@@ -151,6 +152,7 @@ func _physics_process(delta: float) -> void:
 			if(Distracted):
 				Player.Camera.zoom /= PlayerZoomMult
 				ChaseRect.hide()
+				MusicPlayer.go_to_previous_music_type()
 			if(!DragMovement):
 				CurrentSpeed += Acc*delta
 			else:

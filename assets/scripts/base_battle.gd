@@ -3,6 +3,7 @@ enum BattleStatus{
 	SELECTING,
 	FIGHT
 }
+@export var EndlessMode : bool = false
 var CurrentBattleStatus : BattleStatus = BattleStatus.SELECTING
 @export var BattleAnim : AnimationPlayer
 @export var Player : CharacterBody2D
@@ -61,10 +62,36 @@ func load_enemie(path : String) -> void:
 	for Enemie in Enemies:
 		Enemie.BattleSystemNode = self
 
+var EndlessModeWaves : Array[String] = GlobalBattleSystem.PossibleEnemyEncounters.keys()
+@onready var EndlessModeWavesQueue : Array[String] = EndlessModeWaves.duplicate()
+
 func load_enemie_wave(arr : Array, id : int) -> void:
 	print("Changing to enemie wave: " + str(id))
-	if(arr.size() <= id): return
-	load_enemie(arr[id])
+	if(EndlessMode):
+		if(EnemiesNode): EnemiesNode.queue_free()
+		if(EndlessModeWavesQueue.size() <= 0):
+			EndlessModeWavesQueue = EndlessModeWaves.duplicate()
+		var _i : int = randi_range(0, EndlessModeWavesQueue.size()-1)
+		var _key : String = EndlessModeWavesQueue[_i]
+
+		var _encounter : Dictionary = GlobalBattleSystem.PossibleEnemyEncounters[_key]
+
+		var _paths : Array = _encounter["Path"]
+		var _patterns : Array = _encounter["Patterns"]
+
+		var _path_id : int = randi_range(0, _paths.size()-1)
+
+		var _path : String = _paths[_path_id]
+		var _selected_patterns : Array = _patterns[_path_id] if _patterns[_path_id] is Array else _patterns
+		EndlessModeWavesQueue.remove_at(_i)
+		load_enemie(_path)
+		BulletPattern.BulletPatterns = _selected_patterns
+		BulletPattern.UnplayedBulletPatterns = BulletPattern.BulletPatterns.duplicate()
+		AmountKilledEnemies = 0
+		return
+	else:
+		if(arr.size() <= id): return
+		load_enemie(arr[id])
 	AmountKilledEnemies = 0
 	if(GlobalBattleSystem.HasMultiplePatterns):
 		BulletPattern.BulletPatterns = GlobalBattleSystem.CurrentAttackPattern[id].duplicate()
@@ -72,17 +99,24 @@ func load_enemie_wave(arr : Array, id : int) -> void:
 
 func setup_enemies_wave() -> void:
 	var _initial_encounter_path : Array = DebugCurrentEnemieEncounter if !DebugCurrentEnemieEncounter.is_empty() else GlobalBattleSystem.CurrentEnemyEncounterPath
-	EnemieWaveAmount = _initial_encounter_path.size()
+	if(EndlessMode):
+		EnemieWaveAmount = 99
+	else:
+		EnemieWaveAmount = _initial_encounter_path.size()
 	load_enemie_wave(_initial_encounter_path, CurrentEnemieWave)
 	EnemiesNode.modulate.a = 0.0
 	WaveText.visible = EnemieWaveAmount > 1
-	WaveText.text = "Wave " + str(CurrentEnemieWave+1)+"/"+str(EnemieWaveAmount)
+	if(!EndlessMode):
+		WaveText.text = "Wave " + str(CurrentEnemieWave+1)+"/"+str(EnemieWaveAmount)
+	else:
+		WaveText.text = "Wave " + str(CurrentEnemieWave+1)
 
 func go_next_enemie_wave() -> void:
 	if(CurrentEnemieWave+1 < EnemieWaveAmount):
 		CurrentEnemieWave += 1
-		GlobalBattleSystem.LastWavePlayer = CurrentEnemieWave
-		GlobalItemLogic.PlayerInitialItems = GlobalItemLogic.PlayerItems.duplicate()
+		if(!EndlessMode):
+			GlobalBattleSystem.LastWavePlayer = CurrentEnemieWave
+			GlobalItemLogic.PlayerInitialItems = GlobalItemLogic.PlayerItems.duplicate()
 	setup_enemies_wave()
 	change_select()
 
@@ -97,7 +131,7 @@ func won_batle() -> void:
 		play_transition("fade_in_slow")
 		await get_tree().create_timer(4.0).timeout
 		Global.change_to_scene("res://assets/scenes/end_cutscene.tscn")
-		
+	BattleEnded = true
 
 func ended_dialog_won_battle() -> void:
 	Dialogic.timeline_ended.disconnect(ended_dialog_won_battle)
@@ -107,10 +141,14 @@ func _physics_process(delta: float) -> void:
 	if(Input.is_action_just_pressed("ui_reset")):
 		Global.restart_battle()
 
+var PlayerDead : bool = false
+
 func trigger_death_screen() -> void:
 	play_transition("instant_fade")
+	PlayerDead = true
+	if(!Dialogic.timeline_ended.is_connected(death_screen_end)):
+		Dialogic.timeline_ended.connect(death_screen_end)
 	Dialogic.start(death_dialog)
-	Dialogic.timeline_ended.connect(death_screen_end)
 	EnabledUi = false
 
 func death_screen_end() -> void:
@@ -177,8 +215,14 @@ func change_select(force : bool = false) -> void:
 	await get_tree().create_timer(1.0).timeout
 	reload_tooltip_text()
 
+func setup_endless() -> void:
+	EnemieWaveAmount = 99
+	EndlessMode = true
+
 func _ready() -> void:
+
 	if($TutorialText): $TutorialText.hide()
+	if(EndlessMode): setup_endless()
 	setup_enemies_wave()
 	if(PlayAmbiance != ""):
 		MusicPlayer.change_music_type(PlayAmbiance)
@@ -186,9 +230,20 @@ func _ready() -> void:
 	play_transition("fade_out")
 	change_select(true)
 
+var BattleEnded : bool = false
+
 func _process(delta: float) -> void:
-	BattleTimeProgressBar.value = BattleTimer.time_left/BattleTimer.wait_time*100
-	EnemiesNode.modulate.a = lerpf(EnemiesNode.modulate.a, 1.0, 2*delta)
+	if(!Dialogic.current_timeline):
+		if(BattleEnded):
+			BattleEnded = false
+			ended_dialog_won_battle()
+		if(PlayerDead):
+			PlayerDead = false
+			death_screen_end()
+	if(BattleTimer):
+		BattleTimeProgressBar.value = BattleTimer.time_left/BattleTimer.wait_time*100
+	if(EnemiesNode):
+		EnemiesNode.modulate.a = lerpf(EnemiesNode.modulate.a, 1.0, 2*delta)
 
 func _button_attack_pressed_up() -> void:
 	change_fight(false, true)

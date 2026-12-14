@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://boumgafb35lun"]
+
+[ext_resource type="PackedScene" uid="uid://dssr2umsgqokn" path="res://assets/scenes/base_battle.tscn" id="1_815ts"]
+
+[node name="BattleSystem" unique_id=924898087 instance=ExtResource("1_815ts")]
+EndlessMode = true
+
+[editable path="BattleUi/Control/UiEnemies/UiEnemyText4"]
+[editable path="RpgCharacter"]
