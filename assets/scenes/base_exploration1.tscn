@@ -58,6 +58,8 @@
 [ext_resource type="Script" uid="uid://b0ty45wpr2buf" path="res://assets/scripts/door_action.gd" id="54_qw82u"]
 [ext_resource type="Texture2D" uid="uid://wbnl0otu65by" path="res://assets/resources/ourple_door.tres" id="55_686kn"]
 [ext_resource type="Resource" uid="uid://dhud5eev8gu8t" path="res://assets/dialogic/timeline/Interact/Door/Door3.dtl" id="56_bq6od"]
+[ext_resource type="Shader" uid="uid://cwp7wee2w8kb8" path="res://assets/shaders/eartbound-expanded.gdshader" id="59_mirf5"]
+[ext_resource type="Texture2D" uid="uid://dyltqrl2claue" path="res://assets/sprites/bg/hypnos-thanatos.png" id="60_85dqu"]
 
 [sub_resource type="Gradient" id="Gradient_iwl3p"]
 
@@ -1824,13 +1826,33 @@ parsed_collision_mask = 4294967025
 source_geometry_mode = 1
 source_geometry_group_name = &"navigation"
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yxy1k"]
+shader = ExtResource("59_mirf5")
+shader_parameter/EnableEffects = true
+shader_parameter/total_opacity = 0.23
+shader_parameter/horizontal_oscillation = 0.010000000475
+shader_parameter/vertical_oscillation = 0.01
+shader_parameter/scanline_wave_frequency = 40.0
+shader_parameter/scanline_wave_speed = 2.0
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(0, 0)
+shader_parameter/hue_shift_speed = 0.0
+shader_parameter/hue_strength = 0.0
+shader_parameter/hue_shift = 0.0
+shader_parameter/blend_mode = 20
+shader_parameter/base_source = 1
+shader_parameter/layer_source = 0
+shader_parameter/blend_color = Color(1, 1, 1, 1)
+shader_parameter/blend_uv_scale = Vector2(1, 1)
+shader_parameter/blend_uv_offset = Vector2(0, 0)
+shader_parameter/opacity = 1.0
+
 [node name="BaseExploration" type="Node2D" unique_id=1339665971]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1182703649]
 
 [node name="Transition" parent="CanvasLayer" unique_id=1308687969 instance=ExtResource("17_mwf6f")]
 visible = false
-self_modulate = Color(1, 1, 1, 0)
 position = Vector2(1168, 457.00006)
 AutoPlayAnim = "fade_out_overworld"
 
@@ -2021,6 +2043,7 @@ texture = ExtResource("32_m0if6")
 [node name="AudioInteract" type="AudioStreamPlayer" parent="DialogArea" unique_id=1695151944]
 stream = ExtResource("44_686kn")
 volume_db = 6.0
+bus = &"Sfx"
 
 [node name="DialogArea2" parent="." unique_id=1193405274 instance=ExtResource("8_3amrd")]
 y_sort_enabled = true
@@ -2382,6 +2405,17 @@ NextSceneString = "res://assets/scenes/intermission.tscn"
 position = Vector2(0, -4)
 scale = Vector2(2, 2)
 texture = ExtResource("55_686kn")
+
+[node name="ParallaxLayer" type="Parallax2D" parent="." unique_id=1348994491]
+scroll_offset = Vector2(-1872, -1168)
+repeat_size = Vector2(1066.265, 703.695)
+repeat_times = 6
+
+[node name="Sprite2D3" type="Sprite2D" parent="ParallaxLayer" unique_id=404357555]
+material = SubResource("ShaderMaterial_yxy1k")
+position = Vector2(544.00006, 304)
+scale = Vector2(2.4384387, 2.4384384)
+texture = ExtResource("60_85dqu")
 
 [connection signal="body_entered" from="DialogArea" to="DialogArea" method="_on_body_entered"]
 [connection signal="body_exited" from="DialogArea" to="DialogArea" method="_on_body_exited"]

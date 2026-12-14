@@ -42,7 +42,7 @@ _data = {
 
 [node name="IntroGame" type="Node2D" unique_id=57869928]
 script = ExtResource("1_d0yan")
-NextScenePath = "res://assets/scenes/intro.tscn"
+NextScenePath = "res://assets/scenes/main_menu.tscn"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=850878729]
 

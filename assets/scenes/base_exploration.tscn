@@ -2159,6 +2159,7 @@ texture = ExtResource("13_8jfd5")
 [node name="AudioInteract" type="AudioStreamPlayer" parent="DialogArea" unique_id=256822843]
 stream = ExtResource("13_qe8p2")
 volume_db = 6.0
+bus = &"Sfx"
 
 [node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("1_ut45x")]
 y_sort_enabled = true
@@ -2333,6 +2334,7 @@ texture = ExtResource("24_qe8p2")
 [node name="AudioInteract" type="AudioStreamPlayer" parent="DialogArea3" unique_id=7814427]
 stream = ExtResource("23_8jfd5")
 volume_db = 7.0
+bus = &"Sfx"
 
 [node name="BlockDown" type="TileMapLayer" parent="." unique_id=406082862 groups=["navigation"]]
 material = SubResource("ShaderMaterial_8jfd5")

@@ -2,6 +2,8 @@ extends Node
 
 @onready var LoadTutorial : bool = true#!OS.has_feature("editor")
 
+@export var EasyModeEnabled : bool = false
+
 var return_overworld_scene: String = ""
 var was_player_cached : bool = false
 var player_position : Vector2 = Vector2()

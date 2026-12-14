@@ -20,5 +20,6 @@ script = ExtResource("3_ac87l")
 metadata/_edit_use_anchors_ = true
 
 [node name="SpriteSelected" type="Sprite2D" parent="." unique_id=1267135906]
+visible = false
 position = Vector2(175.5, 36)
 texture = ExtResource("4_o8ftu")
