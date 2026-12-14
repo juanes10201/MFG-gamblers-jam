@@ -7,7 +7,7 @@ extends Node2D
 
 func start_game(id : int = 0) -> void:
 	if(id < game_chapters_paths.size()):
-		Global.play_transition("fast_fade_in")
+		Global.play_transition("instant_fade")
 		await get_tree().create_timer(.8).timeout
 		Global.change_to_scene(game_chapters_paths[id][1])
 
@@ -64,3 +64,7 @@ func _on_main_menu_button_3_button_up() -> void:
 
 func _on_game_category_go_back_button_up() -> void:
 	change_to_ui_page(0)
+
+
+func _next_language() -> void:
+	Global.switch_language()

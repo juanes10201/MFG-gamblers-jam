@@ -165,6 +165,7 @@ func _on_sword_area_area_entered(area: Area2D) -> void:
 			if(BattleSystem.CurrentEnemieWave+1 < BattleSystem.EnemieWaveAmount):
 				BattleSystem.go_next_enemie_wave()
 			else:
+				GlobalItemLogic.add_item("neuron")
 				BattleSystem.won_batle()
 				SwordUseTimer.stop()
 				SwordArea.visible = false

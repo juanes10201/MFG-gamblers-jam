@@ -6,10 +6,10 @@ uid="uid://bd128jbs3v06p"
 
 [deps]
 
-files=["res://assets/dialogic/timeline/Translation/dialogic_interact_level_open_translation.en.translation"]
+files=["res://assets/dialogic/timeline/Translation/dialogic_interact_level_open_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_interact_level_open_translation.es.translation"]
 
 source_file="res://assets/dialogic/timeline/Translation/dialogic_interact_level_open_translation.csv"
-dest_files=["res://assets/dialogic/timeline/Translation/dialogic_interact_level_open_translation.en.translation"]
+dest_files=["res://assets/dialogic/timeline/Translation/dialogic_interact_level_open_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_interact_level_open_translation.es.translation"]
 
 [params]
 

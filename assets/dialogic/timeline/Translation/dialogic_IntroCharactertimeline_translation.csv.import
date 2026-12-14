@@ -6,10 +6,10 @@ uid="uid://r31loe8qbjcs"
 
 [deps]
 
-files=["res://assets/dialogic/timeline/Translation/dialogic_IntroCharactertimeline_translation.en.translation"]
+files=["res://assets/dialogic/timeline/Translation/dialogic_IntroCharactertimeline_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_IntroCharactertimeline_translation.es.translation"]
 
 source_file="res://assets/dialogic/timeline/Translation/dialogic_IntroCharactertimeline_translation.csv"
-dest_files=["res://assets/dialogic/timeline/Translation/dialogic_IntroCharactertimeline_translation.en.translation"]
+dest_files=["res://assets/dialogic/timeline/Translation/dialogic_IntroCharactertimeline_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_IntroCharactertimeline_translation.es.translation"]
 
 [params]
 

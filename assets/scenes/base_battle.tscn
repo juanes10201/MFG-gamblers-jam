@@ -6842,7 +6842,7 @@ offset_right = 209.0
 offset_bottom = 75.0
 mouse_filter = 2
 theme = ExtResource("10_a0man")
-text = "ATTACK"
+text = "MENU_ATTACK"
 
 [node name="ColorRect" type="ColorRect" parent="BattleUi/Control/Buttons/Row1/ButtonAttack" unique_id=322473230]
 z_index = -1
@@ -6893,7 +6893,7 @@ offset_right = 209.0
 offset_bottom = 75.0
 mouse_filter = 2
 theme = ExtResource("10_a0man")
-text = "PRAY"
+text = "MENU_PRAY"
 
 [node name="ColorRect" type="ColorRect" parent="BattleUi/Control/Buttons/Row1/ButtonPray" unique_id=2085888914]
 z_index = -1
@@ -6949,7 +6949,7 @@ offset_right = 209.0
 offset_bottom = 75.0
 mouse_filter = 2
 theme = ExtResource("10_a0man")
-text = "ITEM"
+text = "MENU_ITEM"
 
 [node name="ColorRect" type="ColorRect" parent="BattleUi/Control/Buttons/Row2/ButtonItem" unique_id=663209884]
 z_index = -1
@@ -7001,7 +7001,7 @@ offset_right = 209.0
 offset_bottom = 75.0
 mouse_filter = 2
 theme = ExtResource("10_a0man")
-text = "ESCAPE"
+text = "MENU_ESCAPE"
 
 [node name="ColorRect" type="ColorRect" parent="BattleUi/Control/Buttons/Row2/ButtonEscape" unique_id=599900108]
 z_index = -1

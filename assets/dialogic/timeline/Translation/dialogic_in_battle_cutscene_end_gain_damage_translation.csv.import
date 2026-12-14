@@ -6,10 +6,10 @@ uid="uid://dch5fagtdgqig"
 
 [deps]
 
-files=["res://assets/dialogic/timeline/Translation/dialogic_in_battle_cutscene_end_gain_damage_translation.en.translation"]
+files=["res://assets/dialogic/timeline/Translation/dialogic_in_battle_cutscene_end_gain_damage_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_in_battle_cutscene_end_gain_damage_translation.es.translation"]
 
 source_file="res://assets/dialogic/timeline/Translation/dialogic_in_battle_cutscene_end_gain_damage_translation.csv"
-dest_files=["res://assets/dialogic/timeline/Translation/dialogic_in_battle_cutscene_end_gain_damage_translation.en.translation"]
+dest_files=["res://assets/dialogic/timeline/Translation/dialogic_in_battle_cutscene_end_gain_damage_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_in_battle_cutscene_end_gain_damage_translation.es.translation"]
 
 [params]
 

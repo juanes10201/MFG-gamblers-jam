@@ -6,10 +6,10 @@ uid="uid://254ahj1gf4xk"
 
 [deps]
 
-files=["res://assets/dialogic/timeline/Translation/dialogic_interact_broken_door_translation.en.translation"]
+files=["res://assets/dialogic/timeline/Translation/dialogic_interact_broken_door_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_interact_broken_door_translation.es.translation"]
 
 source_file="res://assets/dialogic/timeline/Translation/dialogic_interact_broken_door_translation.csv"
-dest_files=["res://assets/dialogic/timeline/Translation/dialogic_interact_broken_door_translation.en.translation"]
+dest_files=["res://assets/dialogic/timeline/Translation/dialogic_interact_broken_door_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_interact_broken_door_translation.es.translation"]
 
 [params]
 

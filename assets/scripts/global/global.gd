@@ -36,7 +36,14 @@ enum ALL_DIRECTIONS{
 
 var Paused : bool = false
 
+var Language : String = "en"
+
 const MainMenuPath : String = "res://assets/scenes/main_menu.tscn"
+
+func switch_language() -> void:
+	if(Language == "en"): Language = "es"
+	else: Language = "en"
+	TranslationServer.set_locale(Language)
 
 func GoToMainMenu() -> void:
 	change_to_scene(MainMenuPath)
@@ -46,6 +53,7 @@ func AddDoneArea(id : int) -> void:
 
 func IsAreaDone(id : int) -> bool:
 	return DoneAreas.has(id)
+
 
 func load_json(path : String):
 	var file := FileAccess.open(path, FileAccess.READ)
@@ -83,6 +91,7 @@ func return_to_cache_overworld() -> void:
 
 func _ready() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	TranslationServer.set_locale("en")
 
 func IfPlayedFirstTime() -> bool:
 	loadgamedata()

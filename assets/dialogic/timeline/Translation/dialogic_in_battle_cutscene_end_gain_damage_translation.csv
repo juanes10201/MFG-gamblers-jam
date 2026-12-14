@@ -1,5 +1,5 @@
-keys,en
-Text/70/text,You looked inside yourself...
-Text/71/text,...After all this time
-Text/72/text,You knew you had it in you
-Text/73/text,"YOU GAINED +1000 DAMAGE, +1000 HP"
+keys,en,es
+Text/70/text,You looked inside yourself...,Buscaste dentro tuyo...
+Text/71/text,...After all this time,...Despues de todo este tiempo
+Text/72/text,You knew you had it in you,Siempre lo tuviste adentro
+Text/73/text,"YOU GAINED +1000 DAMAGE, +1000 HP","+1000 DAMAGE, +1000 HP"

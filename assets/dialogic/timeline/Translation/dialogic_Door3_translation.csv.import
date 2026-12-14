@@ -6,10 +6,10 @@ uid="uid://dl24bmoogbr3b"
 
 [deps]
 
-files=["res://assets/dialogic/timeline/Translation/dialogic_Door3_translation.en.translation"]
+files=["res://assets/dialogic/timeline/Translation/dialogic_Door3_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_Door3_translation.es.translation"]
 
 source_file="res://assets/dialogic/timeline/Translation/dialogic_Door3_translation.csv"
-dest_files=["res://assets/dialogic/timeline/Translation/dialogic_Door3_translation.en.translation"]
+dest_files=["res://assets/dialogic/timeline/Translation/dialogic_Door3_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_Door3_translation.es.translation"]
 
 [params]
 

@@ -47,6 +47,8 @@ func start_fight(EnemyId : int, Encounter : String) -> void:
 	CurrentAttackPattern = _dic_encounter["Patterns"].duplicate()
 	if(_dic_encounter.has("CanEscape")):
 		PlayerCanEscape = _dic_encounter["CanEscape"]
+	else:
+		PlayerCanEscape = true
 	HasMultiplePatterns = false
 	LastWavePlayer = 0
 	GlobalItemLogic.PlayerInitialItems = GlobalItemLogic.PlayerItems.duplicate()

@@ -13,7 +13,11 @@
 [ext_resource type="Texture2D" uid="uid://dyltqrl2claue" path="res://assets/sprites/bg/hypnos-thanatos.png" id="10_fntub"]
 [ext_resource type="PackedScene" uid="uid://6ylhdadmwh2a" path="res://assets/nodes/transition.tscn" id="12_fntub"]
 [ext_resource type="Script" uid="uid://canyhscaju1l4" path="res://assets/scripts/ui/EasyModeToggle.gd" id="12_k5f6t"]
+[ext_resource type="Texture2D" uid="uid://c8q7ww05pmlka" path="res://assets/sprites/ui/flags/button_next.png" id="13_hr71l"]
 [ext_resource type="PackedScene" uid="uid://bpff7cyv1rppo" path="res://assets/nodes/Ui/ui_config_group.tscn" id="13_k5f6t"]
+[ext_resource type="Texture2D" uid="uid://batcigodmv3go" path="res://assets/sprites/ui/flags/flag_usa_small.png" id="14_0vdp6"]
+[ext_resource type="Texture2D" uid="uid://dwux1xga68x2g" path="res://assets/sprites/ui/flags/flag_argentina_small.png" id="15_6x4qq"]
+[ext_resource type="Script" uid="uid://d4nd3hr4xjxa" path="res://assets/scripts/ui/flaglan.gd" id="16_6x4qq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4hf8p"]
 shader = ExtResource("9_uek13")
@@ -76,6 +80,44 @@ shader_parameter/hue_shift = 0.0
 shader_parameter/pixelate = false
 shader_parameter/pixel_size = 4.0
 
+[sub_resource type="Gradient" id="Gradient_6x4qq"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pc4aj"]
+frequency = 0.0025
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0vdp6"]
+noise = SubResource("FastNoiseLite_pc4aj")
+color_ramp = SubResource("Gradient_6x4qq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hr71l"]
+shader = ExtResource("2_f2xsc")
+shader_parameter/scale = Vector2(1, 1)
+shader_parameter/strength = 1.0
+shader_parameter/fps = 2.0
+shader_parameter/noise = SubResource("NoiseTexture2D_0vdp6")
+shader_parameter/hue_shift = 0.0
+shader_parameter/pixelate = false
+shader_parameter/pixel_size = 1.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_md8ho"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_0vdp6")
+}],
+"loop": 1,
+"name": &"en",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_6x4qq")
+}],
+"loop": 0,
+"name": &"es",
+"speed": 0.0
+}]
+
 [node name="MainMenu" type="Node2D" unique_id=595210093 node_paths=PackedStringArray("menu_pages", "TransitionNode")]
 script = ExtResource("1_uek13")
 game_chapters_paths = Array[Array]([["Intro", "res://assets/scenes/intro.tscn"], ["World 1", "res://assets/scenes/base_exploration.tscn"], ["World 2", "res://assets/scenes/base_exploration1.tscn"], ["Intermission", "res://assets/scenes/intermission.tscn"], ["World 3", "res://assets/scenes/base_exploration2.tscn"], ["Final Boss", ""]])
@@ -128,6 +170,7 @@ offset_bottom = 56.0
 theme_override_fonts/normal_font = ExtResource("1_57ux2")
 
 [node name="InitialMenu" type="Node2D" parent="CanvasLayer" unique_id=2055586116]
+visible = false
 position = Vector2(127.755, 72)
 scale = Vector2(0.765, 0.765)
 
@@ -148,7 +191,7 @@ theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.407843
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 41
-text = "New Game"
+text = "Menu_NewGame"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -166,7 +209,7 @@ theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.407843
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 41
-text = "Continue"
+text = "Menu_Continue"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -187,7 +230,7 @@ theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.407843
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 41
-text = "Options"
+text = "Menu_Options"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -207,15 +250,41 @@ theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.407843
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 36
-text = "Easy Mode"
+text = "Menu_EasyMode"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("12_k5f6t")
 metadata/_edit_use_anchors_ = true
 
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/InitialMenu" unique_id=1085777531]
+modulate = Color(0.8560673, 0.8560673, 0.85606724, 1)
+offset_left = 1030.3857
+offset_top = 475.81705
+offset_right = 1060.451
+offset_bottom = 559.817
+scale = Vector2(3.025, 3.025)
+texture_normal = ExtResource("13_hr71l")
+
+[node name="TextureButton2" type="TextureButton" parent="CanvasLayer/InitialMenu" unique_id=742769424]
+modulate = Color(0.8560673, 0.8560673, 0.85606724, 1)
+offset_left = 864.3725
+offset_top = 482.353
+offset_right = 884.3725
+offset_bottom = 566.353
+scale = Vector2(-3.025, 3.025)
+texture_normal = ExtResource("13_hr71l")
+
+[node name="flaglan" type="AnimatedSprite2D" parent="CanvasLayer/InitialMenu" unique_id=907724215]
+modulate = Color(1, 1, 1, 0.6627451)
+material = SubResource("ShaderMaterial_hr71l")
+position = Vector2(944.11115, 609.1503)
+scale = Vector2(2.9675539, 2.9675539)
+sprite_frames = SubResource("SpriteFrames_md8ho")
+animation = &"en"
+script = ExtResource("16_6x4qq")
+
 [node name="InitialMenu_continue" type="Node2D" parent="CanvasLayer" unique_id=447227123]
-visible = false
 position = Vector2(127.755, 72)
 scale = Vector2(0.765, 0.765)
 
@@ -241,7 +310,7 @@ theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.407843
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 41
-text = "Go back"
+text = "Menu_Go_back"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -261,7 +330,7 @@ theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.407843
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 41
-text = "Intro"
+text = "Menu_Chapter0"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -281,7 +350,7 @@ theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.407843
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 41
-text = "Chapter 1"
+text = "Menu_Chapter1"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -304,7 +373,7 @@ theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.407843
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 41
-text = "Chapter 2"
+text = "Menu_Chapter2"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -324,7 +393,7 @@ theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.407843
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 41
-text = "Intermission"
+text = "Menu_Chapter3"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -344,7 +413,7 @@ theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.407843
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 41
-text = "Chapter 3"
+text = "Menu_Chapter4"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -364,12 +433,13 @@ theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.407843
 theme_override_constants/outline_size = 6
 theme_override_fonts/normal_font = ExtResource("9_tp4c4")
 theme_override_font_sizes/normal_font_size = 41
-text = "Final Boss"
+text = "Menu_Chapter5"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="InitialMenu_options" type="Node2D" parent="CanvasLayer" unique_id=89173106]
+visible = false
 position = Vector2(127.755, 72)
 scale = Vector2(0.765, 0.765)
 
@@ -407,6 +477,8 @@ AutoPlayAnim = "fade_out_overworld"
 [connection signal="button_up" from="CanvasLayer/InitialMenu/MainMenuButton2" to="." method="_on_main_menu_button_2_button_up"]
 [connection signal="button_up" from="CanvasLayer/InitialMenu/MainMenuButton3" to="." method="_on_main_menu_button_3_button_up"]
 [connection signal="button_up" from="CanvasLayer/InitialMenu/MainMenuButton4" to="." method="_on_main_menu_button_4_button_up"]
+[connection signal="pressed" from="CanvasLayer/InitialMenu/TextureButton" to="." method="_next_language"]
+[connection signal="pressed" from="CanvasLayer/InitialMenu/TextureButton2" to="." method="_next_language"]
 [connection signal="pressed" from="CanvasLayer/InitialMenu_continue/GameCategoryGoBack" to="." method="_on_game_category_go_back_pressed"]
 [connection signal="pressed" from="CanvasLayer/InitialMenu_continue/GameCategory0" to="." method="_on_game_category_0_pressed"]
 [connection signal="pressed" from="CanvasLayer/InitialMenu_continue/GameCategory2" to="." method="_on_game_category_2_pressed"]

@@ -1,36 +1,36 @@
-keys,en
-Text/22/text,[speed=1.5]INTERMISSION
+keys,en,es
+Text/22/text,[speed=1.5]INTERMISSION,INTERMISI�N
 Text/23/text,"[speed=1.5]In its last moments,[pause=.1]
-15 minutes to be exact"
+15 minutes to be exact","[speed=1.5]En sus ultimos alientos,[pause=.1]\ 15 minutos para ser exactos"
 Text/24/text,"[speed=1.5]As a last attempt
-to preserve consciousness"
+to preserve consciousness",[speed=1.5]Como ultimo intento de\ preservar la consciencia
 Text/25/text,"[speed=1.5]The brain starts releasing
 Dimethyltryptamine
-into the bloodstream"
+into the bloodstream",[speed=1.5]El cerebro comienza la\ inyeccion de\ Dymethiltryplamine\ al organismo
 Text/26/text,"[speed=1.5]An hallucinogen responsible
 for slowing down the perception
-of time while asleep"
-Text/27/text,.........
+of time while asleep",[speed=1.5]Un Halucinogeno encargado\ de la relantizacion del tiempo
+Text/27/text,.........,......?
 Text/28/text,"[speed=1.5]Dreams often feature a distorted
-sense of time for that very reason"
+sense of time for that very reason",[speed=1.5]Los sue�os suelen poseer una sensacion\ temporial incongruente por la\ utilizacion de dicho compuesto
 Text/29/text,"[speed=1.5]With the exception,[pause=.1]
-that the dose in question,"
+that the dose in question,","[speed=1.5]Con la excepcion,[pause=.1]\ de que la dosis en cuestion"
 Text/2a/text,"[speed=1.5]...is 20 times greater than the
-amount associated with the longest dream EVER recorded"
+amount associated with the longest dream EVER recorded",[speed=1.5]Corresponde a x20 la atribuida\ al sue�o mas largo alguna vez registrado
 Text/2b/text,"[speed=1.5]This, in par with the activation
-of the Hipocampus"
+of the Hipocampus",[speed=1.5]Esto junto a la activacion\ del Hipocampus
 Text/2c/text,"[speed=1.5]Points towards...[pause=.1] the existence of
 one last dream, to trap the consciousness
-experience"
-Text/2d/text,[speed=1.5]What could this mean?
+experience", [speed=1.5]Se�ala...[pause=.1] La existencia de un\ ultimo sue�o para atrapar\ a la consciencia
+Text/2d/text,[speed=1.5]What could this mean?,[speed=1.5]�Que podr�a significar?
 Text/2e/text,"[speed=1.5]The human mind,
 crancked to eleven
-for the last time?"
+for the last time?",[speed=1.5]La mente humana empujada a su\ maximo extremo por ultima vez.?
 Text/2f/text,"[speed=1.5]How long could it be?[pause=.1] Weeks?[pause=.1]
-Years?"
-Text/30/text,[speed=1.5]There's no way to know for certain.
+Years?",[speed=1.5]Cuanto podria durar?[pause=.1] Semanas?[pause=.1]\ A�os?
+Text/30/text,[speed=1.5]There's no way to know for certain.,[speed=1.5]No hay forma de\ saber a ciencia cierta
 Text/31/text,"[speed=1.5]But the general
 cientific community,
-agrees that..."
+agrees that...","[speed=1.5]Pero la comunidad cientifica\ general, esta de acuerdo en que?"
 Text/32/text,"[speed=1.5]It could be
-the worst nightmare ever created"
+the worst nightmare ever created",[speed=1.5]Podria ser la peor\ pesadilla jamas creada

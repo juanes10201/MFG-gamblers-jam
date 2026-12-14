@@ -1,15 +1,15 @@
-keys,en
-Text/33/text,"...Hey Violeta, how's everything going?"
-Text/34/text,"I'm  so sorry, but as part of the protocol..."
-Text/35/text,...I need to ask you once more...
-Text/36/text,Do you understand what i just...?[aa=0.02]
-Text/37/text,Yes.
-Text/38/text,...
-Text/39/text,....
-Text/3a/text,¡..!!
-Text/3b/text,I[pause=0.02]-I'm so sorry.[pause=0.02] Maybe i was too much...
-Text/3c/text,No... it's fine
-Text/3d/text,"It just,[pause=0.02] feels strange...."
-Text/3e/text,...having spent my whole life treating pacients going through this.....
-Text/3f/text,...and now finding myself in this position
-Text/40/text,"It really makes you see things, [pause=0.4]a different way...."
+keys,en,es
+Text/33/text,"...Hey Violeta, how's everything going?",¿Cómo va todo violeta?
+Text/34/text,"I'm  so sorry, but as part of the protocol...","Perdon, Violeta, pero como parte del protocolo..."
+Text/35/text,...I need to ask you once more...,..necesito preguntarte una vez mas...
+Text/36/text,Do you understand what i just...?[aa=0.02],¿Comprendes lo que...?[aa=0.02]
+Text/37/text,Yes.,Si.
+Text/38/text,...,Perfectamente
+Text/39/text,....,....
+Text/3a/text,¡..!!,¡..!!
+Text/3b/text,I[pause=0.02]-I'm so sorry.[pause=0.02] Maybe i was too much...,P[pause=0.02]-Perdon yo no.[pause=0.02] Capaz me exprese muy bruscamente
+Text/3c/text,No... it's fine,No... No pasa nada
+Text/3d/text,"It just,[pause=0.02] feels strange....","Solamente,[pause=0.02] se siente raro...."
+Text/3e/text,...having spent my whole life treating pacients going through this.....,...habiendo estado toda mi vida tratando pacientes que pasan por esto.....
+Text/3f/text,...and now finding myself in this position,...y estar ahora en este lugar
+Text/40/text,"It really makes you see things, [pause=0.4]a different way....",Te deja ver las cosas de una forma [pause=0.4]distinta....

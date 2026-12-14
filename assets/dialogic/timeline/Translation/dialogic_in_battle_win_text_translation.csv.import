@@ -6,10 +6,10 @@ uid="uid://b0gskt3eorff2"
 
 [deps]
 
-files=["res://assets/dialogic/timeline/Translation/dialogic_in_battle_win_text_translation.en.translation"]
+files=["res://assets/dialogic/timeline/Translation/dialogic_in_battle_win_text_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_in_battle_win_text_translation.es.translation"]
 
 source_file="res://assets/dialogic/timeline/Translation/dialogic_in_battle_win_text_translation.csv"
-dest_files=["res://assets/dialogic/timeline/Translation/dialogic_in_battle_win_text_translation.en.translation"]
+dest_files=["res://assets/dialogic/timeline/Translation/dialogic_in_battle_win_text_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_in_battle_win_text_translation.es.translation"]
 
 [params]
 

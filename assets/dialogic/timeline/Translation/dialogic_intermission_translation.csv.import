@@ -6,10 +6,10 @@ uid="uid://pepu4gr4daix"
 
 [deps]
 
-files=["res://assets/dialogic/timeline/Translation/dialogic_intermission_translation.en.translation"]
+files=["res://assets/dialogic/timeline/Translation/dialogic_intermission_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_intermission_translation.es.translation"]
 
 source_file="res://assets/dialogic/timeline/Translation/dialogic_intermission_translation.csv"
-dest_files=["res://assets/dialogic/timeline/Translation/dialogic_intermission_translation.en.translation"]
+dest_files=["res://assets/dialogic/timeline/Translation/dialogic_intermission_translation.en.translation", "res://assets/dialogic/timeline/Translation/dialogic_intermission_translation.es.translation"]
 
 [params]
 
