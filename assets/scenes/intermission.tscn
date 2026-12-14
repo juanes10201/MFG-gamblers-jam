@@ -13,6 +13,7 @@ DialogueNextScenePath = "res://assets/scenes/base_exploration2.tscn"
 [node name="AudioFrutiger" type="AudioStreamPlayer" parent="." unique_id=1798100937]
 stream = ExtResource("3_y6onb")
 volume_db = 6.0
+bus = &"Music"
 
 [node name="TimerWaitEnd" type="Timer" parent="." unique_id=891821857]
 one_shot = true

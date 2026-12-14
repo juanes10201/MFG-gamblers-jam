@@ -1,35 +1,35 @@
-IntroSequence: [speed=1.5]INTERMISSION
+IntroSequence: [speed=1.5]INTERMISSION #id:22
 IntroSequence: [speed=1.5]In its last moments,[pause=.1]\
-15 minutes to be exact
+15 minutes to be exact #id:23
 IntroSequence: [speed=1.5]As a last attempt\
-to preserve consciousness
+to preserve consciousness #id:24
 IntroSequence: [speed=1.5]The brain starts releasing\
 Dimethyltryptamine\
-into the bloodstream
+into the bloodstream #id:25
 IntroSequence: [speed=1.5]An hallucinogen responsible\
 for slowing down the perception\
-of time while asleep
-IntroSequence: .........
+of time while asleep #id:26
+IntroSequence: ......... #id:27
 IntroSequence: [speed=1.5]Dreams often feature a distorted\
-sense of time for that very reason
+sense of time for that very reason #id:28
 IntroSequence: [speed=1.5]With the exception,[pause=.1]\
-that the dose in question,
+that the dose in question, #id:29
 IntroSequence: [speed=1.5]...is 20 times greater than the\
-amount associated with the longest dream EVER recorded
+amount associated with the longest dream EVER recorded #id:2a
 IntroSequence: [speed=1.5]This, in par with the activation\
-of the Hipocampus
+of the Hipocampus #id:2b
 IntroSequence: [speed=1.5]Points towards...[pause=.1] the existence of\
 one last dream, to trap the consciousness\
-experience
-IntroSequence: [speed=1.5]What could this mean?
+experience #id:2c
+IntroSequence: [speed=1.5]What could this mean? #id:2d
 IntroSequence: [speed=1.5]The human mind,\
 crancked to eleven\
-for the last time?
+for the last time? #id:2e
 IntroSequence: [speed=1.5]How long could it be?[pause=.1] Weeks?[pause=.1]\
-Years?
-IntroSequence: [speed=1.5]There's no way to know for certain.
+Years? #id:2f
+IntroSequence: [speed=1.5]There's no way to know for certain. #id:30
 IntroSequence: [speed=1.5]But the general\
 cientific community,\
-agrees that...
+agrees that... #id:31
 IntroSequence: [speed=1.5]It could be\
-the worst nightmare ever created
+the worst nightmare ever created #id:32

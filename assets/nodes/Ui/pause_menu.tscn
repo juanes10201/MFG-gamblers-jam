@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://b6svvh8mm2k3e"]
+
+[ext_resource type="Script" uid="uid://fd5u3f3ssqeu" path="res://assets/scripts/ui/pause_menu.gd" id="1_wb2c3"]
+[ext_resource type="Texture2D" uid="uid://coicoijyo12tx" path="res://assets/sprites/ui/mainmenu/menu_box.png" id="2_g5jdx"]
+[ext_resource type="Material" uid="uid://bes0pobg43ru7" path="res://assets/resources/material_pause_menu_box.tres" id="2_wb2c3"]
+[ext_resource type="PackedScene" uid="uid://b0ggdgvmmpsnq" path="res://assets/nodes/Ui/main_menu_button.tscn" id="3_bur7s"]
+[ext_resource type="FontFile" uid="uid://dhcb1iar36vwp" path="res://assets/fonts/mplus-1m-medium.ttf" id="4_5d58d"]
+[ext_resource type="Script" uid="uid://canyhscaju1l4" path="res://assets/scripts/ui/EasyModeToggle.gd" id="5_075nh"]
+[ext_resource type="PackedScene" uid="uid://bpff7cyv1rppo" path="res://assets/nodes/Ui/ui_config_group.tscn" id="6_ne6sd"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1324354980]
+script = ExtResource("1_wb2c3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=22297056]
+offset_left = -40.0
+offset_top = -16.0
+offset_bottom = 24.0
+scale = Vector2(30.2, 17.119997)
+color = Color(0, 0, 0, 0.29411766)
+
+[node name="InitialMenu" type="Node2D" parent="." unique_id=286567315]
+position = Vector2(127.755, 72)
+scale = Vector2(0.765, 0.765)
+
+[node name="MenuBox" type="Sprite2D" parent="InitialMenu" unique_id=1458038818]
+modulate = Color(0.34486452, 0.5784306, 0.47562563, 1)
+material = ExtResource("2_wb2c3")
+position = Vector2(204.82028, 77.88236)
+texture = ExtResource("2_g5jdx")
+
+[node name="ButtonResume" parent="InitialMenu" unique_id=2058009073 instance=ExtResource("3_bur7s")]
+modulate = Color(0.810141, 0.76748765, 0.8187527, 1)
+offset_left = 28.820274
+offset_top = -74.11764
+offset_right = 380.82028
+offset_bottom = -1.1176376
+
+[node name="Text" type="RichTextLabel" parent="InitialMenu/ButtonResume" unique_id=496315438]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("4_5d58d")
+theme_override_font_sizes/normal_font_size = 41
+text = "Resume"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ButtonMainMenu" parent="InitialMenu" unique_id=390452364 instance=ExtResource("3_bur7s")]
+modulate = Color(0.810141, 0.76748765, 0.8187527, 1)
+offset_left = 28.820274
+offset_top = 2.7116184
+offset_right = 380.82028
+offset_bottom = 75.71162
+
+[node name="Text" type="RichTextLabel" parent="InitialMenu/ButtonMainMenu" unique_id=1558305943]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("4_5d58d")
+theme_override_font_sizes/normal_font_size = 41
+text = "Go to Main Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ButtonEasyMode" parent="InitialMenu" unique_id=585392218 instance=ExtResource("3_bur7s")]
+modulate = Color(0.810141, 0.76748765, 0.8187527, 1)
+offset_left = 29.198326
+offset_top = 82.67046
+offset_right = 381.19833
+offset_bottom = 155.67047
+
+[node name="Text" type="RichTextLabel" parent="InitialMenu/ButtonEasyMode" unique_id=2125264674]
+layout_mode = 0
+offset_right = 347.5
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("4_5d58d")
+theme_override_font_sizes/normal_font_size = 36
+text = "Easy Mode"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_075nh")
+metadata/_edit_use_anchors_ = true
+
+[node name="UiConfigGroup" parent="InitialMenu" unique_id=1299659554 instance=ExtResource("6_ne6sd")]
+position = Vector2(-135.62746, -31.372559)
+scale = Vector2(0.982, 0.982)
+
+[node name="Sprite2D" parent="InitialMenu/UiConfigGroup" index="0" unique_id=723680278]
+material = ExtResource("2_wb2c3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1155794242]
+
+[connection signal="button_up" from="InitialMenu/ButtonResume" to="." method="_on_button_resume_button_up"]
+[connection signal="button_up" from="InitialMenu/ButtonMainMenu" to="." method="_on_button_main_menu_button_up"]
+[connection signal="button_up" from="InitialMenu/ButtonEasyMode" to="." method="_on_button_easy_mode_button_up"]
+
+[editable path="InitialMenu/UiConfigGroup"]

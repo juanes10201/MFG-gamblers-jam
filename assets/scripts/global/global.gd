@@ -34,6 +34,13 @@ enum ALL_DIRECTIONS{
 	none
 }
 
+var Paused : bool = false
+
+const MainMenuPath : String = "res://assets/scenes/main_menu.tscn"
+
+func GoToMainMenu() -> void:
+	change_to_scene(MainMenuPath)
+
 func AddDoneArea(id : int) -> void:
 	DoneAreas.append(id)
 
@@ -55,6 +62,7 @@ func start_fight(encounter_id : int) -> void:
 	change_to_scene(BattleScene)
 	
 func change_to_scene(path : String) -> void:
+	Global.Paused = false
 	get_tree().change_scene_to_file(path)
 
 func play_transition(key : String) -> void:

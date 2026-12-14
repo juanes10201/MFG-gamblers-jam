@@ -1,7 +1,7 @@
-MainCharacter (Idle): .......Maybe
-MainCharacter (Doubt): If i think it hard enought...
-MainCharacter (Embarassed): ....I can build myself an exit
-MainCharacter (Doubt): It's worth trying
-MainCharacter (EyesClosed): [speed=1.5]....
-MainCharacter (EyesClosed): [speed=1.5]....
-MainCharacter (Embarassed): [speed=1.5]..[speed=1.0]..!
+MainCharacter (Idle): .......Maybe #id:54
+MainCharacter (Doubt): If i think it hard enought... #id:55
+MainCharacter (Embarassed): ....I can build myself an exit #id:56
+MainCharacter (Doubt): It's worth trying #id:57
+MainCharacter (EyesClosed): [speed=1.5].... #id:58
+MainCharacter (EyesClosed): [speed=1.5].... #id:59
+MainCharacter (Embarassed): [speed=1.5]..[speed=1.0]..! #id:5a

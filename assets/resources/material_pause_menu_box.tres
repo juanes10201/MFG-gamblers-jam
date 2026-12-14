@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bes0pobg43ru7"]
+
+[ext_resource type="Shader" uid="uid://cwp7wee2w8kb8" path="res://assets/shaders/eartbound-expanded.gdshader" id="1_ma7ol"]
+
+[resource]
+shader = ExtResource("1_ma7ol")
+shader_parameter/EnableEffects = true
+shader_parameter/total_opacity = 1.0
+shader_parameter/horizontal_oscillation = 0.0150000007125
+shader_parameter/vertical_oscillation = 0.0
+shader_parameter/scanline_wave_frequency = 40.0
+shader_parameter/scanline_wave_speed = 2.0
+shader_parameter/alternate_direction = true
+shader_parameter/viewport_size = Vector2(1920, 1080)
+shader_parameter/hue_shift_speed = 0.0
+shader_parameter/hue_strength = 0.0
+shader_parameter/hue_shift = 0.0
+shader_parameter/blend_mode = 0
+shader_parameter/base_source = 1
+shader_parameter/layer_source = 0
+shader_parameter/blend_color = Color(1, 1, 1, 1)
+shader_parameter/blend_uv_scale = Vector2(1, 1)
+shader_parameter/blend_uv_offset = Vector2(0, 0)
+shader_parameter/opacity = 1.0

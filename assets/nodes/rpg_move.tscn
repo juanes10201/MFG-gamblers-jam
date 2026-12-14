@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://173fakbkbik0" path="res://assets/scripts/shadow_sprite.gd" id="20_7iasn"]
 [ext_resource type="FontFile" uid="uid://c2f44214fpbiv" path="res://assets/fonts/speedtickers-fonts/pixelart/Vermin Vibes 1989.ttf" id="22_yqjo4"]
 [ext_resource type="Texture2D" uid="uid://dnnx7yp3266do" path="res://assets/sprites/overworld/footsteps1.png" id="23_8ijt0"]
+[ext_resource type="PackedScene" uid="uid://b6svvh8mm2k3e" path="res://assets/nodes/Ui/pause_menu.tscn" id="24_q6uo6"]
 
 [sub_resource type="Gradient" id="Gradient_svol7"]
 colors = PackedColorArray(1, 0.49136466, 0.7895209, 1, 0.3199982, 0.46616757, 0.9242924, 1)
@@ -298,5 +299,8 @@ texture = ExtResource("23_8ijt0")
 one_shot = true
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_md8ho")
+
+[node name="PauseMenu" parent="." unique_id=1324354980 instance=ExtResource("24_q6uo6")]
+visible = false
 
 [connection signal="finished" from="Footsteps/FootstepsGpu" to="." method="_on_footsteps_gpu_finished"]

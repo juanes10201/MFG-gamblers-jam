@@ -17,14 +17,18 @@ AllMusicTypes = {
 
 [node name="AudioAmbianceBOTW" type="AudioStreamPlayer" parent="." unique_id=1597735800]
 stream = ExtResource("2_jdl1e")
+bus = &"Music"
 
 [node name="AudioFight" type="AudioStreamPlayer" parent="." unique_id=530181449]
 stream = ExtResource("3_3bnon")
+bus = &"Music"
 
 [node name="AudioChase" type="AudioStreamPlayer" parent="." unique_id=1112049932]
 stream = ExtResource("4_3xe0s")
 volume_db = 6.0
+bus = &"Music"
 
 [node name="AudioFrutiger" type="AudioStreamPlayer" parent="." unique_id=1636577231]
 stream = ExtResource("5_jdl1e")
 volume_db = 6.0
+bus = &"Music"

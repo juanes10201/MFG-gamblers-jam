@@ -60,3 +60,7 @@ func _on_main_menu_button_4_button_up() -> void:
 
 func _on_main_menu_button_3_button_up() -> void:
 	change_to_ui_page(2)
+
+
+func _on_game_category_go_back_button_up() -> void:
+	change_to_ui_page(0)

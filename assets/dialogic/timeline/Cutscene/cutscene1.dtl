@@ -1,14 +1,14 @@
-InGameMedic: ...Hey Violeta, how's everything going?
-InGameMedic: I'm  so sorry, but as part of the protocol...
-InGameMedic: ...I need to ask you once more...
-InGameMedic: Do you understand what i just...?[aa=0.02]
-MainCharacter (Idle): Yes.
-MainCharacter (Doubt): ...
-MainCharacter (Tired): ....
-InGameMedic: ¡..!!
-InGameMedic: I[pause=0.02]-I'm so sorry.[pause=0.02] Maybe i was too much...
-MainCharacter (Embarassed): No... it's fine
-MainCharacter (Doubt): It just,[pause=0.02] feels strange....
-MainCharacter (Tired): ...having spent my whole life treating pacients going through this.....
-MainCharacter (Tired): ...and now finding myself in this position
-MainCharacter (Doubt): It really makes you see things, [pause=0.4]a different way....
+InGameMedic: ...Hey Violeta, how's everything going? #id:33
+InGameMedic: I'm  so sorry, but as part of the protocol... #id:34
+InGameMedic: ...I need to ask you once more... #id:35
+InGameMedic: Do you understand what i just...?[aa=0.02] #id:36
+MainCharacter (Idle): Yes. #id:37
+MainCharacter (Doubt): ... #id:38
+MainCharacter (Tired): .... #id:39
+InGameMedic: ¡..!! #id:3a
+InGameMedic: I[pause=0.02]-I'm so sorry.[pause=0.02] Maybe i was too much... #id:3b
+MainCharacter (Embarassed): No... it's fine #id:3c
+MainCharacter (Doubt): It just,[pause=0.02] feels strange.... #id:3d
+MainCharacter (Tired): ...having spent my whole life treating pacients going through this..... #id:3e
+MainCharacter (Tired): ...and now finding myself in this position #id:3f
+MainCharacter (Doubt): It really makes you see things, [pause=0.4]a different way.... #id:40

@@ -1,5 +1,5 @@
-MainCharacter (Surprised): .......
-MainCharacter (Tired): .......[pause = .2]Every time I try remembering,[pause = .5] I get the feelling like so many pieces are missing.
-MainCharacter (Idle): I have to get out of here
-MainCharacter (Idle): ........
-MainCharacter (Doubt): ........[pause = .2]This can't be more than a dream
+MainCharacter (Surprised): ....... #id:4f
+MainCharacter (Tired): .......[pause = .2]Every time I try remembering,[pause = .5] I get the feelling like so many pieces are missing. #id:50
+MainCharacter (Idle): I have to get out of here quick #id:51
+MainCharacter (Idle): ........ #id:52
+MainCharacter (Doubt): ........[pause = .2]This can't be more than a dream #id:53

@@ -11,9 +11,9 @@
 [ext_resource type="FontFile" uid="uid://dhcb1iar36vwp" path="res://assets/fonts/mplus-1m-medium.ttf" id="9_tp4c4"]
 [ext_resource type="Shader" uid="uid://cwp7wee2w8kb8" path="res://assets/shaders/eartbound-expanded.gdshader" id="9_uek13"]
 [ext_resource type="Texture2D" uid="uid://dyltqrl2claue" path="res://assets/sprites/bg/hypnos-thanatos.png" id="10_fntub"]
-[ext_resource type="Script" uid="uid://dlekayuclr5gl" path="res://assets/scripts/ui/volume_bus_slider.gd" id="12_4hf8p"]
 [ext_resource type="PackedScene" uid="uid://6ylhdadmwh2a" path="res://assets/nodes/transition.tscn" id="12_fntub"]
 [ext_resource type="Script" uid="uid://canyhscaju1l4" path="res://assets/scripts/ui/EasyModeToggle.gd" id="12_k5f6t"]
+[ext_resource type="PackedScene" uid="uid://bpff7cyv1rppo" path="res://assets/nodes/Ui/ui_config_group.tscn" id="13_k5f6t"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4hf8p"]
 shader = ExtResource("9_uek13")
@@ -64,14 +64,14 @@ shader_parameter/hue_shift_speed = 0.249999994412
 shader_parameter/hue_strength = 0.0499999988824
 shader_parameter/hue_shift = 0.0
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tp4c4"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_k5f6t"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uek13"]
 shader = ExtResource("2_f2xsc")
 shader_parameter/scale = Vector2(1, 1)
 shader_parameter/strength = 1.0
 shader_parameter/fps = 6.0
-shader_parameter/noise = SubResource("NoiseTexture2D_tp4c4")
+shader_parameter/noise = SubResource("NoiseTexture2D_k5f6t")
 shader_parameter/hue_shift = 0.0
 shader_parameter/pixelate = false
 shader_parameter/pixel_size = 4.0
@@ -370,24 +370,18 @@ vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="InitialMenu_options" type="Node2D" parent="CanvasLayer" unique_id=89173106]
-visible = false
 position = Vector2(127.755, 72)
 scale = Vector2(0.765, 0.765)
 
-[node name="MenuBox" type="Sprite2D" parent="CanvasLayer/InitialMenu_options" unique_id=1223567944]
-modulate = Color(0.34486452, 0.5784306, 0.47562563, 1)
-material = SubResource("ShaderMaterial_uek13")
-position = Vector2(585.9412, 468)
-scale = Vector2(2.198891, 1)
-texture = ExtResource("6_xmmar")
+[node name="UiConfigGroup" parent="CanvasLayer/InitialMenu_options" unique_id=1299659554 instance=ExtResource("13_k5f6t")]
 
-[node name="GameCategoryGoBack" parent="CanvasLayer/InitialMenu_options" unique_id=102535790 instance=ExtResource("7_ej4af")]
-offset_left = 397.70587
-offset_top = 554.2484
-offset_right = 749.7058
-offset_bottom = 627.2484
+[node name="GameCategoryGoBack" parent="CanvasLayer/InitialMenu_options" unique_id=614327431 instance=ExtResource("7_ej4af")]
+offset_left = 404.24182
+offset_top = 535.9476
+offset_right = 756.24176
+offset_bottom = 608.9476
 
-[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu_options/GameCategoryGoBack" unique_id=1987225761]
+[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu_options/GameCategoryGoBack" unique_id=2050404433]
 layout_mode = 0
 offset_right = 347.5
 offset_bottom = 73.0
@@ -399,55 +393,6 @@ theme_override_font_sizes/normal_font_size = 41
 text = "Go back"
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="HSlider" type="HSlider" parent="CanvasLayer/InitialMenu_options" unique_id=1395682796]
-offset_left = 171.5621
-offset_top = 368.62747
-offset_right = 1008.16345
-offset_bottom = 435.29416
-min_value = -80.0
-max_value = 0.0
-script = ExtResource("12_4hf8p")
-
-[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu_options/HSlider" unique_id=1403195495]
-layout_mode = 0
-offset_left = -13.071899
-offset_top = -39.2157
-offset_right = 334.42813
-offset_bottom = 33.7843
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
-theme_override_constants/outline_size = 6
-theme_override_fonts/normal_font = ExtResource("9_tp4c4")
-theme_override_font_sizes/normal_font_size = 41
-text = " Music Volume"
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="HSlider2" type="HSlider" parent="CanvasLayer/InitialMenu_options" unique_id=398473123]
-offset_left = 171.5621
-offset_top = 471.89536
-offset_right = 1008.16345
-offset_bottom = 538.562
-min_value = -80.0
-max_value = 0.0
-script = ExtResource("12_4hf8p")
-
-[node name="Text" type="RichTextLabel" parent="CanvasLayer/InitialMenu_options/HSlider2" unique_id=796890585]
-layout_mode = 0
-offset_left = -13.071899
-offset_top = -39.2157
-offset_right = 334.42813
-offset_bottom = 33.7843
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0.21960784, 0.2901961, 0.40784314, 1)
-theme_override_constants/outline_size = 6
-theme_override_fonts/normal_font = ExtResource("9_tp4c4")
-theme_override_font_sizes/normal_font_size = 41
-text = " Sfx Volume"
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="MainMenuAnim" type="AnimationPlayer" parent="." unique_id=1261989207]
 
@@ -469,6 +414,4 @@ AutoPlayAnim = "fade_out_overworld"
 [connection signal="pressed" from="CanvasLayer/InitialMenu_continue/GameCategory4" to="." method="_on_game_category_4_pressed"]
 [connection signal="pressed" from="CanvasLayer/InitialMenu_continue/GameCategory5" to="." method="_on_game_category_5_pressed"]
 [connection signal="pressed" from="CanvasLayer/InitialMenu_continue/GameCategory6" to="." method="_on_game_category_6_pressed"]
-[connection signal="pressed" from="CanvasLayer/InitialMenu_options/GameCategoryGoBack" to="." method="_on_game_category_go_back_pressed"]
-[connection signal="changed" from="CanvasLayer/InitialMenu_options/HSlider" to="CanvasLayer/InitialMenu_options/HSlider" method="_on_control_music_value_changed"]
-[connection signal="changed" from="CanvasLayer/InitialMenu_options/HSlider2" to="CanvasLayer/InitialMenu_options/HSlider2" method="_on_control_music_value_changed"]
+[connection signal="button_up" from="CanvasLayer/InitialMenu_options/GameCategoryGoBack" to="." method="_on_game_category_go_back_button_up"]

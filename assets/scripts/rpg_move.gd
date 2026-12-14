@@ -32,7 +32,18 @@ func _ready() -> void:
 		global_position = Global.player_position
 		Global.was_player_cached = false
 
+@onready var PauseMenu : CanvasLayer = $PauseMenu
+
+func flip_pause_state() -> void:
+	if(!Global.Paused && !PhysicsEnabled): return
+	Global.Paused = !Global.Paused
+	if(PauseMenu):
+		PauseMenu.visible = Global.Paused
+
 func _physics_process(delta: float) -> void:
+	if(Input.is_action_just_pressed("ui_pause")):
+		flip_pause_state()
+	if(Global.Paused): return
 	var h_direction = Input.get_axis("ui_left", "ui_right") if CanDoInput else CutsceneDirection.x
 	var v_direction := Input.get_axis("ui_up", "ui_down") if CanDoInput else CutsceneDirection.y
 	if(PhysicsEnabled):

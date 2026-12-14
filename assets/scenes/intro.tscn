@@ -640,7 +640,6 @@ libraries/ = SubResource("AnimationLibrary_ls0en")
 autoplay = &"IntroAnim"
 
 [node name="Transition" parent="CanvasLayer" unique_id=1678382752 instance=ExtResource("4_hoa3j")]
-self_modulate = Color(1, 1, 1, 0)
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=126044289]
 z_index = -5
@@ -694,6 +693,7 @@ texture = ExtResource("10_is6gt")
 [node name="AudioFrutiger" type="AudioStreamPlayer" parent="." unique_id=1798100937]
 stream = ExtResource("11_65xh6")
 volume_db = 6.0
+bus = &"Music"
 
 [connection signal="OnEndedInteraction" from="DialogArea" to="DialogArea/DoorAction" method="_on_dialog_area_on_interacted"]
 [connection signal="body_entered" from="DialogArea" to="DialogArea" method="_on_body_entered"]

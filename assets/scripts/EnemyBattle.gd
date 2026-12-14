@@ -102,6 +102,7 @@ func player_entered() -> void:
 	ReloadPathTimer.start()
 
 func _physics_process(delta: float) -> void:
+	if(Global.Paused): return
 	if(!Enabled): return
 	if(!visible || (Parent is Node2D && !Parent.visible)): return
 	if(PlayerIn):

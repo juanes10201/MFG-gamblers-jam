@@ -7,9 +7,10 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tp4c4"]
 shader = ExtResource("1_eqr3f")
-shader_parameter/hue_shift = 0.96
+shader_parameter/hue_shift = 1.1400000000000001
 
 [node name="MainMenuButton" type="TextureButton" unique_id=2058009073]
+modulate = Color(1, 1, 1, 0.69411767)
 material = SubResource("ShaderMaterial_tp4c4")
 offset_left = 404.5
 offset_top = 316.0
