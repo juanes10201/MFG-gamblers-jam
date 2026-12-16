@@ -229,7 +229,7 @@ var PrayChance : int = PrayWorstOdds
 
 func wait(seconds : float) -> bool:
 	if(!is_inside_tree()): return false
-	await wait(seconds)
+	await get_tree().create_timer(seconds).timeout
 	return is_inside_tree()
 
 func IncrementPrayChances() -> void:
