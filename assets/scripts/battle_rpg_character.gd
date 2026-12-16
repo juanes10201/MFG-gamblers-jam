@@ -187,9 +187,11 @@ func on_death() -> void:
 	PhysicsEnabled = false
 	Trail2D.set_gradient(0)
 	BulletPattern.pause_bullet_pattern()
-	await get_tree().create_timer(.6).timeout
+	await Global.wait(.6)
+	if(!is_inside_tree()): return
 	BulletPattern.death_screen_bullets()
-	await get_tree().create_timer(.3).timeout
+	await Global.wait(.3)
+	if(!is_inside_tree()): return
 	BattleSystem.trigger_death_screen()
 	
 	GlobalItemLogic.PlayerItems = GlobalItemLogic.PlayerInitialItems.duplicate()

@@ -70,7 +70,8 @@ func on_death() -> void:
 	if(LifeText):
 		LifeText.hide()
 	Dead = true
-	await get_tree().create_timer(.2).timeout
+	await Global.wait(.2)
+	if(!is_inside_tree()): return
 	EnemieSprite.show()
 	if(EnemySpriteHit):
 		EnemySpriteHit.hide()
@@ -106,9 +107,11 @@ func hit(amount : int) -> void:
 	reload_life_text()
 	if(Life <= 0):
 		on_death()
-		await get_tree().create_timer(1.0).timeout
+		await Global.wait(1.0)
+		if(!is_inside_tree()): return
 		play_idle_anim()
 	else:
 		BattleSystemNode.show_tiny_hitframe()
-		await get_tree().create_timer(3.0).timeout
+		await Global.wait(3.0)
+		if(!is_inside_tree()): return
 		play_idle_anim()

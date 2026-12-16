@@ -58,7 +58,8 @@ func play_bullet_pattern(pattern : String) -> void:
 	for Bullet in Bullets.get_children():
 		Bullet.show_visual()
 		Bullet.global_position = resting_position
-	await get_tree().create_timer(0.3).timeout
+	await Global.wait(0.3)
+	if(!is_inside_tree()): return
 	PatternAnims.play(pattern)
 	if(!BattleSystemNode || !BattleSystemNode.EndlessMode):
 		PatternAnims.speed_scale = AttackSpeedScale

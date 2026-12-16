@@ -178,14 +178,14 @@ func FrameFreeze(TimeScale, duration):
 	if(!FrameFreezeEnabled):
 		FrameFreezeEnabled = true
 		Engine.time_scale = TimeScale
-		await(get_tree().create_timer(duration * TimeScale).timeout)
+		await wait(duration * TimeScale)
 		Engine.time_scale = 1
 		FrameFreezeEnabled = false
 #endregion
 
 func restart_scene() -> void:
 	get_tree().reload_current_scene()
-
+	
 func restart_battle() -> void:
 	restart_scene()
 
@@ -195,7 +195,7 @@ var EscapeChance = -1
 
 func EscapeBattle() -> void:
 	play_transition("fade_in_fight")
-	await get_tree().create_timer(.7).timeout
+	await wait(.7)
 	return_to_cache_overworld()
 
 func IncrementEscapeChances() -> void:
@@ -229,7 +229,7 @@ var PrayChance : int = PrayWorstOdds
 
 func wait(seconds : float) -> bool:
 	if(!is_inside_tree()): return false
-	await get_tree().create_timer(seconds).timeout
+	await wait(seconds)
 	return is_inside_tree()
 
 func IncrementPrayChances() -> void:

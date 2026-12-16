@@ -128,14 +128,16 @@ func won_batle() -> void:
 		if(_layout is CanvasLayer):
 			_layout.layer = 100
 		print("STARTED WON DIALOGUE: " + str(_layout))
-		await get_tree().create_timer(2.0).timeout
+		await Global.wait(2.0)
+		if(!is_inside_tree()): return
 		ended_dialog_won_battle()
 		Dialogic.end_timeline()
 		play_transition("fade_in_win")
 	else:
 		#$AnimEndCutscene.start("EndGame")
 		play_transition("fade_in_slow")
-		await get_tree().create_timer(4.0).timeout
+		await Global.wait(4.0)
+		if(!is_inside_tree()): return
 		Global.change_to_scene("res://assets/scenes/end_cutscene.tscn")
 	BattleEnded = true
 
@@ -158,7 +160,8 @@ func trigger_death_screen() -> void:
 	print("STARTED DEATH DIALOGUE: " + str(_layout) )
 	if(!Dialogic.timeline_ended.is_connected(death_screen_end)):
 		Dialogic.timeline_ended.connect(death_screen_end)
-	await get_tree().create_timer(1.5).timeout
+	await Global.wait(1.5)
+	if(!is_inside_tree()): return
 	death_screen_end()
 	Dialogic.end_timeline()
 	EnabledUi = false
@@ -166,7 +169,8 @@ func trigger_death_screen() -> void:
 func death_screen_end() -> void:
 	Dialogic.timeline_ended.disconnect(death_screen_end)
 	play_transition("fade_white")
-	await get_tree().create_timer(1.5).timeout
+	await Global.wait(1.5)
+	if(!is_inside_tree()): return
 	Global.restart_battle()
 
 func play_transition(transition : String):
@@ -190,7 +194,8 @@ func change_fight(force : bool = false, PlayerCanFight : bool = false) -> void:
 		BattleTimer.wait_time = SurviveTime
 	else:
 		BattleTimer.wait_time = FightTime
-	await get_tree().create_timer(.2).timeout
+	await Global.wait(.2)
+	if(!is_inside_tree()): return
 	BulletPattern.play_random_bullet_pattern()
 	Player.HitPlayerCooldown.start()
 	BattleTimer.start()
@@ -224,7 +229,8 @@ func change_select(force : bool = false) -> void:
 	BattleAnim.play("ChangeSelect")
 	Player.set_enabled(false)
 	BulletPattern.stop_bullet_pattern()
-	await get_tree().create_timer(1.0).timeout
+	await Global.wait(1.0)
+	if(!is_inside_tree()): return
 	reload_tooltip_text()
 
 func setup_endless() -> void:

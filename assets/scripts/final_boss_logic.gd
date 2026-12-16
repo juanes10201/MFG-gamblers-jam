@@ -21,7 +21,8 @@ func _ready() -> void:
 		if(GlobalBattleSystem.DidEndgameCutscene):
 			dialog_ended()
 		else:
-			await get_tree().create_timer(WaitTimeTimeline).timeout
+			await Global.wait(WaitTimeTimeline)
+			if(!is_inside_tree()): return
 			BattleSystemNode.play_anim_end("Initial")
 			Dialogic.timeline_ended.connect(dialog_ended)
 			Dialogic.start_timeline(CutsceneTimeline)
@@ -32,7 +33,8 @@ func dialog_ended() -> void:
 	BattleSystemNode.DoingCutscene = false
 	BattleSystemNode.play_anim_end("End")
 	if(!GlobalBattleSystem.DidEndgameCutscene):
-		await get_tree().create_timer(1.0).timeout
+		await Global.wait(1.0)
+		if(!is_inside_tree()): return
 		Dialogic.timeline_ended.connect(dialog_ended_gain)
 		Dialogic.start_timeline(GainTimeline)
 		GlobalBattleSystem.DidEndgameCutscene = true

@@ -80,7 +80,8 @@ func start_fight() -> void:
 	if(StartedFight): return
 	StartedFight = true
 	Global.play_transition("instant_fade")
-	await get_tree().create_timer(.3).timeout
+	await Global.wait(.3)
+	if(!is_inside_tree()): return
 	GlobalBattleSystem.start_fight(EnemyEncounterId, EnemyEncounter)
 	#MusicPlayer.change_music_type("memory_ambiance")
 	Player.WarningText.hide()
@@ -100,7 +101,8 @@ func player_entered() -> void:
 	#Player.WarningText.show()
 	if(!Engine.is_editor_hint()):
 		CurrentTimeShowAttackSign = TimeShowAttackSign
-	await get_tree().create_timer(WaitTimeAttack).timeout
+	await Global.wait(WaitTimeAttack)
+	if(!is_inside_tree()): return
 	#Player.WarningText.hide()
 	
 	ChaseRect.show()

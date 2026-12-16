@@ -4,5 +4,6 @@ extends Node2D
 
 func _on_dialog_area_on_interacted() -> void:
 	Global.play_transition("fast_fade_in")
-	await get_tree().create_timer(.8).timeout
+	await Global.wait(.8)
+	if(!is_inside_tree()): return
 	Global.change_to_scene(NextSceneString)

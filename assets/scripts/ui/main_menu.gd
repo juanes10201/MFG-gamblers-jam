@@ -11,7 +11,8 @@ func start_game(id : int = 0, force : bool = false) -> void:
 	if(!InitialCooldownTimer.is_stopped() && !force): return
 	if(id < game_chapters_paths.size()):
 		Global.play_transition("instant_fade")
-		await get_tree().create_timer(.8).timeout
+		await Global.wait(.8)
+		if(!is_inside_tree()): return
 		Global.change_to_scene(game_chapters_paths[id][1])
 
 
