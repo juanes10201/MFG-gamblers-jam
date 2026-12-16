@@ -57,6 +57,7 @@ offset_bottom = 538.562
 min_value = -80.0
 max_value = 0.0
 script = ExtResource("3_o72p0")
+Audio_Bus_Name = "Sfx"
 
 [node name="Text" type="RichTextLabel" parent="HSlider2" unique_id=495075934]
 layout_mode = 0

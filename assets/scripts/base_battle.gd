@@ -78,7 +78,7 @@ func load_enemie_wave(arr : Array, id : int) -> void:
 
 		var _paths : Array = _encounter["Path"]
 		var _patterns : Array = _encounter["Patterns"]
-
+		
 		var _path_id : int = randi_range(0, _paths.size()-1)
 
 		var _path : String = _paths[_path_id]
@@ -124,7 +124,13 @@ func won_batle() -> void:
 	EnabledUi = false
 	if(!FinalBoss):
 		Dialogic.start(won_dialog)
-		Dialogic.timeline_ended.connect(ended_dialog_won_battle)
+		var _layout = Dialogic.timeline_ended.connect(ended_dialog_won_battle)
+		if(_layout is CanvasLayer):
+			_layout.layer = 100
+		print("STARTED WON DIALOGUE: " + str(_layout))
+		await get_tree().create_timer(2.0).timeout
+		ended_dialog_won_battle()
+		Dialogic.end_timeline()
 		play_transition("fade_in_win")
 	else:
 		#$AnimEndCutscene.start("EndGame")
@@ -146,9 +152,15 @@ var PlayerDead : bool = false
 func trigger_death_screen() -> void:
 	play_transition("instant_fade")
 	PlayerDead = true
+	var _layout = Dialogic.start(death_dialog)
+	if(_layout is CanvasLayer):
+		_layout.layer = 100
+	print("STARTED DEATH DIALOGUE: " + str(_layout) )
 	if(!Dialogic.timeline_ended.is_connected(death_screen_end)):
 		Dialogic.timeline_ended.connect(death_screen_end)
-	Dialogic.start(death_dialog)
+	await get_tree().create_timer(1.5).timeout
+	death_screen_end()
+	Dialogic.end_timeline()
 	EnabledUi = false
 
 func death_screen_end() -> void:
@@ -220,7 +232,8 @@ func setup_endless() -> void:
 	EndlessMode = true
 
 func _ready() -> void:
-
+	MusicPlayer.full_reset()
+	MusicPlayer.EnabledMusic = true
 	if($TutorialText): $TutorialText.hide()
 	if(EndlessMode): setup_endless()
 	setup_enemies_wave()

@@ -72,11 +72,17 @@ var MinShake : float = 5.0
 
 @export var PlayCutscene : AnimationPlayer
 
+var StartedFight : bool = false
+
+var ChaseEffectsActive : bool = false
+
 func start_fight() -> void:
+	if(StartedFight): return
+	StartedFight = true
 	Global.play_transition("instant_fade")
 	await get_tree().create_timer(.3).timeout
 	GlobalBattleSystem.start_fight(EnemyEncounterId, EnemyEncounter)
-	MusicPlayer.go_to_previous_music_type()
+	#MusicPlayer.change_music_type("memory_ambiance")
 	Player.WarningText.hide()
 	FoundPlayer = false
 	if(PlayerZoomMult != 0.0):
@@ -88,6 +94,7 @@ func player_entered() -> void:
 		Player.Camera.zoom *= PlayerZoomMult
 	if(WaitTimeAttack <= 0.0):
 		PlayerIn = true
+		ChaseEffectsActive = false
 	else:
 		CooldownAttackTimer.start()
 	#Player.WarningText.show()
@@ -143,16 +150,18 @@ func _physics_process(delta: float) -> void:
 				else:
 					start_fight()
 			if(!Distracted && Player.global_position.distance_to(global_position) >= MaxDistancePlayer) || (DistractedPosMarker && Distracted && DistractedDistanceEnd != -1.0 && global_position.distance_to(DistractedPosMarker.global_position) <= DistractedDistanceEnd):
-				MusicPlayer.go_to_previous_music_type()
+				#MusicPlayer.change_music_type()
 				MusicPlayer.change_music_type("memory_ambiance")
 				Player.WarningText.hide()
 				FoundPlayer = false
 				Player.Camera.zoom /= PlayerZoomMult
 				ChaseRect.hide()
-			if(Distracted):
-				Player.Camera.zoom /= PlayerZoomMult
+			if(Distracted && !ChaseEffectsActive):
+				ChaseEffectsActive = true
+				if(PlayerZoomMult != 0.0):
+					Player.Camera.zoom /= PlayerZoomMult
 				ChaseRect.hide()
-				MusicPlayer.go_to_previous_music_type()
+				MusicPlayer.change_music_type("memory_ambiance")
 			if(!DragMovement):
 				CurrentSpeed += Acc*delta
 			else:
@@ -199,6 +208,7 @@ func _on_find_player_area_body_entered(body: Node2D) -> void:
 	if(!Player.DistractedEnemy && !Engine.is_editor_hint()):
 		PlayerIn = true
 		Distracted = false
+		ChaseEffectsActive = false
 		Player = body
 	
 func _on_reload_path_timeout() -> void:
@@ -211,6 +221,7 @@ func _on_cooldown_attack_timer_timeout() -> void:
 	if(!Engine.is_editor_hint()):
 		PlayerIn = true
 		Distracted = false
+		ChaseEffectsActive = false
 
 func _on_find_player_area_body_exited(body: Node2D) -> void:
 	if(!Engine.is_editor_hint()):

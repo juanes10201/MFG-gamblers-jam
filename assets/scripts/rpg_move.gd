@@ -25,6 +25,7 @@ var CutscenePlayerRun : bool = true
 var DistractedEnemy : bool = false
 
 func _ready() -> void:
+	MusicPlayer.EnabledMusic = true
 	WarningText.hide()
 	if(PlayAmbiance != ""):
 		MusicPlayer.change_music_type(PlayAmbiance)

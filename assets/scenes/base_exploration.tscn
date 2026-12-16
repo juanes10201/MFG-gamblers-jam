@@ -2163,7 +2163,7 @@ bus = &"Sfx"
 
 [node name="RpgMove" parent="." unique_id=1851684641 instance=ExtResource("1_ut45x")]
 y_sort_enabled = true
-position = Vector2(403, -1318)
+position = Vector2(400, -1328)
 collision_layer = 2
 PlayAmbiance = "memory_ambiance"
 

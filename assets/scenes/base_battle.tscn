@@ -11867,10 +11867,11 @@ limit_bottom = 351
 limit_smoothed = true
 script = ExtResource("20_rp12l")
 
-[node name="BulletPattern" type="Node2D" parent="." unique_id=1876809585 node_paths=PackedStringArray("Bullets", "TemplateBullet", "PatternAnims")]
+[node name="BulletPattern" type="Node2D" parent="." unique_id=1876809585 node_paths=PackedStringArray("BattleSystemNode", "Bullets", "TemplateBullet", "PatternAnims")]
 modulate = Color(1, 1, 1, 3e-45)
 position = Vector2(589.175, -21)
 script = ExtResource("7_n4jxq")
+BattleSystemNode = NodePath("..")
 Bullets = NodePath("Bullets")
 AmountBullets = 25
 TemplateBullet = NodePath("TemplateBullet")
